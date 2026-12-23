@@ -5,6 +5,7 @@ import { SCHOOLS } from './schools.js';
 
 // Pautan yang AI boleh pilih melalui "link". AI beri kunci sahaja, jadi alamat tak boleh direka.
 export const LINKS = {
+  agent: ['Daftar jadi agent Testpaper', 'https://tinyurl.com/daftar-ejen-Testpaper'],
   office: ['Buka lokasi di Google Maps', 'https://maps.app.goo.gl/gmKxbHPk82gHRzDNA'],
   login: ['Buka akaun TPizen', 'https://shop.testpaper.com.my/login'],
   refund: ['Baca syarat tukar baucar', 'https://shop.testpaper.com.my/refund'],
@@ -24,7 +25,7 @@ const FACTS = [
 - Pejabat: Testpaper Academy, 53C, Jalan Suarasa 8/3, Tun Hussein Onn, 43200 Cheras, Selangor ("link": "office"). Jika mahu datang, minta WhatsApp admin dahulu untuk sahkan waktu: "admin" true.
 - Guna angka di atas hanya apabila pelanggan bertanya tentang Testpaper atau ragu sama ada boleh dipercayai.`],
   [null, `JADI AGENT TESTPAPER
-- Komisen biasanya 20%. Perlu mendaftar dahulu; untuk mendaftar, "admin" true.
+- Komisen biasanya 20%. Daftar sendiri melalui borang ("link": "agent"), "admin" false. "admin" true hanya untuk soalan agent yang tiada jawapannya di sini, contohnya bila komisen dibayar.
 - Mulai Januari 2027, perlu ada sekurang-kurangnya satu pembelian modul berbayar di Shop sebelum boleh jadi agent.`],
   ['2026-12-31', `- Pendaftaran agent percuma sehingga 31 Disember 2026, tanpa perlu membeli modul.`],
   [null, `BELI DAN AKSES
