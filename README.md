@@ -20,6 +20,14 @@ npm run dev    # letak ANTHROPIC_API_KEY=... dalam .dev.vars untuk cuba AI
 npm run sync
 ```
 
+## Notifikasi dan skrin utama
+
+Butang loceng (`public/news.js`) menghidupkan notifikasi dan membantu pelanggan menambah laman ke skrin utama. `public/sw.js` memaparkan notifikasi. iPhone perlu tambah ke skrin utama dahulu (iOS 16.4 ke atas).
+`worker/news.js` menyimpan alamat push dalam Durable Object `News`, tanpa nama atau nombor telefon. Cron 11:07 pagi waktu Malaysia membandingkan katalog dan menghantar paling banyak satu notifikasi sehari. Kunci VAPID dijana sendiri pada kali pertama.
+Jangan padam Durable Object itu: semua pelanggan perlu menghidupkan notifikasi semula.
+
+Chat TP Bot disimpan dalam `localStorage` pelanggan selama 7 hari selepas mesej terakhir.
+
 ## Agent
 
 Link agent: `https://go.testpaper.com.my/?code=KODAGENT`. Kod dibawa ke Shop (tanpa kod: `DIGI002`), dan WhatsApp pergi ke nombor agent itu. Kod yang tiada dalam senarai pergi ke admin. Mesej WhatsApp sentiasa membawa kod agent. Butang WhatsApp ada di kaki laman, dan dalam chat apabila TP Bot tidak pasti atau pelanggan perlukan bantuan.

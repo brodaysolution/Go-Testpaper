@@ -3,6 +3,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { SYSTEM, SCHEMA, knowledge } from './prompt.js';
 import { LINKS } from './facts.js';
+export { News } from './news.js';
 
 const MAX_TEXT = { user: 500, assistant: 1200 }, MAX_TURNS = 12;
 // Laman di GitHub Pages memanggil Worker ini dari domain lain.
@@ -17,16 +18,24 @@ export default {
     res.headers.set('Vary', 'Origin');
     if (allowed) {
       res.headers.set('Access-Control-Allow-Origin', origin);
-      res.headers.set('Access-Control-Allow-Methods', 'GET, POST');
+      res.headers.set('Access-Control-Allow-Methods', 'GET, POST, DELETE');
       res.headers.set('Access-Control-Allow-Headers', 'Content-Type');
       res.headers.set('Access-Control-Max-Age', '86400');
     }
     return res;
   },
+  // Sekali sehari: semak produk baru dan hantar notifikasi.
+  async scheduled(event, env) {
+    const res = await news(env).fetch('https://news/check');
+    console.log('Semakan produk baru', res.status, await res.text());
+  },
 };
+
+const news = env => env.NEWS.get(env.NEWS.idFromName('news'));
 
 async function handle(req, env, allowed) {
   const url = new URL(req.url);
+  if (url.pathname === '/api/push') return push(req, env, allowed);
   if (url.pathname !== '/api/ask') return json({ error: 'not_found' }, 404);
   if (req.method === 'GET') return json({ on: Boolean(env.ANTHROPIC_API_KEY) });
   if (req.method !== 'POST') return json({ error: 'method' }, 405);
@@ -48,6 +57,17 @@ async function handle(req, env, allowed) {
     else console.error('Jawapan tak boleh dibaca', e);
     return json({ error: 'failed' }, 502);
   }
+}
+
+async function push(req, env, allowed) {
+  if (!['GET', 'POST', 'DELETE'].includes(req.method)) return json({ error: 'method' }, 405);
+  if (req.method !== 'GET') {
+    if (!allowed) return json({ error: 'origin' }, 403);
+    const { success } = await env.ASK_LIMIT.limit({ key: 'push:' + (req.headers.get('CF-Connecting-IP') || 'local') });
+    if (!success) return json({ error: 'busy' }, 429);
+  }
+  const res = await news(env).fetch('https://news/', { method: req.method, body: req.method === 'GET' ? undefined : await req.text() });
+  return new Response(res.body, res); // pengepala boleh diubah
 }
 
 export function readMessages(body) {

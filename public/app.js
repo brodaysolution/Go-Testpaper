@@ -1,6 +1,7 @@
 import { API, COVER, listBody, compact, rows, priceOf } from './catalog.js';
 import { buildIndex, search } from './search.js';
 import { setupAsk } from './ask.js';
+import { setupNews } from './news.js';
 import { DEFAULT_CODE, agentCode, whatsapp } from './agent.js';
 
 const $ = id => document.getElementById(id);
@@ -140,6 +141,7 @@ $('more').onclick = () => {
 for (const k of [...Object.keys(FACETS), 'sort']) $(k).onchange = e => { state[k] = e.target.value; update(); };
 
 update();
+setupNews({ $, el });
 fetch('data/agents.json').then(r => r.json()).then(a => { agents = a; updateContact(); }).catch(() => { /* kekal ke admin */ });
 try {
   const r = await fetch('data/products.json');

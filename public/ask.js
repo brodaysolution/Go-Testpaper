@@ -1,7 +1,8 @@
 // Panel TP Bot. pick(query, max) dan byCode(kod) pulangkan produk, card(p) lukis satu produk.
-// Alamat Worker AI. Kosong = domain yang sama.
-const WORKER = 'https://go-testpaper.brodaysolution.workers.dev';
+import { WORKER } from './agent.js';
 const API = WORKER + '/api/ask';
+// Chat disimpan dalam telefon pelanggan sahaja, dan dibuang 7 hari selepas mesej terakhir.
+const KEEP = 7 * 864e5, MAX_SAVED = 20;
 
 export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) {
   try {
@@ -11,12 +12,15 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
 
   const box = $('ask'), log = $('log'), input = $('askq'), send = $('asksend');
   const history = [];
+  let turns = []; // [{ text, data }]: soalan dan jawapan penuh, untuk dilukis semula
+  const store = () => { try { if (turns.length) localStorage.setItem('chat', JSON.stringify({ at: Date.now(), turns })); else localStorage.removeItem('chat'); } catch { /* tiada storan */ } };
   const mouse = matchMedia('(hover: hover)').matches;
   // Panel tak mengunci laman: senarai di belakang masih boleh ditatal dan ditekan.
   const toggle = open => {
     if (open) box.show(); else box.close();
     $('askopen').hidden = open;
     document.body.classList.toggle('asking', open);
+    if (open && log.lastElementChild?.matches('.msg')) jump(log.lastElementChild);
     if (!open) $('askopen').focus({ preventScroll: true }); else if (mouse) input.focus(); else $('askclose').focus();
   };
   $('askopen').hidden = false;
@@ -44,6 +48,49 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
     return el('a', { className: 'admin', target: '_blank', rel: 'noopener', textContent: label, href });
   };
 
+  // Lukis satu jawapan. Produk dan harga sentiasa daripada katalog semasa, juga untuk chat lama.
+  function answer(wait, text, { reply, points = [], codes = [], searches = [], question, options = [], admin, link }) {
+    wait.replaceChildren(el('p', { textContent: reply }));
+    if (points.length) wait.append(el('ul', { className: 'points' }, ...points.map(t => el('li', { textContent: t }))));
+    const seen = new Set();
+    let found = 0;
+    const chosen = codes.map(byCode).filter(Boolean);
+    if (chosen.length) {
+      chosen.forEach(p => seen.add(p.code));
+      found += chosen.length;
+      wait.append(el('ul', {}, ...chosen.map(p => card(p))));
+    }
+    for (const s of searches) {
+      const all = pick(s.query, s.max_price), items = all.filter(p => !seen.has(p.code)).slice(0, chosen.length ? 2 : 3);
+      if (!items.length) continue;
+      items.forEach(p => seen.add(p.code));
+      found += items.length;
+      wait.append(el('h3', { textContent: s.title }), el('ul', {}, ...items.map(p => card(p))));
+      if (all.length > items.length && !s.max_price) wait.append(el('button', { type: 'button', className: 'all', textContent: `Lihat semua ${all.length} produk`, onclick: () => { toggle(false); showAll(s.query); } }));
+    }
+    if (searches.length && !found) wait.append(el('p', { textContent: 'Tiada produk yang sepadan dalam katalog buat masa ini. Cuba tahap, subjek atau bajet lain.' }));
+    if (link) wait.append(el('a', { className: 'link', target: '_blank', rel: 'noopener', textContent: link.title, href: link.href }));
+    if (admin) {
+      wait.append(support(text));
+    }
+    if (question) wait.append(el('p', { className: 'next', textContent: question }));
+    if (options.length) wait.append(el('div', { className: 'quick' }, ...options.map(t => el('button', { type: 'button', textContent: t, onclick: () => submit(t) }))));
+    history.push({ role: 'user', content: text }, { role: 'assistant', content: [reply, ...points, question].filter(Boolean).join('\n') + (chosen.length ? ` [Dipaparkan: ${chosen.map(p => p.code).join(', ')}]` : '') || '-' });
+  }
+
+  function remember(text, data) {
+    $('asknew').hidden = false;
+    turns = [...turns, { text, data }].slice(-MAX_SAVED);
+  }
+
+  $('asknew').onclick = () => {
+    if (send.disabled) return;
+    turns = []; history.length = 0; store();
+    log.querySelectorAll('.msg').forEach((m, i) => { if (i) m.remove(); });
+    $('asktries').hidden = false; $('asknew').hidden = true;
+    input.value = ''; log.scrollTop = 0;
+  };
+
   async function submit(text) {
     text = text.trim();
     if (!text || send.disabled) return;
@@ -59,33 +106,10 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
         body: JSON.stringify({ messages: [...history.slice(-10), { role: 'user', content: text }] }),
       });
       if (!r.ok) throw r.status;
-      const { reply, points = [], codes = [], searches, question, options = [], admin, link } = await r.json();
-      wait.replaceChildren(el('p', { textContent: reply }));
-      if (points.length) wait.append(el('ul', { className: 'points' }, ...points.map(t => el('li', { textContent: t }))));
-      const seen = new Set();
-      let found = 0;
-      const chosen = codes.map(byCode).filter(Boolean);
-      if (chosen.length) {
-        chosen.forEach(p => seen.add(p.code));
-        found += chosen.length;
-        wait.append(el('ul', {}, ...chosen.map(p => card(p))));
-      }
-      for (const s of searches) {
-        const all = pick(s.query, s.max_price), items = all.filter(p => !seen.has(p.code)).slice(0, chosen.length ? 2 : 3);
-        if (!items.length) continue;
-        items.forEach(p => seen.add(p.code));
-        found += items.length;
-        wait.append(el('h3', { textContent: s.title }), el('ul', {}, ...items.map(p => card(p))));
-        if (all.length > items.length && !s.max_price) wait.append(el('button', { type: 'button', className: 'all', textContent: `Lihat semua ${all.length} produk`, onclick: () => { toggle(false); showAll(s.query); } }));
-      }
-      if (searches.length && !found) wait.append(el('p', { textContent: 'Tiada produk yang sepadan dalam katalog buat masa ini. Cuba tahap, subjek atau bajet lain.' }));
-      if (link) wait.append(el('a', { className: 'link', target: '_blank', rel: 'noopener', textContent: link.title, href: link.href }));
-      if (admin) {
-        wait.append(support(text));
-      }
-      if (question) wait.append(el('p', { className: 'next', textContent: question }));
-      if (options.length) wait.append(el('div', { className: 'quick' }, ...options.map(t => el('button', { type: 'button', textContent: t, onclick: () => submit(t) }))));
-      history.push({ role: 'user', content: text }, { role: 'assistant', content: [reply, ...points, question].filter(Boolean).join('\n') + (chosen.length ? ` [Dipaparkan: ${chosen.map(p => p.code).join(', ')}]` : '') || '-' });
+      const data = await r.json();
+      answer(wait, text, data);
+      remember(text, data);
+      store();
     } catch (e) {
       wait.replaceChildren(el('p', { textContent: e === 429 ? 'Terlalu banyak soalan sekarang. Cuba lagi dalam seminit.' : 'AI tak dapat menjawab sekarang. Cuba lagi, atau WhatsApp kami.' }), ...(e === 429 ? [] : [support(text)]));
       input.value = text;
@@ -95,4 +119,18 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
     send.disabled = false;
     if (mouse) input.focus();
   }
+
+  // Pulangkan chat yang belum luput.
+  try {
+    const old = JSON.parse(localStorage.getItem('chat'));
+    if (old && Date.now() - old.at < KEEP) {
+      for (const { text, data } of old.turns) {
+        log.querySelectorAll('.quick').forEach(q => q.remove());
+        say('me', el('p', { textContent: text }));
+        answer(say('ai'), text, data);
+        remember(text, data);
+      }
+      $('asktries').hidden = true;
+    } else store();
+  } catch { store(); }
 }

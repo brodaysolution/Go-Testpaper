@@ -13,6 +13,9 @@
 <meta property="og:url" content="https://go.testpaper.com.my/">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/app-180.png">
+<link rel="manifest" href="iphone.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Testpaper">
 <link rel="preload" href="fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -21,15 +24,17 @@
 <link rel="modulepreload" href="catalog.js">
 <link rel="modulepreload" href="ask.js">
 <link rel="modulepreload" href="agent.js">
+<link rel="modulepreload" href="news.js">
 <link rel="preload" href="data/products.json" as="fetch" crossorigin>
 </head>
 <body>
 <header class="band hero">
   <div class="top">
     <a href="./" aria-label="Testpaper, mula semula"><img src="assets/logo.webp" width="600" height="262" alt="Testpaper.com.my"></a>
+    <button type="button" id="bell" aria-label="Notifikasi produk baru" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7ZM10 20.5h4"/></svg><span>Notifikasi</span></button>
     <a class="shop" href="https://shop.testpaper.com.my">Pergi ke Shop</a>
   </div>
-  <h1>One Stop Centre Bahan Pembelajaran Standard Terkini <span aria-hidden="true">☺️</span></h1>
+  <h1>One Stop Centre <br>Bahan Pembelajaran Standard Terkini&nbsp;<span aria-hidden="true">☺️</span></h1>
   <p class="lead">Cari bahan atau kelas ikut tahun, subjek atau peperiksaan. Pra-sekolah hingga Sekolah Menengah, PPKI dan RPH di Testpaper harini!</p>
 </header>
 
@@ -70,8 +75,14 @@
   <p>Perlukan bantuan? <a class="wa" id="walabel" href="https://wa.me/60124776184" target="_blank" rel="noopener">WhatsApp admin Testpaper</a></p>
 </footer>
 <button type="button" id="askopen" hidden><img src="assets/tp-bot.svg" width="72" height="72" alt=""><span>Tanya TP Bot</span></button>
+<dialog id="news" aria-labelledby="newstitle">
+  <header><h2 id="newstitle">Notifikasi produk baru</h2>
+    <button type="button" id="newsclose" aria-label="Tutup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div id="newsbody"></div>
+</dialog>
 <dialog id="ask" aria-labelledby="asktitle">
   <header><img src="assets/tp-bot.svg#diam" width="46" height="46" alt=""><h2 id="asktitle">TP Bot</h2>
+    <button type="button" id="asknew" hidden>Chat baru</button>
     <button type="button" id="askclose" aria-label="Tutup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
   <div id="log" aria-live="polite">
     <div class="msg ai"><p>Hai, saya TP Bot. Tanya tentang bahan, kelas, peperiksaan atau istilah sekolah.</p></div>

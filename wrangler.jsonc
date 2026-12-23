@@ -11,5 +11,9 @@
   "vars": { "MODEL": "claude-haiku-5-5" },
   // Had soalan AI bagi setiap pelawat, seminit.
   "ratelimits": [{ "name": "ASK_LIMIT", "namespace_id": "7001", "simple": { "limit": 8, "period": 60 } }],
+  // Notifikasi produk baru: senarai telefon disimpan dalam Durable Object, disemak 11:07 pagi waktu Malaysia.
+  "durable_objects": { "bindings": [{ "name": "NEWS", "class_name": "News" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["News"] }],
+  "triggers": { "crons": ["7 3 * * *"] },
   "observability": { "enabled": true }
 }

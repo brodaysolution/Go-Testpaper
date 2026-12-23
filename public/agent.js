@@ -1,5 +1,7 @@
 // Kod agent dan pautan WhatsApp. Link agent: https://go.testpaper.com.my/?code=KODAGENT
 // Senarai agent (data/agents.json) disalin oleh sync daripada page Megadeals di Kompas.
+// Alamat Worker (AI dan notifikasi).
+export const WORKER = 'https://go-testpaper.brodaysolution.workers.dev';
 export const ADMIN = '60124776184';
 // Kod untuk link Shop bila pelanggan datang tanpa kod agent.
 export const DEFAULT_CODE = 'DIGI002';

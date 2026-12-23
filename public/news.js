@@ -1,0 +1,87 @@
+// Butang loceng: notifikasi produk baru dan "Tambah ke skrin utama".
+import { WORKER } from './agent.js';
+const API = WORKER + '/api/push';
+const ua = navigator.userAgent;
+const IOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+// Pelayar dalam Facebook, Instagram, TikTok dan lain-lain tak menyokong notifikasi.
+const INAPP = /FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|BytedanceWebview|Line\/|; wv\)/.test(ua);
+const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const CAN_PUSH = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+
+// Chrome perlukan start_url. iPhone pula simpan app berasingan daripada Safari, jadi tanpa start_url
+// app dibuka dengan alamat laman semasa dan kod agent dalam alamat itu ikut sekali.
+if (!IOS) document.querySelector('link[rel=manifest]').href = 'app.webmanifest';
+
+let prompt; // tawaran pasang daripada Chrome
+let redraw = () => {};
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; redraw(); });
+addEventListener('appinstalled', () => { prompt = null; redraw(); });
+
+const save = (method, sub) => fetch(API, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(sub), signal: AbortSignal.timeout(20000) }).then(r => { if (!r.ok) throw new Error(r.status); });
+
+export async function setupNews({ $, el }) {
+  const box = $('news'), body = $('newsbody');
+  let sub = null, busy = false, error = '';
+  const reg = CAN_PUSH && (!IOS || installed()) ? await navigator.serviceWorker.register('sw.js').catch(() => null) : null;
+  if (reg) sub = await reg.pushManager.getSubscription().catch(() => null);
+
+  async function on() {
+    if (await Notification.requestPermission() !== 'granted') return;
+    await navigator.serviceWorker.ready;
+    const { key } = await (await fetch(API, { signal: AbortSignal.timeout(20000) })).json();
+    const s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+    // Pelayan tak dapat dihubungi: batalkan, supaya butang tak menunjukkan "hidup" secara palsu.
+    try { await save('POST', s); } catch (e) { await s.unsubscribe(); throw e; }
+    sub = s;
+  }
+  async function off() {
+    await save('DELETE', sub).catch(() => { /* alamat mati dibuang sendiri oleh Worker */ });
+    await sub.unsubscribe();
+    sub = null;
+  }
+  const run = job => async () => {
+    if (busy) return;
+    busy = true; error = ''; redraw();
+    try { await job(); } catch (e) { console.error(e); error = 'Tak berjaya sekarang. Cuba lagi sebentar.'; }
+    busy = false; redraw();
+  };
+
+  const p = (textContent, className = '') => el('p', { textContent, className });
+  const button = (textContent, onclick, className = 'main') => el('button', { type: 'button', textContent, onclick, className, disabled: busy });
+  const steps = (...list) => el('ol', {}, ...list.map(textContent => el('li', { textContent })));
+
+  redraw = () => {
+    const out = [];
+    $('bell').classList.toggle('on', !!sub);
+    if (IOS && !installed()) {
+      out.push(p('Di iPhone, tambah Testpaper ke skrin utama dahulu. Selepas itu notifikasi boleh dihidupkan.'),
+        INAPP ? steps('Buka go.testpaper.com.my dalam Safari.', 'Tekan butang Kongsi, kemudian “Tambah ke Skrin Utama” (Add to Home Screen).', 'Buka Testpaper dari ikon baru itu dan tekan loceng.')
+          : steps('Tekan butang Kongsi (kotak dengan anak panah ke atas) pada Safari.', 'Pilih “Tambah ke Skrin Utama” (Add to Home Screen).', 'Buka Testpaper dari ikon baru itu dan tekan loceng.'));
+    } else if (!reg) {
+      out.push(p('Pelayar ini tak menyokong notifikasi. Buka go.testpaper.com.my dalam Chrome (Android) atau Safari (iPhone).'));
+    } else if (sub) {
+      out.push(p('Notifikasi sudah hidup. Kami beritahu bila ada produk atau kelas baru, paling banyak sekali sehari.'), button('Matikan notifikasi', run(off), 'plain'));
+    } else if (Notification.permission === 'denied') {
+      out.push(p('Notifikasi untuk laman ini telah disekat. Buka tetapan laman pada pelayar atau telefon, benarkan Notifikasi, kemudian muat semula.'));
+    } else {
+      out.push(p('Kami beritahu bila ada produk atau kelas baru, paling banyak sekali sehari. Tak perlu nama atau nombor telefon.'), button(busy ? 'Sebentar…' : 'Hidupkan notifikasi', run(on)));
+    }
+    if (error) out.push(p(error, 'bad'));
+    if (!installed() && prompt) out.push(button('Tambah ke skrin utama', async () => { const x = prompt; prompt = null; await x.prompt(); await x.userChoice; redraw(); }, 'plain'));
+    else if (!installed() && !IOS && /Android/.test(ua) && !INAPP) out.push(p('Untuk letak ikon Testpaper di skrin utama: buka menu ⋮ pada pelayar dan pilih “Tambah ke skrin utama”.', 'hint'));
+    body.replaceChildren(...out);
+  };
+  redraw();
+
+  $('bell').hidden = false;
+  $('bell').onclick = () => { error = ''; redraw(); box.showModal(); };
+  $('newsclose').onclick = () => box.close();
+  box.onclick = e => { if (e.target === box) box.close(); };
+
+  // Buka panel sekali bila app baru dipasang, sebab langkah seterusnya ialah menghidupkan notifikasi.
+  try {
+    if (installed() && reg && !sub && Notification.permission === 'default' && !localStorage.getItem('newsasked')) { localStorage.setItem('newsasked', 1); box.showModal(); }
+    // Alamat push boleh bertukar sendiri, jadi daftar semula sebulan sekali.
+    if (sub && Date.now() - (localStorage.getItem('newsat') || 0) > 30 * 864e5) save('POST', sub).then(() => localStorage.setItem('newsat', Date.now())).catch(() => {});
+  } catch { /* tiada storan */ }
+}

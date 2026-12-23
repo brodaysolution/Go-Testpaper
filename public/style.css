@@ -15,9 +15,11 @@ button,input,select{font:inherit;color:inherit}
 .hero{background:var(--sun) repeating-linear-gradient(0deg,#0000 0 27px,#fff6 27px 28px);background-image:repeating-linear-gradient(0deg,#0000 0 27px,#fff6 27px 28px),repeating-linear-gradient(90deg,#0000 0 27px,#fff6 27px 28px);padding-block:14px 12px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .top img{display:block;height:72px;width:auto}
+.top #bell{margin-left:auto}#bell{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;border:0;background:none;font-weight:600;font-size:15px;cursor:pointer}
+#bell.on svg{fill:var(--ink)}
 .shop{font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center;text-underline-offset:4px}
-h1{font-size:clamp(28px,5vw,48px);line-height:1.1;font-weight:700;margin:18px 0 8px;max-width:17em;text-wrap:balance}
-.lead{margin:0 0 10px;max-width:44em;font-weight:500;font-size:18px;line-height:1.45}
+h1{font-size:min(4.3vw,54px);line-height:1.12;font-weight:700;letter-spacing:-.01em;margin:18px 0 10px}
+.lead{margin:0 0 10px;text-wrap:pretty;font-weight:500;font-size:17px;line-height:1.45}
 
 .bar{position:sticky;top:0;z-index:2;background:linear-gradient(var(--sun) 50%,#0000 50%);padding-block:10px;display:flex;gap:10px}
 .box{flex:1;display:flex;align-items:center;gap:12px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding-inline:16px 6px;box-shadow:0 4px 0 var(--ink)}
@@ -36,8 +38,9 @@ svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:
 dialog{position:fixed;z-index:4;inset:auto 20px 20px auto;width:400px;height:min(600px,calc(100dvh - 40px));max-width:none;max-height:none;margin:0;padding:0;border:2.5px solid var(--ink);border-radius:20px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 12px 40px #1c1a4a40}
 dialog[open]{display:flex;flex-direction:column}
 dialog header{display:flex;align-items:center;gap:10px;background:var(--sun);padding:5px 6px 5px 12px}
-#asktitle{font-size:18px;margin:0;flex:1}
-#askclose{border:0;background:none;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+#asktitle,#newstitle{font-size:18px;margin:0;flex:1}
+#asknew{border:0;background:none;min-height:44px;padding:0 6px;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#askclose,#newsclose{border:0;background:none;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
 #log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px}
 .msg{margin-bottom:18px;scroll-margin-top:16px}.msg p{margin:0 0 10px;overflow-wrap:anywhere;white-space:pre-line}
 .me{width:fit-content;margin-left:auto;max-width:85%;background:var(--ink);color:#fff;border-radius:16px 16px 4px 16px;padding:10px 14px}.me p{margin:0}
@@ -54,6 +57,12 @@ dialog header{display:flex;align-items:center;gap:10px;background:var(--sun);pad
 #askq{height:50px;border:2px solid var(--ink);border-radius:14px;padding-inline:14px;font-size:16px}
 #asksend{border-radius:14px}#asksend:disabled{opacity:.5}
 small{grid-column:1/-1;font-size:13px;color:var(--soft)}
+
+#news{inset:0;margin:auto;width:min(420px,calc(100vw - 32px));height:fit-content;max-height:calc(100dvh - 32px)}
+#news::backdrop{background:#1c1a4a80}
+#newsbody{padding:16px;overflow-y:auto;display:grid;gap:12px}#newsbody p{margin:0}
+#newsbody ol{margin:0;padding-left:22px;display:grid;gap:8px}#newsbody .hint{font-size:14px;color:var(--soft)}#newsbody .bad{color:var(--pink);font-weight:600}
+#newsbody button{min-height:48px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-weight:600;cursor:pointer}#newsbody .main{border-color:var(--pink);background:var(--pink);color:#fff}#newsbody button:disabled{opacity:.6}
 
 .tries,.levels{display:flex;gap:8px 28px;flex-wrap:wrap;align-items:center}
 .row{display:flex;align-items:center;gap:6px}.row span{font-size:14px;color:var(--soft);margin-right:4px}
@@ -87,8 +96,8 @@ footer p{margin:0}
 @media(max-width:640px){
   .box{gap:8px;padding-inline:12px 2px}#q{font-size:16px;height:52px}
   .card{grid-template-columns:92px 1fr;gap:12px}.card img{width:92px;height:128px}.buy b{font-size:15px}.go{padding-inline:12px}
-  .hero{padding-block:8px 4px}.top img{height:50px}h1{font-size:22px;margin:4px 0}.lead{font-size:14px;line-height:1.4;margin-bottom:6px}
-  .tries{display:none}
+  .hero{padding-block:8px 4px}.top img{height:50px}h1{font-size:min(8vw,34px);margin:6px 0;text-wrap:balance}h1 br{display:none}.lead{font-size:14px;line-height:1.4;margin-bottom:6px}
+  .tries{display:none}.top{gap:10px}#bell,.shop{font-size:14px}
   #askopen.mini{padding-right:6px}#askopen.mini span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   .levels{display:grid;gap:6px;margin-top:6px}
   .row{display:grid;grid-template-columns:72px repeat(6,1fr);gap:5px}.row span{margin:0}
@@ -98,7 +107,8 @@ footer p{margin:0}
   select{height:44px;margin:0;padding-inline:8px}
   .status{margin:4px 0}
   /* Panel TP Bot: separuh skrin, senarai masih nampak di atas. */
-  dialog{inset:auto 0 var(--kb,0px) 0;width:auto;height:min(50dvh,var(--vh,100dvh));border-width:2.5px 0 0;border-radius:20px 20px 0 0;box-shadow:0 -8px 30px #1c1a4a33}
+  #ask{inset:auto 0 var(--kb,0px) 0;width:auto;height:min(50dvh,var(--vh,100dvh));border-width:2.5px 0 0;border-radius:20px 20px 0 0;box-shadow:0 -8px 30px #1c1a4a33}
   .asking{padding-bottom:50dvh}
   #log{padding:12px 16px}#askform{padding:8px 12px max(8px,env(safe-area-inset-bottom));gap:4px 8px}#askq{height:44px}small{font-size:12px}
 }
+@media(max-width:350px){#bell span{display:none}#bell{padding:0 10px}}
