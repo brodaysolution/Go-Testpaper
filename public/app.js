@@ -6,7 +6,7 @@ const $ = id => document.getElementById(id);
 const SHOP = 'https://shop.testpaper.com.my', STEP = 24;
 const LEVELS = ['Prasekolah', ...[1, 2, 3, 4, 5, 6].map(n => 'Tahun ' + n), ...[1, 2, 3, 4, 5].map(n => 'Tingkatan ' + n), 'Tingkatan 6'];
 const TRIES = ['RPH 2027', 'UASA tahun 6', 'UPKK', 'PKSK', 'SPM', 'Percuma'];
-const FACETS = { subjects: 'Semua', types: 'Semua', exams: 'Semua' };
+const FACETS = { subjects: 'Semua subjek', types: 'Semua jenis', exams: 'Semua peperiksaan' };
 const PARAM = { q: 'q', level: 'tahap', subjects: 'subjek', types: 'jenis', exams: 'peperiksaan', sort: 'susun' };
 
 const params = new URLSearchParams(location.search);
@@ -23,7 +23,17 @@ const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.crea
 const inLevel = (p, l) => p.levels.some(x => x === l || x.startsWith(l + ' '));
 
 for (const t of TRIES) $('tries').append(el('button', { type: 'button', textContent: t, onclick: () => { clearAll(); state.q = t; update(); } }));
-for (const l of LEVELS) $('levels').append(el('button', { type: 'button', textContent: l, onclick: () => { state.level = state.level === l ? '' : l; update(); } }));
+// Semua tahap nampak sekali gus: satu baris untuk Tahun, satu baris untuk Tingkatan.
+const levelButton = (l, text = l) => {
+  const b = el('button', { type: 'button', textContent: text, onclick: () => { state.level = state.level === l ? '' : l; update(); } });
+  b.dataset.level = l;
+  b.setAttribute('aria-label', l || text);
+  return b;
+};
+const levelRow = (name, ...kids) => el('div', { className: 'row' }, el('span', { textContent: name }), ...kids);
+$('levels').append(
+  levelRow('Tahap', levelButton('', 'Semua'), levelButton('Prasekolah')),
+  ...['Tahun', 'Tingkatan'].map(t => levelRow(t, ...[1, 2, 3, 4, 5, 6].map(n => levelButton(`${t} ${n}`, n)))));
 
 function card(p, i = 9) {
   const { text, was } = priceOf(p), qs = carry.toString();
@@ -64,7 +74,7 @@ function update({ typing = false } = {}) {
   if (!typing) $('q').value = state.q;
   $('clear').hidden = !state.q;
   $('sort').value = state.sort;
-  [...$('levels').children].forEach(b => b.setAttribute('aria-pressed', b.textContent === state.level));
+  document.querySelectorAll('#levels button').forEach(b => b.setAttribute('aria-pressed', b.dataset.level === state.level));
   const url = new URLSearchParams(carry);
   for (const [k, name] of Object.entries(PARAM)) if (state[k]) url.set(name, state[k]);
   history.replaceState(null, '', location.pathname + (url.size ? '?' + url : ''));
@@ -92,8 +102,9 @@ function update({ typing = false } = {}) {
   draw();
 }
 
+// Untuk TP Bot: produk yang sepadan, yang terbaru didahulukan.
 function pick(q, max) {
-  const items = search(index, q).items;
+  const items = search(index, q, { fresh: 10 }).items;
   return max ? items.filter(p => priceOf(p).low <= max) : items;
 }
 
@@ -119,7 +130,7 @@ try {
   index = buildIndex(list);
   update();
   setTimeout(refresh, 4000, list); // biar gambar siap dulu
-  setupAsk({ $, el, card, pick, showAll: q => { clearAll(); state.q = q; update(); $('form').scrollIntoView(); } });
+  setupAsk({ $, el, card, pick, byCode: c => index.docs.find(d => d.p.code === c)?.p, showAll: q => { clearAll(); state.q = q; update(); $('form').scrollIntoView(); } });
 } catch (e) {
   console.error(e);
   $('status').replaceChildren('Produk tak dapat dimuatkan. ', el('a', { href: SHOP, textContent: 'Cari terus di Shop' }));

@@ -1,0 +1,731 @@
+{
+ "classes": [
+  {
+   "code": "AL3602",
+   "name": "Langganan AIP Academic Phase Tahun 6 2027 : Edisi 1",
+   "price": "RM335.00",
+   "low": 335,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 6"
+   ],
+   "subjects": [
+    "Artikulasi Penulisan",
+    "Bahasa Inggeris",
+    "Bahasa Melayu",
+    "Kecerdasan Insaniah",
+    "Kecerdasan Intelek",
+    "Keperibadian"
+   ]
+  },
+  {
+   "code": "AL3600",
+   "name": "Langganan AIP Academic Phase Tahun 4 2027 : Edisi 1",
+   "price": "RM295.00",
+   "low": 295,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 4"
+   ],
+   "subjects": [
+    "Bahasa Inggeris",
+    "Bahasa Melayu",
+    "Kecerdasan Intelek",
+    "Matematik",
+    "Sains"
+   ]
+  },
+  {
+   "code": "AL3599",
+   "name": "Langganan Kelas Cemerlang MPTg3 2027",
+   "price": "RM48.00",
+   "low": 48,
+   "was": 60,
+   "end": "2027-01-11 00:00:00",
+   "levels": [
+    "Tingkatan 2"
+   ],
+   "subjects": [
+    "Bahasa Inggeris",
+    "Bahasa Melayu"
+   ]
+  },
+  {
+   "code": "AL3598",
+   "name": "Langganan Kelas Intelek UASA Tingkatan 2 2027",
+   "price": "RM48.00",
+   "low": 48,
+   "was": 60,
+   "end": "2027-01-11 00:00:00",
+   "levels": [
+    "Tingkatan 2"
+   ],
+   "subjects": [
+    "Bahasa Inggeris",
+    "Bahasa Melayu"
+   ]
+  },
+  {
+   "code": "AL3597",
+   "name": "Langganan Kelas Cemerlang UASA Tingkatan 1 2027",
+   "price": "RM48.00",
+   "low": 48,
+   "was": 60,
+   "end": "2027-01-11 00:00:00",
+   "levels": [
+    "Tingkatan 1"
+   ],
+   "subjects": [
+    "Bahasa Inggeris",
+    "Bahasa Melayu"
+   ]
+  },
+  {
+   "code": "AL3596",
+   "name": "(Pre-Launch) - Langganan Kelas Cemerlang UASA Tahun 5 2027",
+   "price": "RM55.00-RM900.00",
+   "low": 55,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 5"
+   ],
+   "subjects": [
+    "Bahasa Inggeris",
+    "Bahasa Melayu",
+    "Matematik",
+    "Sains",
+    "Sejarah"
+   ]
+  },
+  {
+   "code": "AL3595",
+   "name": "(Pre-Launch) - Langganan Kelas Cemerlang MPT4 2027",
+   "price": "RM55.00-RM900.00",
+   "low": 55,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 4"
+   ],
+   "subjects": [
+    "Bahasa Melayu",
+    "Bahasa Inggeris",
+    "Matematik",
+    "Sains",
+    "Sejarah"
+   ]
+  },
+  {
+   "code": "AL3594",
+   "name": "(Pre-Launch) - Pakej Langganan Kelas Fast-Track PKSK Tahun 6 2027",
+   "price": "RM79.00-RM790.00",
+   "low": 79,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 6"
+   ],
+   "subjects": [
+    "Artikulasi Penulisan",
+    "Kecerdasan Insaniah",
+    "Kecerdasan Intelek"
+   ]
+  },
+  {
+   "code": "AL3586",
+   "name": "(Khas Cuti Sekolah) : Kelas Cemerlang MPT4 2027",
+   "price": "RM55.00",
+   "low": 55,
+   "was": 89,
+   "end": "2026-12-15 00:00:00",
+   "levels": [
+    "Tahun 4"
+   ],
+   "subjects": [
+    "Bahasa Melayu",
+    "Bahasa Inggeris",
+    "Matematik",
+    "Sains"
+   ]
+  },
+  {
+   "code": "AL3585",
+   "name": "(Percuma) Bengkel Math Genius : Sesuai Murid Tahun 4 , 5 dan 6",
+   "price": "FREE",
+   "low": 0,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 4",
+    "Tahun 5",
+    "Tahun 6"
+   ],
+   "subjects": [
+    "Matematik"
+   ]
+  },
+  {
+   "code": "AL3584",
+   "name": "Bengkel Smart KAFA Online 2027 : Kuasai Jawi & Teknik Kefahaman Al-Quran",
+   "price": "RM29.00",
+   "low": 29,
+   "was": 40,
+   "end": "2026-12-31 00:00:00",
+   "levels": [
+    "Tahun 3",
+    "Tahun 4",
+    "Tahun 5"
+   ],
+   "subjects": [
+    "Al-Quran & Jawi"
+   ]
+  },
+  {
+   "code": "AL3405",
+   "name": "(Khas Cuti Sekolah) : Kelas PKSK Power Up 2027",
+   "price": "RM49.00",
+   "low": 49,
+   "was": 68,
+   "end": null,
+   "levels": [
+    "Tahun 5"
+   ],
+   "subjects": [
+    "Artikulasi Penulisan",
+    "Kecerdasan Intelek",
+    "Pengetahuan Am",
+    "Bahasa Inggeris"
+   ]
+  },
+  {
+   "code": "AL3398",
+   "name": "(Percuma) Kelas Pengukuhan Bahasa Inggeris Tingkatan 4 2027",
+   "price": "FREE",
+   "low": 0,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 4"
+   ],
+   "subjects": [
+    "Bahasa Inggeris"
+   ]
+  },
+  {
+   "code": "AL3397",
+   "name": "(Percuma) Kelas Pengukuhan Bahasa Melayu Tingkatan 2 2027",
+   "price": "FREE",
+   "low": 0,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 2"
+   ],
+   "subjects": [
+    "Bahasa Melayu"
+   ]
+  },
+  {
+   "code": "AL3395",
+   "name": "(Percuma) Kelas Pengukuhan Sejarah Tahun 5 2027",
+   "price": "FREE",
+   "low": 0,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 5"
+   ],
+   "subjects": [
+    "Sejarah"
+   ]
+  },
+  {
+   "code": "AL3394",
+   "name": "(Percuma) Kelas Cemerlang Matriks Pembelajaran Tingkatan 3 2027",
+   "price": "FREE",
+   "low": 0,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 3"
+   ],
+   "subjects": [
+    "Bahasa Inggeris",
+    "Bahasa Melayu"
+   ]
+  },
+  {
+   "code": "AL3393",
+   "name": "(Percuma) Kelas Cemerlang Matriks Pembelajaran Tahun 4 2027",
+   "price": "FREE",
+   "low": 0,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 4"
+   ],
+   "subjects": [
+    "Bahasa Inggeris",
+    "Bahasa Melayu",
+    "Matematik",
+    "Sains",
+    "Sejarah"
+   ]
+  },
+  {
+   "code": "AL3391",
+   "name": "(Percuma) Kelas Gegar Skor KAFA 2027 : Sesuai Tahun 3, 4 dan 5",
+   "price": "FREE",
+   "low": 0,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 3",
+    "Tahun 4",
+    "Tahun 5"
+   ],
+   "subjects": [
+    "Adab",
+    "Aqidah",
+    "Bahasa Arab",
+    "Ibadah",
+    "Jawi",
+    "Sirah"
+   ]
+  },
+  {
+   "code": "AL2049",
+   "name": "Cikgu Nurul : Kelas Asas IQ (Gabungan) Tahun 5 dan 6",
+   "price": "RM25.00",
+   "low": 25,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 5",
+    "Tahun 6"
+   ],
+   "subjects": [
+    "Keperibadian"
+   ]
+  }
+ ],
+ "latest": [
+  {
+   "code": "TP3635",
+   "name": "Pembentukan Karakter Tahun 1 (KP2027) : SMART KIDS – Nota, RPH, Panduan & Kit Aktiviti Karakter Edisi VAK",
+   "price": "RM49.90",
+   "low": 49.9,
+   "was": 59.9,
+   "end": "2027-02-01 00:00:00",
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Pembentukan Karakter"
+   ]
+  },
+  {
+   "code": "TP3634",
+   "name": "Matematik 1 (KP2027) : SMART KIDS – Nota & Lembaran Kerja Edisi VAK",
+   "price": "RM59.90",
+   "low": 59.9,
+   "was": 69.9,
+   "end": "2027-02-01 00:00:00",
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Matematik"
+   ]
+  },
+  {
+   "code": "TP3633",
+   "name": "Pendidikan Islam Tahun 1 (KP2027) : SMART KIDS – Nota & Lembaran Kerja Edisi VAK",
+   "price": "RM59.90",
+   "low": 59.9,
+   "was": 69.9,
+   "end": "2027-02-01 00:00:00",
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Pendidikan Islam"
+   ]
+  },
+  {
+   "code": "TP3632",
+   "name": "RPH & RPT 2027 : (Pendidikan Khas) SK Pendidikan Asas Individu Ketidakupayaan Penglihatan Tahun 1",
+   "price": "RM20.00",
+   "low": 20,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": []
+  },
+  {
+   "code": "TP3631",
+   "name": "RPH & RPT 2027 : (Pendidikan Khas) SK Bahasa Isyarat Malaysia Tahun 1",
+   "price": "RM20.00",
+   "low": 20,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Bahasa Isyarat Malaysia"
+   ]
+  },
+  {
+   "code": "TP3630",
+   "name": "RPH & RPT 2027 : (Pendidikan Khas) SK Pendidikan Jasmani Tahun 1",
+   "price": "RM20.00",
+   "low": 20,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Pendidikan Jasmani"
+   ]
+  },
+  {
+   "code": "TP3629",
+   "name": "RPH & RPT 2027 : (Pendidikan Khas) SK Pendidikan Moral Tahun 1",
+   "price": "RM20.00",
+   "low": 20,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Pendidikan Moral"
+   ]
+  },
+  {
+   "code": "TP3628",
+   "name": "RPH & RPT 2027 : (Pendidikan Khas) SK Pengurusan Kehidupan Tahun 1",
+   "price": "RM20.00",
+   "low": 20,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Pengurusan Kehidupan"
+   ]
+  },
+  {
+   "code": "TP3627",
+   "name": "RPH & RPT 2027 : (Pendidikan Khas) SK Alam dan Manusia Tahun 1",
+   "price": "RM20.00",
+   "low": 20,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Alam dan Manusia"
+   ]
+  },
+  {
+   "code": "TP3626",
+   "name": "RPH & RPT 2027 : (Pendidikan Khas) SK Matematik Tahun 1",
+   "price": "RM20.00",
+   "low": 20,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Matematik"
+   ]
+  },
+  {
+   "code": "TP3625",
+   "name": "RPH & RPT 2027 : (Pendidikan Khas) SK Bahasa Inggeris Tahun 1",
+   "price": "RM20.00",
+   "low": 20,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Bahasa Inggeris"
+   ]
+  },
+  {
+   "code": "TP3624",
+   "name": "RPH & RPT 2027 : (Pendidikan Khas) SK Bahasa Melayu Tahun 1",
+   "price": "RM20.00",
+   "low": 20,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Bahasa Melayu"
+   ]
+  },
+  {
+   "code": "TP3623",
+   "name": "[PRE-ORDER] RPH & RPT 2027 : SMK Usul Ad-Din Tingkatan 1",
+   "price": "RM35.00",
+   "low": 35,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 1"
+   ],
+   "subjects": [
+    "Usul Al-Din"
+   ]
+  },
+  {
+   "code": "TP3622",
+   "name": "[PRE-ORDER] RPH & RPT 2027 : SMK Maharat Al-Quran Tingkatan 1",
+   "price": "RM35.00",
+   "low": 35,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 1"
+   ],
+   "subjects": [
+    "Maharat Al-Quran"
+   ]
+  },
+  {
+   "code": "TP3621",
+   "name": "[PRE-ORDER] RPH & RPT 2027 : SMK Al-Syariah Tingkatan 3",
+   "price": "RM35.00",
+   "low": 35,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 3"
+   ],
+   "subjects": [
+    "Al-Syariah"
+   ]
+  },
+  {
+   "code": "TP3620",
+   "name": "[PRE-ORDER] RPH & RPT 2027 : SMK Al-Syariah Tingkatan 2",
+   "price": "RM35.00",
+   "low": 35,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 2"
+   ],
+   "subjects": [
+    "Al-Syariah"
+   ]
+  },
+  {
+   "code": "TP3619",
+   "name": "[PRE-ORDER]RPH & RPT 2027 : SMK Al-Lughah Al-Arabiah Am-Mu'asirah Tingkatan 3",
+   "price": "RM35.00",
+   "low": 35,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 3"
+   ],
+   "subjects": [
+    "Lughah Arabiah Muasirah"
+   ]
+  },
+  {
+   "code": "TP3618",
+   "name": "[PRE-ORDER]RPH & RPT 2027 : SMK Al-Lughah Al-Arabiah Am-Mu'asirah Tingkatan 2",
+   "price": "RM35.00",
+   "low": 35,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 2"
+   ],
+   "subjects": [
+    "Lughah Arabiah Muasirah"
+   ]
+  },
+  {
+   "code": "TP3617",
+   "name": "[PRE-ORDER] RPH & RPT 2027 : SMK Usul Ad-Din Tingkatan 2",
+   "price": "RM35.00",
+   "low": 35,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 2"
+   ],
+   "subjects": [
+    "Usul Al-Din"
+   ]
+  },
+  {
+   "code": "TP3616",
+   "name": "[PRE-ORDER] RPH & RPT 2027 : SMK Usul Ad-Din Tingkatan 3",
+   "price": "RM35.00",
+   "low": 35,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 3"
+   ],
+   "subjects": [
+    "Usul Al-Din"
+   ]
+  },
+  {
+   "code": "TP3615",
+   "name": "[PRE-ORDER] RPH & RPT 2027 : SMK Maharat Al-Quran Tingkatan 3",
+   "price": "RM35.00",
+   "low": 35,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 3"
+   ],
+   "subjects": [
+    "Maharat Al-Quran"
+   ]
+  },
+  {
+   "code": "TP3614",
+   "name": "[PRE-ORDER] RPH & RPT 2027 : SMK Maharat Al-Quran Tingkatan 2",
+   "price": "RM35.00",
+   "low": 35,
+   "was": 0,
+   "end": null,
+   "levels": [],
+   "subjects": []
+  },
+  {
+   "code": "TP3613",
+   "name": "RPH & RPT 2027 : SMK Sains Tingkatan 1",
+   "price": "RM35.00",
+   "low": 35,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 1"
+   ],
+   "subjects": [
+    "Sains"
+   ]
+  },
+  {
+   "code": "TP3612",
+   "name": "RPH & RPT 2027 : SMK Pendidikan Jasmani dan Kesihatan Tingkatan 1",
+   "price": "RM35.00",
+   "low": 35,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 1"
+   ],
+   "subjects": [
+    "Pendidikan Jasmani dan Kesihatan"
+   ]
+  },
+  {
+   "code": "TP3611",
+   "name": "RPH & RPT 2027 : SMK Bahasa Arab Tingkatan 1",
+   "price": "RM35.00",
+   "low": 35,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 1"
+   ],
+   "subjects": [
+    "Bahasa Arab"
+   ]
+  },
+  {
+   "code": "TP3610",
+   "name": "RPH & RPT 2027 : SMK Bahasa Melayu Tingkatan 1",
+   "price": "RM35.00",
+   "low": 35,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 1"
+   ],
+   "subjects": [
+    "Bahasa Melayu"
+   ]
+  },
+  {
+   "code": "TP3609",
+   "name": "RPH & RPT 2027 : SMK Teknologi dan Digital Tingkatan 1",
+   "price": "RM35.00",
+   "low": 35,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 1"
+   ],
+   "subjects": [
+    "Teknologi"
+   ]
+  },
+  {
+   "code": "TP3608",
+   "name": "RPH & RPT 2027 : SMK Pendidikan Seni Visual Tingkatan 1",
+   "price": "RM35.00",
+   "low": 35,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 1"
+   ],
+   "subjects": [
+    "Pendidikan Seni Visual"
+   ]
+  },
+  {
+   "code": "TP3607",
+   "name": "RPH & RPT 2027 : SMK Matematik Tingkatan 1",
+   "price": "RM35.00",
+   "low": 35,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 1"
+   ],
+   "subjects": [
+    "Matematik"
+   ]
+  },
+  {
+   "code": "TP3606",
+   "name": "Alam dan Manusia Tahun 1 (KP2027) : SMART KIDS – Nota & Lembaran Kerja Edisi VAK",
+   "price": "RM59.90",
+   "low": 59.9,
+   "was": 79.9,
+   "end": "2027-02-01 00:00:00",
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Alam dan Manusia"
+   ]
+  }
+ ]
+}

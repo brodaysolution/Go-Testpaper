@@ -33,3 +33,14 @@ export function priceOf(p, now = Date.now()) {
   if (over) return { text: 'RM' + p.was.toFixed(2), low: p.was, was: 0 };
   return { text: p.low === 0 && /free/i.test(p.price) ? 'Percuma' : p.price.replace('-', ' – '), low: p.low, was: p.was };
 }
+
+// Ringkasan untuk TP Bot: kelas yang belum luput tahunnya dan 30 modul terbaru.
+export function brief(list, now = Date.now()) {
+  const year = new Date(now + 45 * 864e5).getFullYear();
+  const live = p => { const y = p.name.match(/20[2-9]\d/g); return !y || Math.max(...y) >= year; };
+  const slim = ({ code, name, price, low, was, end, levels, subjects }) => ({ code, name, price, low, was, end, levels, subjects: subjects.slice(0, 6) });
+  return {
+    classes: list.filter(p => p.view === 'activity' && live(p)).map(slim),
+    latest: list.filter(p => p.view === 'modules').slice(0, 30).map(slim),
+  };
+}

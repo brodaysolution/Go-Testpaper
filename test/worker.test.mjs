@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker, { readMessages } from '../worker/index.js';
+import { brief } from '../public/catalog.js';
+import { knowledge } from '../worker/prompt.js';
 
 const env = { ANTHROPIC_API_KEY: 'x', MODEL: 'm', ASK_LIMIT: { limit: async () => ({ success: true }) } };
 const post = (body, origin = 'https://go.test') => new Request('https://go.test/api/ask', { method: 'POST', body, headers: { Origin: origin } });
@@ -23,4 +25,13 @@ test('permintaan yang tak sah ditolak sebelum AI dipanggil', async () => {
   assert.equal((await worker.fetch(post('{}'), env)).status, 400);
   assert.equal((await worker.fetch(post('{}'), { ...env, ANTHROPIC_API_KEY: '' })).status, 503);
   assert.equal((await worker.fetch(post('{}'), { ...env, ASK_LIMIT: { limit: async () => ({ success: false }) } })).status, 429);
+});
+test('pengetahuan TP Bot: hanya kelas semasa, harga ikut tarikh promosi', () => {
+  const p = (code, name, x = {}) => ({ code, name, view: 'activity', price: 'RM48.00', low: 48, was: 60, end: '2099-01-01 00:00:00', levels: ['Tahun 4'], subjects: [], ...x });
+  const b = brief([p('AL2', 'Kelas 2027'), p('AL1', 'Kelas 2026'), p('AL3', 'Kelas 2027', { end: '2020-01-01 00:00:00' }), p('TP1', 'Modul', { view: 'modules' })], Date.parse('2026-12-23'));
+  assert.deepEqual(b.classes.map(c => c.code), ['AL2', 'AL3']);
+  const text = knowledge(b);
+  assert.match(text, /AL2 \| Kelas 2027 \| RM48\.00/);
+  assert.match(text, /AL3 \| Kelas 2027 \| RM60\.00/);
+  assert.match(text, /TP1/);
 });

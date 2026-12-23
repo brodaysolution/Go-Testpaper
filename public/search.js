@@ -57,7 +57,7 @@ export function buildIndex(products) {
     const tag = ' ' + [...p.levels, ...p.subjects, ...p.types, ...p.exams, ...p.schools, ...(p.low === 0 ? ['percuma'] : [])].map(norm).join(' | ') + ' ';
     for (const w of new Set((name + tag).split(' '))) if (w.length > 3 && !/\d/.test(w)) vocab.set(w, (vocab.get(w) || 0) + 1);
     const years = (p.name.match(/20[2-9]\d/g) || []).map(Number);
-    return { p, name, tag, year: years.length ? Math.max(...years) : 0, fresh: (p.id / maxId) * 2 };
+    return { p, name, tag, year: years.length ? Math.max(...years) : 0, fresh: p.id / maxId };
   });
   return { docs, vocab };
 }
@@ -80,7 +80,8 @@ function hit(d, t) {
 }
 
 // Pulangkan { items, exact, fixed }: exact=false bila tiada produk kena semua perkataan.
-export function search(index, q, now = new Date()) {
+// fresh: berapa kuat produk baru didahulukan.
+export function search(index, q, { now = new Date(), fresh = 2 } = {}) {
   const terms = parse(q);
   if (!terms.length) return { items: index.docs.map(d => d.p), exact: true, fixed: [] };
   const fixed = [];
@@ -97,7 +98,7 @@ export function search(index, q, now = new Date()) {
   const year = now.getFullYear(), scored = [];
   let top = 0;
   for (const d of index.docs) {
-    let n = 0, score = d.fresh + (d.year ? (d.year >= year ? 2 : -2) : 0);
+    let n = 0, score = d.fresh * fresh + (d.year ? (d.year >= year ? 2 : -2) : 0);
     for (const t of terms) { const h = hit(d, t); if (h) { n++; score += h; } }
     if (n) { scored.push({ p: d.p, n, score }); top = Math.max(top, n); }
   }

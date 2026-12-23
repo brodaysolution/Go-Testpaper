@@ -1,6 +1,6 @@
 // Tarik semua produk dari shop.testpaper.com.my ke public/data/products.json
 import { readFile, writeFile } from 'node:fs/promises';
-import { API, VIEWS, listBody, compact, rows } from '../public/catalog.js';
+import { API, VIEWS, listBody, compact, rows, brief } from '../public/catalog.js';
 
 const OUT = new URL('../public/data/products.json', import.meta.url);
 const LIMIT = 500;
@@ -40,4 +40,6 @@ if (all.size < old * 0.8) throw new Error(`Produk susut dari ${old} ke ${all.siz
 
 const list = [...all.values()].sort((a, b) => b.id - a.id);
 await writeFile(OUT, '[\n' + list.map(p => JSON.stringify(p)).join(',\n') + '\n]\n');
+// Kelas semasa dan produk terbaru, untuk pengetahuan TP Bot.
+await writeFile(new URL('../public/data/bot.json', import.meta.url), JSON.stringify(brief(list), null, 1) + '\n');
 console.log('Jumlah', list.length);

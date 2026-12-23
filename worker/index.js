@@ -1,9 +1,9 @@
-// POST /api/ask: AI faham keperluan pelanggan dan pulangkan carian.
-// Produk sebenar dicari oleh enjin di browser, jadi AI tak boleh reka produk atau harga.
+// POST /api/ask: TP Bot jawab soalan pelanggan dan pulangkan kod produk atau carian.
+// Produk sebenar dilukis oleh browser daripada katalog, jadi AI tak boleh reka produk.
 import Anthropic from '@anthropic-ai/sdk';
-import { SYSTEM, SCHEMA } from './prompt.js';
+import { SYSTEM, SCHEMA, knowledge } from './prompt.js';
 
-const MAX_TEXT = 500, MAX_TURNS = 8;
+const MAX_TEXT = { user: 500, assistant: 1200 }, MAX_TURNS = 8;
 // Laman di GitHub Pages memanggil Worker ini dari domain lain.
 const SITES = ['https://go.testpaper.com.my'];
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -55,27 +55,34 @@ export function readMessages(body) {
   if (!Array.isArray(list) || !list.length) throw new Error('kosong');
   let turns = list.slice(-MAX_TURNS).map(({ role, content }) => {
     if (!['user', 'assistant'].includes(role) || typeof content !== 'string' || !content.trim()) throw new Error('bentuk');
-    return { role, content: content.trim().slice(0, MAX_TEXT) };
+    return { role, content: content.trim().slice(0, MAX_TEXT[role]) };
   });
   while (turns.length && turns[0].role !== 'user') turns = turns.slice(1);
   if (turns.at(-1)?.role !== 'user') throw new Error('giliran');
   return turns;
 }
 
+async function readBrief(env) {
+  try { return await (await env.ASSETS.fetch('https://assets.local/data/bot.json')).json(); }
+  catch (e) { console.error('bot.json gagal dibaca', e); return { classes: [], latest: [] }; }
+}
+
 async function ask(env, messages) {
+  const brief = await readBrief(env), known = new Set([...brief.classes, ...brief.latest].map(p => p.code));
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL || undefined, timeout: 30_000, maxRetries: 1 });
   // Haiku tiada fallback di pihak server.
   const fallback = env.MODEL.includes('haiku') ? {} : { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' };
   const res = await client.beta.messages.create({
-    model: env.MODEL, max_tokens: 4000, system: SYSTEM, messages, ...fallback,
+    model: env.MODEL, max_tokens: 4000, system: [{ type: 'text', text: SYSTEM + knowledge(brief), cache_control: { type: 'ephemeral' } }], messages, ...fallback,
     output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA } },
   });
-  if (res.stop_reason === 'refusal') return { reply: 'Maaf, saya hanya boleh bantu cari bahan pembelajaran di Testpaper.', searches: [] };
+  if (res.stop_reason === 'refusal') return { reply: 'Maaf, saya hanya boleh bantu hal pembelajaran dan produk Testpaper.', codes: [], searches: [] };
   if (res.stop_reason !== 'end_turn') throw new Error('stop_reason ' + res.stop_reason);
   const out = JSON.parse(res.content.filter(b => b.type === 'text').map(b => b.text).join(''));
-  if (typeof out.reply !== 'string' || !Array.isArray(out.searches)) throw new Error('bentuk jawapan');
+  if (typeof out.reply !== 'string' || !Array.isArray(out.codes) || !Array.isArray(out.searches)) throw new Error('bentuk jawapan');
   return {
     reply: out.reply,
+    codes: [...new Set(out.codes)].filter(c => known.has(c)).slice(0, 3),
     searches: out.searches.slice(0, 3)
       .filter(s => typeof s?.query === 'string' && s.query.trim())
       .map(s => ({ title: String(s.title || s.query), query: s.query, max_price: Number(s.max_price) || 0 })),

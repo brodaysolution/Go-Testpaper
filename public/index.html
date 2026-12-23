@@ -40,19 +40,18 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
   </div>
-  <button type="button" id="askopen" hidden>Tanya AI</button>
 </form>
 
 <main class="band">
   <div class="tries" id="tries"><span>Cuba:</span></div>
   <div class="levels" id="levels" role="group" aria-label="Pilih tahap"></div>
   <div class="selects">
-    <label>Subjek<select id="subjects"></select></label>
-    <label>Jenis bahan<select id="types"></select></label>
-    <label>Peperiksaan<select id="exams"></select></label>
-    <label>Susunan<select id="sort">
-      <option value="">Paling sesuai</option><option value="new">Terbaru</option>
-      <option value="low">Harga rendah dulu</option><option value="high">Harga tinggi dulu</option>
+    <label><span>Subjek</span><select id="subjects"></select></label>
+    <label><span>Jenis bahan</span><select id="types"></select></label>
+    <label><span>Peperiksaan</span><select id="exams"></select></label>
+    <label><span>Susunan</span><select id="sort">
+      <option value="">Susun: sesuai</option><option value="new">Terbaru</option>
+      <option value="low">Harga rendah</option><option value="high">Harga tinggi</option>
     </select></label>
   </div>
   <div class="status">
@@ -67,15 +66,16 @@
 <footer class="band">
   <p>Pembelian dibuat di <a href="https://shop.testpaper.com.my">shop.testpaper.com.my</a>. Harga di Shop ialah harga muktamad.</p>
 </footer>
+<button type="button" id="askopen" hidden><img src="assets/bot.svg" width="52" height="52" alt=""><span>Tanya TP Bot</span></button>
 <dialog id="ask" aria-labelledby="asktitle">
-  <header><h2 id="asktitle">Tanya AI</h2>
+  <header><img src="assets/bot.svg" width="40" height="40" alt=""><h2 id="asktitle">TP Bot</h2>
     <button type="button" id="askclose" aria-label="Tutup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
   <div id="log" aria-live="polite">
-    <div class="msg ai"><p>Ceritakan apa yang anda perlukan. Saya carikan bahan yang sesuai.</p></div>
+    <div class="msg ai"><p>Hai, saya TP Bot. Tanya tentang bahan, kelas, peperiksaan atau istilah sekolah.</p></div>
     <div id="asktries">
       <button type="button">Anak saya Tahun 4, lemah Matematik</button>
-      <button type="button">Saya guru Sains Tingkatan 1, perlukan RPH 2027</button>
-      <button type="button">Persediaan masuk SBP dan MRSM</button>
+      <button type="button">Kelas apa yang terbaru?</button>
+      <button type="button">Apa maksud DLP?</button>
     </div>
   </div>
   <form id="askform">
