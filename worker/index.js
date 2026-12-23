@@ -24,13 +24,14 @@ export default {
     }
     return res;
   },
-  // Sekali sehari: semak produk baru dan hantar notifikasi.
+  // Sekali sehari: semak produk baru. Setiap 10 minit: semak mesej manual.
   async scheduled(event, env) {
-    const res = await news(env).fetch('https://news/check');
-    console.log('Semakan produk baru', res.status, await res.text());
+    const res = await news(env).fetch(event.cron === DAILY ? 'https://news/check' : 'https://news/manual');
+    console.log('Semakan notifikasi', event.cron, res.status, await res.text());
   },
 };
 
+const DAILY = '7 3 * * *'; // sama seperti dalam wrangler.jsonc
 const news = env => env.NEWS.get(env.NEWS.idFromName('news'));
 
 async function handle(req, env, allowed) {

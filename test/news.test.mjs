@@ -64,6 +64,7 @@ test('dari langgan hingga notifikasi: sekali setiap telefon, berkelompok, alamat
   const sent = [], dead = new Set();
   t.mock.method(globalThis, 'fetch', async (url, init) => {
     if (String(url).includes('/data/products.json')) return Response.json(list);
+    if (String(url).includes('/data/notify.json')) return new Response(null, { status: 404 });
     sent.push({ url: String(url), body: init.body });
     return new Response(null, { status: dead.has(String(url)) ? 410 : 201 });
   });
@@ -101,4 +102,16 @@ test('langganan hanya dari laman go', async () => {
   const ok = await post('https://go.testpaper.com.my');
   assert.equal(ok.status, 200);
   assert.equal(ok.headers.get('Access-Control-Allow-Origin'), 'https://go.testpaper.com.my');
+});
+test('mesej manual dihantar sekali, pada waktunya', async t => {
+  let note = { time: new Date(Date.now() - 6e4).toISOString(), title: 'Hai', body: 'Teks', url: '/?q=TP1' };
+  t.mock.method(globalThis, 'fetch', async () => Response.json(note));
+  const o = object(); await o.ready();
+  assert.deepEqual(await o.news.manual(), { sent: true });
+  assert.ok(o.storage.alarm);
+  assert.deepEqual(await o.news.manual(), { sent: false });
+  for (const bad of [{ time: new Date(Date.now() + 36e5).toISOString() }, { time: '2020-01-01' }, { time: 'x' }, { url: 'https://evil.test' }, { url: '//evil.test' }]) {
+    note = { time: new Date(Date.now() - 3e4).toISOString(), title: 'a', body: 'b', url: '/', ...bad };
+    assert.deepEqual(await o.news.manual(), { sent: false }, JSON.stringify(bad));
+  }
 });

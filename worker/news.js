@@ -37,8 +37,13 @@ export class News {
   }
 
   async fetch(req) {
-    if (new URL(req.url).pathname === '/check') return json(await this.check());
-    if (req.method === 'GET') return json({ key: this.keys.pub });
+    const { pathname } = new URL(req.url);
+    if (pathname === '/check') return json(await this.check());
+    if (pathname === '/manual') return json(await this.manual());
+    if (req.method === 'GET') {
+      if (Date.now() - (this.looked || 0) > 30_000) await this.manual().catch(e => console.error('notify.json', e.message));
+      return json({ key: this.keys.pub, last: (await this.store.get('manual')) || null });
+    }
     let sub;
     try { sub = readSub(await req.text()); } catch { return json({ error: 'bad_request' }, 400); }
     if (req.method === 'DELETE') { this.drop(sub.endpoint); return json({ ok: true }); }
@@ -66,9 +71,26 @@ export class News {
     if (!seen) return { fresh: 0, first: true };
     // Lebih 200 sekali gus bermaksud data berubah bentuk, bukan produk baru.
     if (fresh.length > 200) { console.error('Terlalu banyak produk baru, notifikasi tak dihantar', fresh.length); return { fresh: fresh.length, skipped: true }; }
-    await this.store.put('job', { id: Date.now(), note: message(fresh) });
-    await this.store.setAlarm(Date.now());
+    await this.queue(message(fresh));
     return { fresh: fresh.length };
+  }
+
+  async queue(note) {
+    await this.store.put('job', { id: Date.now(), note });
+    await this.store.setAlarm(Date.now());
+  }
+
+  // Mesej yang ditulis sendiri dalam public/data/notify.json. Setiap "time" dihantar sekali sahaja,
+  // selepas waktunya tiba dan tidak lewat lebih daripada sehari.
+  async manual() {
+    this.looked = Date.now();
+    const r = await fetch(`${SITE}/data/notify.json?t=${Date.now()}`, { signal: AbortSignal.timeout(15000) });
+    if (!r.ok) throw new Error('notify.json ' + r.status);
+    const { time, title, body, url } = await r.json(), late = Date.now() - Date.parse(time);
+    if (!(late >= 0 && late < 864e5) || !title || !body || !/^\/(?!\/)/.test(url) || time === await this.store.get('manual')) return { sent: false };
+    await this.store.put('manual', time);
+    await this.queue({ title: String(title).slice(0, 80), body: String(body).slice(0, 200), url });
+    return { sent: true };
   }
 
   async alarm() {

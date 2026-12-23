@@ -14,6 +14,6 @@
   // Notifikasi produk baru: senarai telefon disimpan dalam Durable Object, disemak 11:07 pagi waktu Malaysia.
   "durable_objects": { "bindings": [{ "name": "NEWS", "class_name": "News" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["News"] }],
-  "triggers": { "crons": ["7 3 * * *"] },
+  "triggers": { "crons": ["7 3 * * *", "*/10 * * * *"] },
   "observability": { "enabled": true }
 }
