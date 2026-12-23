@@ -5,13 +5,14 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "sync": "node scripts/sync.mjs",
+    "sync": "node scripts/sync.mjs && node scripts/thumbs.mjs",
     "test": "node --test"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0"
   },
   "devDependencies": {
+    "sharp": "^0.35.6",
     "wrangler": "^4.177.0"
   }
 }

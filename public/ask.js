@@ -39,7 +39,7 @@ export async function setupAsk({ $, el, pick, card, showAll }) {
         if (!items.length) continue;
         items.forEach(p => seen.add(p.code));
         found += items.length;
-        wait.append(el('h3', { textContent: s.title }), el('ul', {}, ...items.map(card)));
+        wait.append(el('h3', { textContent: s.title }), el('ul', {}, ...items.map(p => card(p))));
         if (all.length > items.length && !s.max_price) wait.append(el('button', { type: 'button', className: 'all', textContent: `Lihat semua ${all.length} produk`, onclick: () => { box.close(); showAll(s.query); } }));
       }
       if (searches.length && !found) wait.append(el('p', { textContent: 'Tiada produk yang sepadan dalam katalog buat masa ini. Cuba tahap, subjek atau bajet lain.' }));

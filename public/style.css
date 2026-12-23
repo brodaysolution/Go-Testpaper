@@ -1,3 +1,7 @@
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(fonts/poppins-400.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(fonts/poppins-500.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(fonts/poppins-600.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(fonts/poppins-700.woff2) format('woff2')}
 :root{color-scheme:light;--ink:#1c1a4a;--soft:#5d5b80;--sun:#ffd53d;--pink:#d6125a;--line:#dddceb;--wash:#f5f4fb}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -77,5 +81,8 @@ footer p{margin:0}
   .top img{height:58px}h1{margin-top:12px}
   .levels{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:3px 16px;scrollbar-width:none}
   .levels button{flex:none}
-  .selects{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tries.used{display:none}.levels{margin-top:14px}
+  .selects{display:flex;overflow-x:auto;gap:8px;margin:12px -16px 0;padding:3px 16px;scrollbar-width:none}
+  .selects label{flex:0 0 138px}
+  .status{margin-top:8px}
 }

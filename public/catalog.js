@@ -1,5 +1,6 @@
 // Bentuk data produk. Dikongsi oleh scripts/sync.mjs (Node) dan app.js (browser).
 export const API = 'https://shop.testpaper.com.my/api/list';
+export const COVER = 'https://products.testpaper.com.my/product/asset/cover/';
 export const VIEWS = ['modules', 'activity', 'digital', 'merchandise'];
 
 export const listBody = (view, limit, page = 1) => JSON.stringify({
@@ -15,7 +16,7 @@ export function compact(x, view) {
   const t = x.taggings || {};
   return {
     id: x.id, code: x.code, name: x.name.replace(/\s+/g, ' ').trim(), slug: x.slug, view,
-    img: x.image, price: x.base_placeholder, low: Number(x.base_selling_price) || 0,
+    img: Number(x.image?.match(/\/(\d+)$/)?.[1]) || 0, price: x.base_placeholder, low: Number(x.base_selling_price) || 0,
     was: x.base_percent_off > 0 ? Number(x.base_price) : 0,
     end: x.base_percent_off > 0 ? x.promotion_end : null,
     levels: tags(t.Levels), subjects: tags(t.Subjects), types: tags(t.Categories),

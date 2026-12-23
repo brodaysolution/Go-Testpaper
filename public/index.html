@@ -2,7 +2,7 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Cari Produk Testpaper</title>
 <meta name="description" content="Cari modul, latihan, RPH dan soalan peperiksaan Testpaper ikut tahun, tingkatan dan subjek.">
 <meta name="theme-color" content="#ffd53d">
@@ -12,17 +12,20 @@
 <meta property="og:image" content="https://go.testpaper.com.my/assets/logo.png">
 <meta property="og:url" content="https://go.testpaper.com.my/">
 <meta property="og:type" content="website">
-<link rel="icon" href="assets/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="icon" href="assets/icon.png">
+<link rel="preload" href="fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="search.js">
+<link rel="modulepreload" href="catalog.js">
+<link rel="modulepreload" href="ask.js">
 <link rel="preload" href="data/products.json" as="fetch" crossorigin>
 </head>
 <body>
 <header class="band hero">
   <div class="top">
-    <a href="./" aria-label="Testpaper, mula semula"><img src="assets/logo.png" width="502" height="238" alt="Testpaper.com.my"></a>
+    <a href="./" aria-label="Testpaper, mula semula"><img src="assets/logo.webp" width="502" height="238" alt="Testpaper.com.my"></a>
     <a class="shop" href="https://shop.testpaper.com.my">Pergi ke Shop</a>
   </div>
   <h1>Cari bahan ikut tahun, subjek atau peperiksaan</h1>

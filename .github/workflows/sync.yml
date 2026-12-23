@@ -13,18 +13,22 @@ concurrency: sync
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+      - run: npm ci
       - run: node scripts/sync.mjs
+      - run: node scripts/thumbs.mjs
       # Cloudflare terbitkan semula laman bila commit ini masuk ke main.
       - run: |
-          git diff --quiet -- public/data && exit 0
+          git add public/data public/t
+          git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Kemas kini data produk' -- public/data
+          git commit -m 'Kemas kini data produk'
           git pull --rebase origin main
           git push origin HEAD:main

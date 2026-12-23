@@ -1,4 +1,4 @@
-import { API, listBody, compact, rows, priceOf } from './catalog.js';
+import { API, COVER, listBody, compact, rows, priceOf } from './catalog.js';
 import { buildIndex, search } from './search.js';
 import { setupAsk } from './ask.js';
 
@@ -6,7 +6,7 @@ const $ = id => document.getElementById(id);
 const SHOP = 'https://shop.testpaper.com.my', STEP = 24;
 const LEVELS = ['Prasekolah', ...[1, 2, 3, 4, 5, 6].map(n => 'Tahun ' + n), ...[1, 2, 3, 4, 5].map(n => 'Tingkatan ' + n), 'Tingkatan 6'];
 const TRIES = ['RPH 2027', 'UASA tahun 6', 'UPKK', 'PKSK', 'SPM', 'Percuma'];
-const FACETS = { subjects: 'Semua subjek', types: 'Semua jenis', exams: 'Semua peperiksaan' };
+const FACETS = { subjects: 'Semua', types: 'Semua', exams: 'Semua' };
 const PARAM = { q: 'q', level: 'tahap', subjects: 'subjek', types: 'jenis', exams: 'peperiksaan', sort: 'susun' };
 
 const params = new URLSearchParams(location.search);
@@ -25,10 +25,14 @@ const inLevel = (p, l) => p.levels.some(x => x === l || x.startsWith(l + ' '));
 for (const t of TRIES) $('tries').append(el('button', { type: 'button', textContent: t, onclick: () => { clearAll(); state.q = t; update(); } }));
 for (const l of LEVELS) $('levels').append(el('button', { type: 'button', textContent: l, onclick: () => { state.level = state.level === l ? '' : l; update(); } }));
 
-function card(p) {
+function card(p, i = 9) {
   const { text, was } = priceOf(p), qs = carry.toString();
-  const img = el('img', { alt: '', loading: 'lazy', decoding: 'async', width: 104, height: 145, src: p.img });
-  img.onerror = () => { img.onerror = null; img.src = 'assets/logo.png'; img.style.objectFit = 'contain'; };
+  const img = el('img', { alt: '', loading: i < 4 ? 'eager' : 'lazy', decoding: 'async', width: 104, height: 145, src: `t/${p.img}.webp` });
+  // Produk baru belum ada thumbnail: guna cover asal, kemudian logo.
+  img.onerror = () => {
+    img.onerror = () => { img.onerror = null; img.src = 'assets/logo.webp'; img.style.objectFit = 'contain'; };
+    img.src = COVER + p.img;
+  };
   const lv = p.levels.length > 3 ? `${p.levels.length} tahap` : p.levels.join(', ');
   const sub = p.subjects.length > 2 ? `${p.subjects.length} subjek` : p.subjects.join(', ');
   return el('li', {}, el('a', { className: 'card', href: `${SHOP}/${p.view}/${encodeURIComponent(p.code)}/details/${encodeURIComponent(p.slug)}${qs && '?' + qs}` },
@@ -52,7 +56,7 @@ function fill(key, items) {
 }
 
 function draw() {
-  $('list').replaceChildren(...results.slice(0, shown).map(card));
+  $('list').replaceChildren(...results.slice(0, shown).map((p, i) => card(p, i)));
   $('more').hidden = results.length <= shown;
 }
 
@@ -77,6 +81,7 @@ function update({ typing = false } = {}) {
 
   const picked = state.level || keys.some(k => state[k]);
   $('reset').hidden = !picked && !state.q;
+  $('tries').classList.toggle('used', !!(picked || state.q));
   const n = results.length.toLocaleString('en-MY');
   $('status').textContent = !results.length ? 'Tiada produk dijumpai. Cuba perkataan lain atau kurangkan pilihan.'
     : !picked && !state.q ? `Terbaru daripada ${n} produk`
@@ -95,11 +100,15 @@ function pick(q, max) {
 function clearAll() { for (const k in state) state[k] = ''; }
 
 let timer;
-$('q').oninput = e => { state.q = e.target.value.trim(); clearTimeout(timer); timer = setTimeout(update, 120, { typing: true }); };
+$('q').oninput = e => { state.q = e.target.value.trim(); clearTimeout(timer); timer = setTimeout(update, 60, { typing: true }); };
 $('form').onsubmit = e => { e.preventDefault(); $('q').blur(); $('levels').scrollIntoView({ block: 'center' }); };
 $('clear').onclick = () => { state.q = ''; update(); $('q').focus(); };
 $('reset').onclick = () => { clearAll(); update(); };
-$('more').onclick = () => { shown += STEP; draw(); };
+$('more').onclick = () => {
+  $('list').append(...results.slice(shown, shown + STEP).map(p => card(p)));
+  shown += STEP;
+  $('more').hidden = results.length <= shown;
+};
 for (const k of [...Object.keys(FACETS), 'sort']) $(k).onchange = e => { state[k] = e.target.value; update(); };
 
 update();
@@ -109,7 +118,7 @@ try {
   const list = await r.json();
   index = buildIndex(list);
   update();
-  refresh(list);
+  setTimeout(refresh, 4000, list); // biar gambar siap dulu
   setupAsk({ $, el, card, pick, showAll: q => { clearAll(); state.q = q; update(); $('form').scrollIntoView(); } });
 } catch (e) {
   console.error(e);
