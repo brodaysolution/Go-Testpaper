@@ -26,7 +26,8 @@ export function codesOf(url) {
 }
 const day = t => new Date(t).toLocaleDateString('en-CA', { timeZone: 'Asia/Kuala_Lumpur' });
 export function when(at, now = Date.now()) {
-  const time = new Date(at).toLocaleTimeString('ms-MY', { timeZone: 'Asia/Kuala_Lumpur', hour: 'numeric', minute: '2-digit' }).replace('PTG', 'petang').replace('PG', 'pagi');
+  const d = new Date(at + 8 * 36e5), h = d.getUTCHours();
+  const time = `${h % 12 || 12}:${String(d.getUTCMinutes()).padStart(2, '0')} ${h < 12 ? 'pagi' : h < 19 ? 'petang' : 'malam'}`;
   const name = day(at) === day(now) ? 'Hari ini' : day(at) === day(now - 864e5) ? 'Semalam' : new Date(at).toLocaleDateString('ms-MY', { timeZone: 'Asia/Kuala_Lumpur', day: 'numeric', month: 'long' });
   return `${name}, ${time}`;
 }
