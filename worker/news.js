@@ -8,6 +8,7 @@ const SITE = 'https://go.testpaper.com.my';
 const BATCH = 40;
 // Waktu Malaysia untuk memaklumkan produk baru: 8 pagi hingga 10 malam.
 const DAY = [8, 22];
+const KEEP = 30 * 864e5;
 // Hanya pelayan push sebenar diterima, supaya Worker tak boleh disuruh memanggil alamat lain.
 const PUSH_HOSTS = /^(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|([a-z0-9-]+\.)+(push\.apple\.com|notify\.windows\.com|push\.services\.mozilla\.com))$/;
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -61,6 +62,7 @@ export class News {
   async fetch(req) {
     const { pathname } = new URL(req.url);
     if (pathname === '/tick') return json(await this.tick());
+    if (pathname === '/history') return json({ items: await this.history() });
     if (req.method === 'GET') {
       if (Date.now() - (this.looked || 0) > 30_000) await this.manual().catch(e => console.error('notify.json', e.message));
       return json({ key: this.keys.pub, last: (await this.store.get('manual')) || null, check: this.last || null });
@@ -106,7 +108,25 @@ export class News {
     return this.last;
   }
 
+  // Notifikasi 30 hari lepas, terbaru dahulu, untuk panel "Terbaru" di laman.
+  async history() {
+    let log = await this.store.get('log');
+    if (!log) {
+      // Notifikasi yang dihantar sebelum sejarah mula disimpan.
+      const job = await this.store.get('job'), manual = await this.store.get('manual');
+      log = job ? [{ at: job.id, ...job.note }] : [];
+      if (manual) {
+        const n = await fetch(`${SITE}/data/notify.json`).then(r => r.json()).catch(() => ({}));
+        if (n.time === manual && n.title !== job?.note.title) log.push({ at: Date.parse(manual), title: n.title, body: n.body, url: n.url });
+      }
+      await this.store.put('log', log);
+    }
+    return log.filter(n => n.at > Date.now() - KEEP).sort((a, b) => b.at - a.at);
+  }
+
   async queue(note) {
+    const log = await this.history();
+    await this.store.put('log', [{ at: Date.now(), ...note }, ...log].slice(0, 60));
     await this.store.put('job', { id: Date.now(), note });
     await this.store.setAlarm(Date.now());
   }

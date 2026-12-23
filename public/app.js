@@ -149,7 +149,7 @@ $('more').onclick = () => {
 for (const k of [...Object.keys(FACETS), 'sort']) $(k).onchange = e => { state[k] = e.target.value; update(); };
 
 update();
-setupNews({ $, el });
+setupNews({ $, el, card, byCode: c => index?.docs.find(d => d.p.code === c)?.p, from: params.get('baru') || params.get('q') });
 fetch('data/agents.json').then(r => r.json()).then(a => { agents = a; updateContact(); }).catch(() => { /* kekal ke admin */ });
 try {
   const r = await fetch('data/products.json');

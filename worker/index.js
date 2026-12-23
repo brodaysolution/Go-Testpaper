@@ -36,6 +36,10 @@ const news = env => env.NEWS.get(env.NEWS.idFromName('news'));
 async function handle(req, env, allowed) {
   const url = new URL(req.url);
   if (url.pathname === '/api/push') return push(req, env, allowed);
+  if (url.pathname === '/api/news' && req.method === 'GET') {
+    const res = await news(env).fetch('https://news/history');
+    return new Response(res.body, { status: res.status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=60' } });
+  }
   if (url.pathname !== '/api/ask') return json({ error: 'not_found' }, 404);
   if (req.method === 'GET') return json({ on: Boolean(env.ANTHROPIC_API_KEY) });
   if (req.method !== 'POST') return json({ error: 'method' }, 405);

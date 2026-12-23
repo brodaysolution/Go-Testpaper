@@ -25,6 +25,7 @@ npm run sync
 Butang loceng (`public/news.js`) menghidupkan notifikasi dan membantu pelanggan menambah laman ke skrin utama. `public/sw.js` memaparkan notifikasi. iPhone perlu tambah ke skrin utama dahulu (iOS 16.4 ke atas).
 `worker/news.js` menyimpan alamat push dalam Durable Object `News`, tanpa nama atau nombor telefon. Cron setiap 10 minit membaca modul dan kelas terbaru terus dari Shop (8 pagi hingga 10 malam waktu Malaysia) dan memaklumkan yang belum pernah dilihat. Kunci VAPID dijana sendiri pada kali pertama.
 Hantar mesej sendiri: ubah `public/data/notify.json` (`time` waktu hantar dengan `+08:00`, `title`, `body`, `url` bermula `/`) dan push. Ia dihantar sekali kepada semua, dalam lebih kurang 10 minit selepas `time` atau selepas laman terbit.
+Notifikasi 30 hari lepas dipaparkan dalam panel "Terbaru" pada loceng (`GET /api/news`).
 Jangan padam Durable Object itu: semua pelanggan perlu menghidupkan notifikasi semula.
 
 Chat TP Bot disimpan dalam `localStorage` pelanggan selama 7 hari selepas mesej terakhir.

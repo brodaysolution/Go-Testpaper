@@ -117,11 +117,23 @@ test('mesej manual dihantar sekali, pada waktunya', async t => {
   let note = { time: new Date(Date.now() - 6e4).toISOString(), title: 'Hai', body: 'Teks', url: '/?q=TP1' };
   t.mock.method(globalThis, 'fetch', async () => Response.json(note));
   const o = object(); await o.ready();
+  assert.deepEqual(await o.news.history(), []);
   assert.deepEqual(await o.news.manual(), { sent: true });
+  assert.deepEqual((await o.news.history()).map(n => [n.title, n.url]), [['Hai', '/?q=TP1']]);
   assert.ok(o.storage.alarm);
   assert.deepEqual(await o.news.manual(), { sent: false });
   for (const bad of [{ time: new Date(Date.now() + 36e5).toISOString() }, { time: '2020-01-01' }, { time: 'x' }, { url: 'https://evil.test' }, { url: '//evil.test' }]) {
     note = { time: new Date(Date.now() - 3e4).toISOString(), title: 'a', body: 'b', url: '/', ...bad };
     assert.deepEqual(await o.news.manual(), { sent: false }, JSON.stringify(bad));
   }
+});
+test('sejarah: notifikasi lama diambil, yang lebih 30 hari digugurkan', async t => {
+  const time = new Date(Date.now() - 36e5).toISOString();
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ time, title: 'Promo', body: 'b', url: '/' }));
+  const o = object(); await o.ready();
+  await o.storage.put('manual', time);
+  await o.storage.put('job', { id: Date.now(), note: { title: '3 new', body: 'x', url: '/?baru=A1' } });
+  assert.deepEqual((await o.news.history()).map(n => n.title), ['3 new', 'Promo']);
+  await o.storage.put('log', [{ at: Date.now() - 31 * 864e5, title: 'lama' }, { at: Date.now(), title: 'baru' }]);
+  assert.deepEqual((await o.news.history()).map(n => n.title), ['baru']);
 });
