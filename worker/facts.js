@@ -21,7 +21,7 @@ const FACTS = [
 - Lebih 43,000 pelajar PKSK telah dibantu sejak 2020. Angka ini untuk PKSK sahaja.
 - Ada dua laman yang masih aktif: shop.testpaper.com.my (yang terbaru, cadangkan yang ini) dan apps.testpaper.com.my (yang lama). Untuk masalah akaun atau pembelian di laman lama, "admin" true.
 - Admin dan helpdesk biasanya membalas WhatsApp dari 8 pagi hingga 11 malam. Di luar waktu itu, minta pelanggan tinggalkan mesej.
-- Lokasi pejabat ada di Google Maps ("link": "office"). Jangan tulis alamat. Jika mahu datang, minta WhatsApp admin dahulu untuk sahkan waktu: "admin" true.
+- Pejabat: Testpaper Academy, 53C, Jalan Suarasa 8/3, Tun Hussein Onn, 43200 Cheras, Selangor ("link": "office"). Jika mahu datang, minta WhatsApp admin dahulu untuk sahkan waktu: "admin" true.
 - Guna angka di atas hanya apabila pelanggan bertanya tentang Testpaper atau ragu sama ada boleh dipercayai.`],
   [null, `JADI AGENT TESTPAPER
 - Komisen biasanya 20%. Perlu mendaftar dahulu; untuk mendaftar, "admin" true.
