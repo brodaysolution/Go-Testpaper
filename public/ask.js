@@ -2,10 +2,8 @@
 // Alamat Worker AI. Kosong = domain yang sama.
 const WORKER = 'https://go-testpaper.brodaysolution.workers.dev';
 const API = WORKER + '/api/ask';
-// WhatsApp admin, format antarabangsa tanpa +, contohnya '60123456789'. Kosong = guna halaman Shop.
-const ADMIN = '';
 
-export async function setupAsk({ $, el, pick, byCode, card, showAll }) {
+export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) {
   try {
     const r = await fetch(API);
     if (!r.ok || !(await r.json()).on) return;
@@ -73,8 +71,10 @@ export async function setupAsk({ $, el, pick, byCode, card, showAll }) {
         if (all.length > items.length && !s.max_price) wait.append(el('button', { type: 'button', className: 'all', textContent: `Lihat semua ${all.length} produk`, onclick: () => { toggle(false); showAll(s.query); } }));
       }
       if (searches.length && !found) wait.append(el('p', { textContent: 'Tiada produk yang sepadan dalam katalog buat masa ini. Cuba tahap, subjek atau bajet lain.' }));
-      if (admin) wait.append(el('a', { className: 'admin', target: '_blank', rel: 'noopener', textContent: ADMIN ? 'WhatsApp admin Testpaper' : 'Hubungi admin Testpaper',
-        href: ADMIN ? `https://wa.me/${ADMIN}?text=${encodeURIComponent('Hai admin Testpaper, saya perlukan bantuan: ' + text)}` : 'https://shop.testpaper.com.my' }));
+      if (admin) {
+        const { label, href } = contact(`Saya nak tanya: ${text}`);
+        wait.append(el('a', { className: 'admin', target: '_blank', rel: 'noopener', textContent: label, href }));
+      }
       if (question) wait.append(el('p', { className: 'next', textContent: question }));
       if (options.length) wait.append(el('div', { className: 'quick' }, ...options.map(t => el('button', { type: 'button', textContent: t, onclick: () => submit(t) }))));
       history.push({ role: 'user', content: text }, { role: 'assistant', content: [reply, ...points, question].filter(Boolean).join('\n') + (chosen.length ? ` [Dipaparkan: ${chosen.map(p => p.code).join(', ')}]` : '') || '-' });

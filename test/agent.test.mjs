@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { ADMIN, agentCode, parseAgents, whatsapp } from '../public/agent.js';
+
+const list = { ABCD1234: '60123456789' }, text = u => new URL(u).searchParams.get('text');
+const store = () => { const m = {}; return { setItem: (k, v) => { m[k] = v; }, getItem: k => m[k] ?? null }; };
+
+test('kod agent dari link disimpan untuk lawatan seterusnya', () => {
+  const s = store();
+  assert.equal(agentCode(new URLSearchParams('code=abcd1234'), s), 'ABCD1234');
+  assert.equal(agentCode(new URLSearchParams(''), s), 'ABCD1234');
+  assert.equal(agentCode(new URLSearchParams('ref=baru1'), s), 'BARU1');
+  assert.equal(agentCode(new URLSearchParams('code=x'), { setItem() { throw 1; } }), 'X');
+});
+test('WhatsApp ikut agent, selain itu ke admin dengan kod', () => {
+  const a = whatsapp('ABCD1234', list, 'Saya sedang cari: BM & Sains.');
+  assert.ok(a.href.startsWith('https://wa.me/60123456789?'));
+  assert.match(text(a.href), /go\.testpaper\.com\.my[^]*BM & Sains/);
+  const b = whatsapp('TIADA1', list);
+  assert.ok(b.href.startsWith(`https://wa.me/${ADMIN}?`));
+  assert.match(text(b.href), /Kod agent: TIADA1/);
+  assert.ok(whatsapp('CONSTRUCTOR', list).href.includes(ADMIN));
+  assert.doesNotMatch(text(whatsapp('', list).href), /Kod agent/);
+});
+test('nombor agent yang rosak dibuang', () => {
+  assert.deepEqual(parseAgents('window.MD_AGENTS={"A1":"60123456789","B2":"012","C3":"javascript:1"};'), { A1: '60123456789' });
+});

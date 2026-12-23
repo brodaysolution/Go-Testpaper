@@ -1,0 +1,31 @@
+// Kod agent dan pautan WhatsApp. Link agent: https://go.testpaper.com.my/?code=KODAGENT
+// Senarai agent (data/agents.json) disalin oleh sync daripada page Megadeals di Kompas.
+export const ADMIN = '60124776184';
+// Kod untuk link Shop bila pelanggan datang tanpa kod agent.
+export const DEFAULT_CODE = 'DIGI002';
+const PAGE = 'go.testpaper.com.my';
+
+export const cleanCode = s => (s || '').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 30);
+
+// Kod dalam link menang; jika tiada, guna agent yang dibuka sebelum ini.
+export function agentCode(params, store) {
+  const code = cleanCode(params.get('code') || params.get('agent') || params.get('ref'));
+  try {
+    if (code) store.setItem('agent', code);
+    return code || cleanCode(store.getItem('agent'));
+  } catch { return code; }
+}
+
+// Agent yang dikenali terima WhatsApp sendiri. Kod lain pergi ke admin, dengan kod disertakan.
+export function whatsapp(code, agents, about = '') {
+  const phone = Object.hasOwn(agents, code) ? agents[code] : '';
+  const lines = [`Salam${phone ? '' : ' Admin Testpaper'}! 👋 Saya dari page ${PAGE}.`, about || 'Saya ada pertanyaan:'];
+  if (!phone && code) lines.push(`(Kod agent: ${code})`);
+  return { label: phone ? 'WhatsApp agent Testpaper' : 'WhatsApp admin Testpaper', href: `https://wa.me/${phone || ADMIN}?text=${encodeURIComponent(lines.join('\n') + (about ? '' : '\n'))}` };
+}
+
+// "window.MD_AGENTS={...};" -> { KOD: nombor }, nombor yang tak sah dibuang.
+export function parseAgents(js) {
+  const list = JSON.parse(js.slice(js.indexOf('{'), js.lastIndexOf('}') + 1));
+  return Object.fromEntries(Object.entries(list).filter(([c, n]) => c === cleanCode(c) && /^60\d{8,10}$/.test(n)));
+}

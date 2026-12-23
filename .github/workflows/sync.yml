@@ -27,7 +27,7 @@ jobs:
       # Kalau Shop tak dapat dihubungi, laman tetap terbit dengan data lama.
       - id: data
         continue-on-error: true
-        run: node scripts/sync.mjs && node scripts/thumbs.mjs
+        run: (node scripts/agents.mjs || echo '::warning::Senarai agent gagal ditarik') && node scripts/sync.mjs && node scripts/thumbs.mjs
       - if: steps.data.outcome == 'success'
         run: |
           git add public/data public/t

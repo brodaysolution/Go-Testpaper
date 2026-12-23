@@ -1,6 +1,7 @@
 import { API, COVER, listBody, compact, rows, priceOf } from './catalog.js';
 import { buildIndex, search } from './search.js';
 import { setupAsk } from './ask.js';
+import { DEFAULT_CODE, agentCode, whatsapp } from './agent.js';
 
 const $ = id => document.getElementById(id);
 const SHOP = 'https://shop.testpaper.com.my', STEP = 24;
@@ -14,8 +15,23 @@ const state = Object.fromEntries(Object.entries(PARAM).map(([k, name]) => [k, pa
 if (!LEVELS.includes(state.level)) state.level = '';
 if (!['new', 'low', 'high'].includes(state.sort)) state.sort = '';
 
-// Kod ejen (?code=) dan utm_* dibawa sekali ke Shop.
-const carry = new URLSearchParams([...params].filter(([k]) => k === 'code' || k.startsWith('utm_')));
+// Kod agent dan utm_* dibawa sekali ke Shop, dan kekal dalam URL bila laman dikongsi.
+const agent = agentCode(params, localStorage);
+const carry = new URLSearchParams([...params].filter(([k]) => k.startsWith('utm_')));
+if (agent) carry.set('code', agent);
+const shopQuery = new URLSearchParams(carry);
+shopQuery.set('code', agent || DEFAULT_CODE);
+document.querySelectorAll('a[href="https://shop.testpaper.com.my"]').forEach(a => { a.href += '?' + shopQuery; });
+
+let agents = {};
+// about: apa yang pelanggan sedang cari atau tanya, masuk dalam mesej WhatsApp.
+const contact = about => whatsapp(agent, agents, about);
+function updateContact() {
+  const looking = [state.q, state.level, state.subjects, state.types, state.exams].filter(Boolean).join(', ');
+  const { label, href } = contact(looking && `Saya sedang cari: ${looking}.`);
+  for (const a of document.querySelectorAll('.wa')) { a.href = href; a.setAttribute('aria-label', label); }
+  $('walabel').textContent = label;
+}
 
 let index, shown = STEP, results = [];
 
@@ -36,7 +52,7 @@ $('levels').append(
   ...['Tahun', 'Tingkatan'].map(t => levelRow(t, ...[1, 2, 3, 4, 5, 6].map(n => levelButton(`${t} ${n}`, n)))));
 
 function card(p, i = 9) {
-  const { text, was } = priceOf(p), qs = carry.toString();
+  const { text, was } = priceOf(p), qs = shopQuery.toString();
   const img = el('img', { alt: '', loading: i < 4 ? 'eager' : 'lazy', decoding: 'async', width: 104, height: 145, src: `t/${p.img}.webp` });
   // Produk baru belum ada thumbnail: guna cover asal, kemudian logo.
   img.onerror = () => {
@@ -45,7 +61,7 @@ function card(p, i = 9) {
   };
   const lv = p.levels.length > 3 ? `${p.levels.length} tahap` : p.levels.join(', ');
   const sub = p.subjects.length > 2 ? `${p.subjects.length} subjek` : p.subjects.join(', ');
-  return el('li', {}, el('a', { className: 'card', href: `${SHOP}/${p.view}/${encodeURIComponent(p.code)}/details/${encodeURIComponent(p.slug)}${qs && '?' + qs}` },
+  return el('li', {}, el('a', { className: 'card', href: `${SHOP}/${p.view}/${encodeURIComponent(p.code)}/details/${encodeURIComponent(p.slug)}?${qs}` },
     img, el('div', { className: 'info' },
       el('h2', { textContent: p.name }),
       el('p', { className: 'meta', textContent: [lv, sub, p.code].filter(Boolean).join(' · ') }),
@@ -78,6 +94,7 @@ function update({ typing = false } = {}) {
   const url = new URLSearchParams(carry);
   for (const [k, name] of Object.entries(PARAM)) if (state[k]) url.set(name, state[k]);
   history.replaceState(null, '', location.pathname + (url.size ? '?' + url : ''));
+  updateContact();
   if (!index) return;
 
   const found = search(index, state.q), keys = Object.keys(FACETS);
@@ -123,6 +140,7 @@ $('more').onclick = () => {
 for (const k of [...Object.keys(FACETS), 'sort']) $(k).onchange = e => { state[k] = e.target.value; update(); };
 
 update();
+fetch('data/agents.json').then(r => r.json()).then(a => { agents = a; updateContact(); }).catch(() => { /* kekal ke admin */ });
 try {
   const r = await fetch('data/products.json');
   if (!r.ok) throw new Error(r.status);
@@ -130,10 +148,10 @@ try {
   index = buildIndex(list);
   update();
   setTimeout(refresh, 4000, list); // biar gambar siap dulu
-  setupAsk({ $, el, card, pick, byCode: c => index.docs.find(d => d.p.code === c)?.p, showAll: q => { clearAll(); state.q = q; update(); $('form').scrollIntoView(); } });
+  setupAsk({ $, el, card, pick, contact, byCode: c => index.docs.find(d => d.p.code === c)?.p, showAll: q => { clearAll(); state.q = q; update(); $('form').scrollIntoView(); } });
 } catch (e) {
   console.error(e);
-  $('status').replaceChildren('Produk tak dapat dimuatkan. ', el('a', { href: SHOP, textContent: 'Cari terus di Shop' }));
+  $('status').replaceChildren('Produk tak dapat dimuatkan. ', el('a', { href: `${SHOP}/?${shopQuery}`, textContent: 'Cari terus di Shop' }));
 }
 
 // Produk yang baru naik di Shop selepas kemas kini terakhir. Gagal pun tak apa.

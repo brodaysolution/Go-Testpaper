@@ -19,3 +19,8 @@ npm test
 npm run dev    # letak ANTHROPIC_API_KEY=... dalam .dev.vars untuk cuba AI
 npm run sync
 ```
+
+## Agent
+
+Link agent: `https://go.testpaper.com.my/?code=KODAGENT`. Kod dibawa ke Shop (tanpa kod: `DIGI002`), dan WhatsApp pergi ke nombor agent itu. Kod yang tiada dalam senarai pergi ke admin.
+Tambah atau ubah agent dalam `event/megadeals-2026/agents.js` di repo Kompas-Testpaper; `scripts/agents.mjs` menyalinnya setiap 4 jam.
