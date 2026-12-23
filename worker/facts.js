@@ -25,7 +25,10 @@ const FACTS = [
 - Pejabat: Testpaper Academy, 53C, Jalan Suarasa 8/3, Tun Hussein Onn, 43200 Cheras, Selangor ("link": "office"). Jika mahu datang, minta WhatsApp admin dahulu untuk sahkan waktu: "admin" true.
 - Guna angka di atas hanya apabila pelanggan bertanya tentang Testpaper atau ragu sama ada boleh dipercayai.`],
   [null, `JADI AGENT TESTPAPER
-- Komisen biasanya 20%. Daftar sendiri melalui borang ("link": "agent"), "admin" false. "admin" true hanya untuk soalan agent yang tiada jawapannya di sini, contohnya bila komisen dibayar.
+- Komisen biasanya 20%. Daftar sendiri melalui borang ("link": "agent"), "admin" false. "admin" true hanya untuk soalan agent yang tiada jawapannya di sini.
+- Sebelum isi borang, sediakan salinan kad pengenalan untuk dimuat naik dalam borang itu sahaja. Jangan minta atau terima gambar kad pengenalan dalam chat ini.
+- Selepas daftar: (1) terima emel untuk tonton video BOP (pengenalan produk Testpaper) dan sertai semua group WhatsApp Testpaper; semak juga bahagian Promotions dalam Inbox. (2) Kod agent dihantar melalui emel dalam 1 hingga 2 hari bekerja; sementara menunggu, tonton video BOP. (3) Selepas terima kod, maklumkan kepada admin.
+- Komisen diuruskan dalam sistem portal agent. Tarikh atau kitaran bayaran belum diketahui: jangan teka, "admin" true.
 - Mulai Januari 2027, perlu ada sekurang-kurangnya satu pembelian modul berbayar di Shop sebelum boleh jadi agent.`],
   ['2026-12-31', `- Pendaftaran agent percuma sehingga 31 Disember 2026, tanpa perlu membeli modul.`],
   [null, `BELI DAN AKSES
