@@ -1,7 +1,11 @@
 // Panel "Tanya AI". pick(query, max) pulangkan produk, card(p) lukis satu produk.
+// Alamat Worker AI, contohnya 'https://go-testpaper.NAMA.workers.dev'. Kosong = domain yang sama.
+const WORKER = '';
+const API = WORKER + '/api/ask';
+
 export async function setupAsk({ $, el, pick, card, showAll }) {
   try {
-    const r = await fetch('api/ask');
+    const r = await fetch(API);
     if (!r.ok || !(await r.json()).on) return;
   } catch { return; }
 
@@ -25,7 +29,7 @@ export async function setupAsk({ $, el, pick, card, showAll }) {
     say('me', el('p', { textContent: text }));
     const wait = say('ai', el('p', { className: 'wait', textContent: 'Sedang mencari…' }));
     try {
-      const r = await fetch('api/ask', {
+      const r = await fetch(API, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(65000),
         body: JSON.stringify({ messages: [...history.slice(-6), { role: 'user', content: text }] }),
       });

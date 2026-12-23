@@ -1,6 +1,8 @@
-name: Kemas kini produk
+name: Kemas kini produk dan terbit
 
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: '17 */4 * * *' # setiap 4 jam
   workflow_dispatch:
@@ -21,10 +23,13 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: node scripts/sync.mjs
-      - run: node scripts/thumbs.mjs
-      # Cloudflare terbitkan semula laman bila commit ini masuk ke main.
-      - run: |
+      - run: npm test
+      # Kalau Shop tak dapat dihubungi, laman tetap terbit dengan data lama.
+      - id: data
+        continue-on-error: true
+        run: node scripts/sync.mjs && node scripts/thumbs.mjs
+      - if: steps.data.outcome == 'success'
+        run: |
           git add public/data public/t
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
@@ -32,3 +37,21 @@ jobs:
           git commit -m 'Kemas kini data produk'
           git pull --rebase origin main
           git push origin HEAD:main
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - if: steps.data.outcome == 'failure'
+        run: echo '::warning::Produk gagal ditarik dari Shop. Laman guna data lama.'
+
+  pages:
+    needs: sync
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

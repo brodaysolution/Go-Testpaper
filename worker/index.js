@@ -4,34 +4,50 @@ import Anthropic from '@anthropic-ai/sdk';
 import { SYSTEM, SCHEMA } from './prompt.js';
 
 const MAX_TEXT = 500, MAX_TURNS = 8;
+// Laman di GitHub Pages memanggil Worker ini dari domain lain.
+const SITES = ['https://go.testpaper.com.my'];
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
 export default {
   async fetch(req, env) {
-    const url = new URL(req.url);
-    if (url.pathname !== '/api/ask') return json({ error: 'not_found' }, 404);
-    if (req.method === 'GET') return json({ on: Boolean(env.ANTHROPIC_API_KEY) });
-    if (req.method !== 'POST') return json({ error: 'method' }, 405);
-    if (!env.ANTHROPIC_API_KEY) return json({ error: 'off' }, 503);
-    if (req.headers.get('Origin') !== url.origin) return json({ error: 'origin' }, 403);
-
-    const { success } = await env.ASK_LIMIT.limit({ key: req.headers.get('CF-Connecting-IP') || 'local' });
-    if (!success) return json({ error: 'busy' }, 429);
-
-    let messages;
-    try { messages = readMessages(await req.text()); } catch { return json({ error: 'bad_request' }, 400); }
-
-    try {
-      return json(await ask(env, messages));
-    } catch (e) {
-      if (e instanceof Anthropic.RateLimitError) { console.error('Had kadar Anthropic', e.message); return json({ error: 'busy' }, 429); }
-      if (e instanceof Anthropic.AuthenticationError) console.error('ANTHROPIC_API_KEY tidak sah');
-      else if (e instanceof Anthropic.APIError) console.error('Anthropic', e.status, e.message);
-      else console.error('Jawapan tak boleh dibaca', e);
-      return json({ error: 'failed' }, 502);
+    const origin = req.headers.get('Origin');
+    const allowed = SITES.includes(origin) || origin === new URL(req.url).origin;
+    const res = req.method === 'OPTIONS' ? new Response(null, { status: 204 }) : await handle(req, env, allowed);
+    res.headers.set('Vary', 'Origin');
+    if (allowed) {
+      res.headers.set('Access-Control-Allow-Origin', origin);
+      res.headers.set('Access-Control-Allow-Methods', 'GET, POST');
+      res.headers.set('Access-Control-Allow-Headers', 'Content-Type');
+      res.headers.set('Access-Control-Max-Age', '86400');
     }
+    return res;
   },
 };
+
+async function handle(req, env, allowed) {
+  const url = new URL(req.url);
+  if (url.pathname !== '/api/ask') return json({ error: 'not_found' }, 404);
+  if (req.method === 'GET') return json({ on: Boolean(env.ANTHROPIC_API_KEY) });
+  if (req.method !== 'POST') return json({ error: 'method' }, 405);
+  if (!env.ANTHROPIC_API_KEY) return json({ error: 'off' }, 503);
+  if (!allowed) return json({ error: 'origin' }, 403);
+
+  const { success } = await env.ASK_LIMIT.limit({ key: req.headers.get('CF-Connecting-IP') || 'local' });
+  if (!success) return json({ error: 'busy' }, 429);
+
+  let messages;
+  try { messages = readMessages(await req.text()); } catch { return json({ error: 'bad_request' }, 400); }
+
+  try {
+    return json(await ask(env, messages));
+  } catch (e) {
+    if (e instanceof Anthropic.RateLimitError) { console.error('Had kadar Anthropic', e.message); return json({ error: 'busy' }, 429); }
+    if (e instanceof Anthropic.AuthenticationError) console.error('ANTHROPIC_API_KEY tidak sah');
+    else if (e instanceof Anthropic.APIError) console.error('Anthropic', e.status, e.message);
+    else console.error('Jawapan tak boleh dibaca', e);
+    return json({ error: 'failed' }, 502);
+  }
+}
 
 export function readMessages(body) {
   if (body.length > 20000) throw new Error('terlalu besar');

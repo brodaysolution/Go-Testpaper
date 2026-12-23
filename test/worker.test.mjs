@@ -12,6 +12,12 @@ test('mesej dibersihkan dan mesti berakhir dengan pengguna', () => {
   assert.throws(() => readMessages(JSON.stringify({ messages: [u, a] })));
   assert.throws(() => readMessages(JSON.stringify({ messages: [{ role: 'system', content: 'x' }] })));
 });
+test('hanya laman go dibenarkan dari domain lain', async () => {
+  const get = (o, method = 'GET') => worker.fetch(new Request('https://w.test/api/ask', { method, headers: { Origin: o } }), env);
+  assert.equal((await get('https://go.testpaper.com.my', 'OPTIONS')).headers.get('Access-Control-Allow-Origin'), 'https://go.testpaper.com.my');
+  assert.equal((await get('https://go.testpaper.com.my')).headers.get('Access-Control-Allow-Origin'), 'https://go.testpaper.com.my');
+  assert.equal((await get('https://lain.test')).headers.get('Access-Control-Allow-Origin'), null);
+});
 test('permintaan yang tak sah ditolak sebelum AI dipanggil', async () => {
   assert.equal((await worker.fetch(post('{}', 'https://lain.test'), env)).status, 403);
   assert.equal((await worker.fetch(post('{}'), env)).status, 400);
