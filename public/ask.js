@@ -12,6 +12,9 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
 
   const box = $('ask'), log = $('log'), input = $('askq'), send = $('asksend');
   const history = [];
+  let busy = false;
+  const ready = () => { send.disabled = busy || !input.value.trim(); };
+  input.addEventListener('input', ready);
   let turns = []; // [{ text, data }]: soalan dan jawapan penuh, untuk dilukis semula
   const store = () => { try { if (turns.length) localStorage.setItem('chat', JSON.stringify({ at: Date.now(), turns })); else localStorage.removeItem('chat'); } catch { /* tiada storan */ } };
   const mouse = matchMedia('(hover: hover)').matches;
@@ -33,7 +36,7 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
   addEventListener('popstate', () => { if (inChat() !== box.open) toggle(inChat()); });
   $('askopen').onclick = open;
   $('askclose').onclick = close;
-  box.onkeydown = e => { if (e.key === 'Escape') close(); };
+  box.onkeydown = e => { if (e.key === 'Escape') { if (menu.hidden) close(); else showMenu(false); } };
   // Papan kekunci iPhone menutup bahagian bawah skrin, jadi panel dinaikkan ke atasnya.
   const vv = window.visualViewport;
   if (vv) vv.onresize = vv.onscroll = () => {
@@ -41,6 +44,39 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
     box.style.setProperty('--vh', vv.height + 'px');
   };
   for (const b of $('asktries').children) b.onclick = () => submit(b.textContent);
+
+  // Butang +: contoh soalan dan WhatsApp.
+  const menu = $('askmenu'), plus = $('askplus');
+  const showMenu = on => { menu.hidden = !on; plus.setAttribute('aria-expanded', on); };
+  plus.onclick = () => {
+    if (!menu.hidden) return showMenu(false);
+    const { label, href } = contact();
+    menu.replaceChildren(...[...$('asktries').children].map(b => el('button', { type: 'button', textContent: b.textContent, onclick: () => { showMenu(false); submit(b.textContent); } })),
+      el('a', { href, target: '_blank', rel: 'noopener', textContent: label, onclick: () => showMenu(false) }));
+    showMenu(true);
+  };
+  box.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && !plus.contains(e.target)) showMenu(false); });
+
+  // Mikrofon: suara jadi teks melalui pelayar. Pelanggan semak dahulu, kemudian hantar sendiri.
+  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition, mic = $('askmic'), note = $('asknote'), usual = note.textContent;
+  let ear = null;
+  if (Speech) {
+    mic.hidden = false;
+    mic.onclick = () => {
+      if (ear) return ear.stop();
+      const before = input.value.trim();
+      let problem = '';
+      ear = new Speech();
+      ear.lang = 'ms-MY';
+      ear.interimResults = true;
+      ear.onresult = e => { input.value = [before, ...[...e.results].map(r => r[0].transcript.trim())].filter(Boolean).join(' ').slice(0, 500); ready(); };
+      ear.onerror = e => { problem = e.error === 'not-allowed' ? 'Mikrofon tak dibenarkan. Benarkan dalam tetapan pelayar.' : e.error === 'aborted' ? '' : 'Suara tak dapat dikesan. Cuba lagi atau taip soalan.'; };
+      ear.onend = () => { ear = null; mic.setAttribute('aria-pressed', false); note.textContent = problem || usual; };
+      mic.setAttribute('aria-pressed', true);
+      note.textContent = 'Sedang mendengar…';
+      try { ear.start(); } catch { ear.onend(); }
+    };
+  }
   $('askform').onsubmit = e => { e.preventDefault(); submit(input.value); };
 
   const jump = m => { log.scrollTop = m.offsetTop - log.offsetTop - 12; };
@@ -89,20 +125,22 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
   }
 
   $('asknew').onclick = () => {
-    if (send.disabled) return;
+    if (busy) return;
     turns = []; history.length = 0; store();
     log.querySelectorAll('.msg').forEach((m, i) => { if (i) m.remove(); });
     $('asktries').hidden = false; $('asknew').hidden = true;
-    input.value = ''; log.scrollTop = 0;
+    input.value = ''; ready(); log.scrollTop = 0;
   };
 
   async function submit(text) {
     text = text.trim();
-    if (!text || send.disabled) return;
+    if (!text || busy) return;
+    ear?.abort();
     $('asktries').hidden = true;
     log.querySelectorAll('.quick').forEach(q => q.remove());
     input.value = '';
-    send.disabled = true;
+    busy = true;
+    ready();
     say('me', el('p', { textContent: text }));
     const wait = say('ai', el('p', { className: 'wait', textContent: 'Sedang menaip…' }));
     try {
@@ -121,7 +159,8 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
     }
     // Jawapan lebih tinggi daripada "Sedang menaip", jadi tatal semula ke permulaannya.
     jump(wait);
-    send.disabled = false;
+    busy = false;
+    ready();
     if (mouse) input.focus();
   }
 

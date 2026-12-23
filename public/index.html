@@ -94,9 +94,14 @@
     </div>
   </div>
   <form id="askform">
-    <input id="askq" maxlength="500" autocomplete="off" enterkeyhint="send" placeholder="Tulis soalan anda" aria-label="Soalan anda">
-    <button id="asksend">Hantar</button>
-    <small>AI boleh tersilap. Jangan tulis maklumat peribadi.</small>
+    <div id="askmenu" hidden></div>
+    <div id="askbox">
+      <button type="button" id="askplus" aria-label="Pilihan lain" aria-expanded="false" aria-controls="askmenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <input id="askq" maxlength="500" autocomplete="off" enterkeyhint="send" placeholder="Tanya TP Bot" aria-label="Soalan anda">
+      <button type="button" id="askmic" aria-label="Cakap soalan anda" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button>
+      <button id="asksend" aria-label="Hantar" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.500 21 12 4 19.500 5.500 13.200 13 12 5.500 10.800Z" fill="currentColor" stroke="none"/></svg></button>
+    </div>
+    <small id="asknote">AI boleh tersilap. Jangan tulis maklumat peribadi.</small>
   </form>
 </dialog>
 <script type="module" src="app.js"></script>
