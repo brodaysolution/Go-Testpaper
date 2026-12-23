@@ -314,6 +314,34 @@
  ],
  "latest": [
   {
+   "code": "TP3672",
+   "name": "Alam dan Manusia Tahun 1 (KP2027) : Modul Latihan Asas",
+   "price": "RM12.00",
+   "low": 12,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Alam dan Manusia"
+   ]
+  },
+  {
+   "code": "TP3671",
+   "name": "Alam dan Manusia Tahun 1 (KP2027) : Jom Menulis",
+   "price": "RM8.00",
+   "low": 8,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Alam dan Manusia"
+   ]
+  },
+  {
    "code": "TP3635",
    "name": "Pembentukan Karakter Tahun 1 (KP2027) : SMART KIDS – Nota, RPH, Panduan & Kit Aktiviti Karakter Edisi VAK",
    "price": "RM49.90",
@@ -697,34 +725,6 @@
    ],
    "subjects": [
     "Pendidikan Seni Visual"
-   ]
-  },
-  {
-   "code": "TP3607",
-   "name": "RPH & RPT 2027 : SMK Matematik Tingkatan 1",
-   "price": "RM35.00",
-   "low": 35,
-   "was": 0,
-   "end": null,
-   "levels": [
-    "Tingkatan 1"
-   ],
-   "subjects": [
-    "Matematik"
-   ]
-  },
-  {
-   "code": "TP3606",
-   "name": "Alam dan Manusia Tahun 1 (KP2027) : SMART KIDS – Nota & Lembaran Kerja Edisi VAK",
-   "price": "RM59.90",
-   "low": 59.9,
-   "was": 79.9,
-   "end": "2027-02-01 00:00:00",
-   "levels": [
-    "Tahun 1"
-   ],
-   "subjects": [
-    "Alam dan Manusia"
    ]
   }
  ]
