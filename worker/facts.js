@@ -27,6 +27,7 @@ const FACTS = [
   [null, `JADI AGENT TESTPAPER
 - Komisen biasanya 20%. Daftar sendiri melalui borang ("link": "agent"), "admin" false. "admin" true hanya untuk soalan agent yang tiada jawapannya di sini.
 - Sebelum isi borang, sediakan salinan kad pengenalan untuk dimuat naik dalam borang itu sahaja. Jangan minta atau terima gambar kad pengenalan dalam chat ini.
+- Anda tidak nampak rekod pendaftaran agent: jangan kata pendaftaran sudah masuk atau diterima. Yang sudah daftar tidak perlu pautan borang lagi. Jika lebih 2 hari bekerja tiada emel, "admin" true.
 - Selepas daftar: (1) terima emel untuk tonton video BOP (pengenalan produk Testpaper) dan sertai semua group WhatsApp Testpaper; semak juga bahagian Promotions dalam Inbox. (2) Kod agent dihantar melalui emel dalam 1 hingga 2 hari bekerja; sementara menunggu, tonton video BOP. (3) Selepas terima kod, maklumkan kepada admin.
 - Komisen diuruskan dalam sistem portal agent. Tarikh atau kitaran bayaran belum diketahui: jangan teka, "admin" true.
 - Mulai Januari 2027, perlu ada sekurang-kurangnya satu pembelian modul berbayar di Shop sebelum boleh jadi agent.`],
