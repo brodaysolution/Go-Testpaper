@@ -29,6 +29,7 @@ Notifikasi 30 hari lepas dipaparkan dalam panel "Terbaru" pada loceng (`GET /api
 Jangan padam Durable Object itu: semua pelanggan perlu menghidupkan notifikasi semula.
 
 Chat TP Bot disimpan dalam `localStorage` pelanggan selama 7 hari selepas mesej terakhir.
+Butang + menghantar satu gambar (dikecilkan ke JPEG 1280px dalam telefon). Gambar pergi ke AI sahaja dan tidak disimpan; hanya ringkasan pendek isinya kekal dalam chat.
 
 ## Agent
 
