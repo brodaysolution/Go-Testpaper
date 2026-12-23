@@ -94,7 +94,7 @@ function update({ typing = false } = {}) {
   document.querySelectorAll('#levels button').forEach(b => b.setAttribute('aria-pressed', b.dataset.level === state.level));
   const url = new URLSearchParams(carry);
   for (const [k, name] of Object.entries(PARAM)) if (state[k]) url.set(name, state[k]);
-  history.replaceState(null, '', location.pathname + (url.size ? '?' + url : ''));
+  history.replaceState(history.state, '', location.pathname + (url.size ? '?' + url : ''));
   updateContact();
   if (!index) return;
 

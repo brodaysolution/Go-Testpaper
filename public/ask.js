@@ -15,7 +15,6 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
   let turns = []; // [{ text, data }]: soalan dan jawapan penuh, untuk dilukis semula
   const store = () => { try { if (turns.length) localStorage.setItem('chat', JSON.stringify({ at: Date.now(), turns })); else localStorage.removeItem('chat'); } catch { /* tiada storan */ } };
   const mouse = matchMedia('(hover: hover)').matches;
-  // Panel tak mengunci laman: senarai di belakang masih boleh ditatal dan ditekan.
   const toggle = open => {
     if (open) box.show(); else box.close();
     $('askopen').hidden = open;
@@ -26,9 +25,15 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
   $('askopen').hidden = false;
   // Bila menatal, tinggal ikon sahaja supaya butang tak menutup produk.
   addEventListener('scroll', () => $('askopen').classList.toggle('mini', scrollY > 150), { passive: true });
-  $('askopen').onclick = () => toggle(true);
-  $('askclose').onclick = () => toggle(false);
-  box.onkeydown = e => { if (e.key === 'Escape') toggle(false); };
+  // Di telefon panel penuh skrin, jadi butang Back menutup chat dan bukan keluar dari laman.
+  // Kembali dari Shop atau muat semula membuka chat itu semula.
+  const inChat = () => Boolean(window.history.state?.ask);
+  const open = () => { if (matchMedia('(max-width: 640px)').matches && !inChat()) window.history.pushState({ ask: true }, ''); toggle(true); };
+  const close = () => { if (inChat()) window.history.back(); else toggle(false); };
+  addEventListener('popstate', () => { if (inChat() !== box.open) toggle(inChat()); });
+  $('askopen').onclick = open;
+  $('askclose').onclick = close;
+  box.onkeydown = e => { if (e.key === 'Escape') close(); };
   // Papan kekunci iPhone menutup bahagian bawah skrin, jadi panel dinaikkan ke atasnya.
   const vv = window.visualViewport;
   if (vv) vv.onresize = vv.onscroll = () => {
@@ -66,7 +71,7 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
       items.forEach(p => seen.add(p.code));
       found += items.length;
       wait.append(el('h3', { textContent: s.title }), el('ul', {}, ...items.map(p => card(p))));
-      if (all.length > items.length && !s.max_price) wait.append(el('button', { type: 'button', className: 'all', textContent: `Lihat semua ${all.length} produk`, onclick: () => { toggle(false); showAll(s.query); } }));
+      if (all.length > items.length && !s.max_price) wait.append(el('button', { type: 'button', className: 'all', textContent: `Lihat semua ${all.length} produk`, onclick: () => { window.history.replaceState(null, ''); toggle(false); showAll(s.query); } }));
     }
     if (searches.length && !found) wait.append(el('p', { textContent: 'Tiada produk yang sepadan dalam katalog buat masa ini. Cuba tahap, subjek atau bajet lain.' }));
     if (link) wait.append(el('a', { className: 'link', target: '_blank', rel: 'noopener', textContent: link.title, href: link.href }));
@@ -133,4 +138,5 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
       $('asktries').hidden = true;
     } else store();
   } catch { store(); }
+  if (inChat()) toggle(true);
 }

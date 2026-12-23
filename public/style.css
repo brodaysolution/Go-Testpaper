@@ -106,9 +106,10 @@ footer p{margin:0}
   .selects span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   select{height:44px;margin:0;padding-inline:8px}
   .status{margin:4px 0}
-  /* Panel TP Bot: separuh skrin, senarai masih nampak di atas. */
-  #ask{inset:auto 0 var(--kb,0px) 0;width:auto;height:min(50dvh,var(--vh,100dvh));border-width:2.5px 0 0;border-radius:20px 20px 0 0;box-shadow:0 -8px 30px #1c1a4a33}
-  .asking{padding-bottom:50dvh}
+  /* Panel TP Bot: penuh skrin. --kb dan --vh mengelak papan kekunci iPhone. */
+  #ask{inset:auto 0 var(--kb,0px) 0;width:auto;height:var(--vh,100dvh);border:0;border-radius:0;box-shadow:none}
+  #ask header{padding-top:max(5px,env(safe-area-inset-top))}
+  .asking{overflow:hidden}
   #log{padding:12px 16px}#askform{padding:8px 12px max(8px,env(safe-area-inset-bottom));gap:4px 8px}#askq{height:44px}small{font-size:12px}
 }
 @media(max-width:350px){#bell span{display:none}#bell{padding:0 10px}}
