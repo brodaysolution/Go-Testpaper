@@ -20,12 +20,12 @@ export function readSub(body) {
   return { endpoint: u.href, p256dh: keys.p256dh, auth: keys.auth };
 }
 
-const KIND = { modules: 'Modul', activity: 'Kelas' };
+const KIND = { modules: 'module', activity: 'class' };
 export function message(fresh) {
   const short = n => (n.length > 70 ? n.slice(0, 69).trimEnd() + '…' : n);
-  if (fresh.length === 1) return { title: `${KIND[fresh[0].view] || 'Produk'} baru di Testpaper`, body: `${short(fresh[0].name)}, ${priceOf(fresh[0]).text}`, url: '/?q=' + encodeURIComponent(fresh[0].code) };
+  if (fresh.length === 1) return { title: `New ${KIND[fresh[0].view] || 'product'} at Testpaper`, body: `${short(fresh[0].name)}, ${priceOf(fresh[0]).text}`, url: '/?q=' + encodeURIComponent(fresh[0].code) };
   const rest = fresh.length - 2;
-  return { title: `${fresh.length} produk baru di Testpaper`, body: fresh.slice(0, 2).map(p => short(p.name)).join('\n') + (rest ? `\ndan ${rest} lagi` : ''), url: '/?baru=' + fresh.slice(0, 30).map(p => encodeURIComponent(p.code)).join(',') };
+  return { title: `${fresh.length} new products at Testpaper`, body: fresh.slice(0, 2).map(p => short(p.name)).join('\n') + (rest ? `\ndan ${rest} lagi` : ''), url: '/?baru=' + fresh.slice(0, 30).map(p => encodeURIComponent(p.code)).join(',') };
 }
 
 // 40 modul dan kelas terbaru terus dari Shop.
@@ -74,7 +74,7 @@ export class News {
     // Rekod katalog sebaik ada pelanggan pertama, supaya produk selepas ini dikira baru.
     if (!(await this.store.get('seen'))) await this.check().catch(e => console.error('Katalog tak dapat direkod', e.message));
     // Mesej pertama membuktikan notifikasi benar-benar sampai ke telefon itu.
-    if (!known) await this.send(sub, { title: 'Notifikasi Testpaper sudah hidup', body: 'Kami beritahu di sini bila ada produk baru.', url: '/' });
+    if (!known) await this.send(sub, { title: 'Testpaper notifications are on', body: 'Kami beritahu di sini bila ada produk baru.', url: '/' });
     return json({ ok: true });
   }
 

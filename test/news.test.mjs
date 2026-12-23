@@ -53,9 +53,9 @@ test('hanya alamat pelayan push sebenar diterima', () => {
   assert.throws(() => readSub(JSON.stringify({ ...sub, keys: { p256dh: 'AA', auth: 'AA' } })));
 });
 test('teks notifikasi untuk satu atau banyak produk', () => {
-  assert.deepEqual(message([product('TP9', { view: 'modules' })]), { title: 'Modul baru di Testpaper', body: 'Modul TP9, RM5.00', url: '/?q=TP9' });
+  assert.deepEqual(message([product('TP9', { view: 'modules' })]), { title: 'New module at Testpaper', body: 'Modul TP9, RM5.00', url: '/?q=TP9' });
   const m = message([1, 2, 3, 4, 5].map(n => product('TP' + n)));
-  assert.equal(m.title, '5 produk baru di Testpaper');
+  assert.equal(m.title, '5 new products at Testpaper');
   assert.equal(m.url, '/?baru=TP1,TP2,TP3,TP4,TP5');
   assert.match(m.body, /Modul TP1\nModul TP2\ndan 3 lagi/);
   assert.ok(Buffer.byteLength(JSON.stringify(message([product('A', { name: 'é'.repeat(900) }), product('B', { name: 'é'.repeat(900) })]))) < 3000);
@@ -78,7 +78,7 @@ test('dari langgan hingga notifikasi: sekali setiap telefon, berkelompok, alamat
   for (const p of phones) assert.equal((await call(o.news, 'POST', p.sub)).status, 200);
   await call(o.news, 'POST', phones[0].sub); // daftar semula tidak menghantar mesej selamat datang lagi
   assert.equal(sent.length, 45);
-  assert.match(phones[0].open(sent[0].body).title, /sudah hidup/);
+  assert.match(phones[0].open(sent[0].body).title, /notifications are on/);
 
   const noon = Date.parse('2026-12-23T04:00:00Z'), night = Date.parse('2026-12-23T15:00:00Z');
   assert.equal((await o.news.tick(noon)).fresh, 0);

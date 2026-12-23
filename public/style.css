@@ -17,9 +17,10 @@ button,input,select{font:inherit;color:inherit}
 .top img{display:block;height:72px;width:auto}
 .top #bell{margin-left:auto}#bell{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;border:0;background:none;font-weight:600;font-size:15px;cursor:pointer}
 #bell.on svg{fill:var(--ink)}
-.shop{font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center;text-underline-offset:4px}
-h1{font-size:min(4.3vw,54px);line-height:1.12;font-weight:700;letter-spacing:-.01em;margin:18px 0 10px}
-.lead{margin:0 0 10px;text-wrap:pretty;font-weight:500;font-size:17px;line-height:1.45}
+.shop{display:flex;align-items:center;min-height:44px;padding-inline:20px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 3px 0 var(--ink)}
+.shop:hover{background:var(--ink);color:#fff}.shop:active{translate:0 2px;box-shadow:0 1px 0 var(--ink)}
+h1{font-size:min(4.3vw,54px);line-height:1.12;font-weight:700;letter-spacing:-.01em;margin:36px 0 12px}
+.lead{margin:0 0 14px;text-wrap:pretty;font-weight:500;font-size:17px;line-height:1.45}
 
 .bar{position:sticky;top:0;z-index:2;background:linear-gradient(var(--sun) 50%,#0000 50%);padding-block:10px;display:flex;gap:10px}
 .box{flex:1;display:flex;align-items:center;gap:12px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding-inline:16px 6px;box-shadow:0 4px 0 var(--ink)}
@@ -96,7 +97,7 @@ footer p{margin:0}
 @media(max-width:640px){
   .box{gap:8px;padding-inline:12px 2px}#q{font-size:16px;height:52px}
   .card{grid-template-columns:92px 1fr;gap:12px}.card img{width:92px;height:128px}.buy b{font-size:15px}.go{padding-inline:12px}
-  .hero{padding-block:8px 4px}.top img{height:50px}h1{font-size:min(8vw,34px);margin:6px 0;text-wrap:balance}h1 br{display:none}.lead{font-size:14px;line-height:1.4;margin-bottom:6px}
+  .hero{padding-block:8px 4px}.top img{height:50px}h1{font-size:min(8vw,34px);margin:18px 0 8px;text-wrap:balance}h1 br{display:none}.lead{font-size:14px;line-height:1.4;margin-bottom:6px}
   .tries{display:none}.top{gap:10px}#bell,.shop{font-size:14px}
   #askopen.mini{padding-right:6px}#askopen.mini span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   .levels{display:grid;gap:6px;margin-top:6px}

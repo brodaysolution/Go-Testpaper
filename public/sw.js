@@ -5,7 +5,7 @@ self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('push', e => {
   let note = {};
   try { note = e.data.json(); } catch { /* guna teks lalai */ }
-  e.waitUntil(self.registration.showNotification(note.title || 'Produk baru di Testpaper', {
+  e.waitUntil(self.registration.showNotification(note.title || 'New at Testpaper', {
     body: note.body || 'Tekan untuk lihat.', icon: 'assets/app-192.png', badge: 'assets/badge.png', tag: 'produk', renotify: true, lang: 'ms', data: note.url || '/?susun=new',
   }));
 });
