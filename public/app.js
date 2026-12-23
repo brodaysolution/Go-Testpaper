@@ -1,0 +1,128 @@
+import { API, listBody, compact, rows, priceOf } from './catalog.js';
+import { buildIndex, search } from './search.js';
+import { setupAsk } from './ask.js';
+
+const $ = id => document.getElementById(id);
+const SHOP = 'https://shop.testpaper.com.my', STEP = 24;
+const LEVELS = ['Prasekolah', ...[1, 2, 3, 4, 5, 6].map(n => 'Tahun ' + n), ...[1, 2, 3, 4, 5].map(n => 'Tingkatan ' + n), 'Tingkatan 6'];
+const TRIES = ['RPH 2027', 'UASA tahun 6', 'UPKK', 'PKSK', 'SPM', 'Percuma'];
+const FACETS = { subjects: 'Semua subjek', types: 'Semua jenis', exams: 'Semua peperiksaan' };
+const PARAM = { q: 'q', level: 'tahap', subjects: 'subjek', types: 'jenis', exams: 'peperiksaan', sort: 'susun' };
+
+const params = new URLSearchParams(location.search);
+const state = Object.fromEntries(Object.entries(PARAM).map(([k, name]) => [k, params.get(name) || '']));
+if (!LEVELS.includes(state.level)) state.level = '';
+if (!['new', 'low', 'high'].includes(state.sort)) state.sort = '';
+
+// Kod ejen (?code=) dan utm_* dibawa sekali ke Shop.
+const carry = new URLSearchParams([...params].filter(([k]) => k === 'code' || k.startsWith('utm_')));
+
+let index, shown = STEP, results = [];
+
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const inLevel = (p, l) => p.levels.some(x => x === l || x.startsWith(l + ' '));
+
+for (const t of TRIES) $('tries').append(el('button', { type: 'button', textContent: t, onclick: () => { clearAll(); state.q = t; update(); } }));
+for (const l of LEVELS) $('levels').append(el('button', { type: 'button', textContent: l, onclick: () => { state.level = state.level === l ? '' : l; update(); } }));
+
+function card(p) {
+  const { text, was } = priceOf(p), qs = carry.toString();
+  const img = el('img', { alt: '', loading: 'lazy', decoding: 'async', width: 104, height: 145, src: p.img });
+  img.onerror = () => { img.onerror = null; img.src = 'assets/logo.png'; img.style.objectFit = 'contain'; };
+  const lv = p.levels.length > 3 ? `${p.levels.length} tahap` : p.levels.join(', ');
+  const sub = p.subjects.length > 2 ? `${p.subjects.length} subjek` : p.subjects.join(', ');
+  return el('li', {}, el('a', { className: 'card', href: `${SHOP}/${p.view}/${encodeURIComponent(p.code)}/details/${encodeURIComponent(p.slug)}${qs && '?' + qs}` },
+    img, el('div', { className: 'info' },
+      el('h2', { textContent: p.name }),
+      el('p', { className: 'meta', textContent: [lv, sub, p.code].filter(Boolean).join(' · ') }),
+      el('div', { className: 'buy' },
+        el('span', {}, el('b', { textContent: text }), ...(was ? [el('s', { textContent: 'RM' + was.toFixed(2) })] : [])),
+        el('span', { className: 'go', textContent: 'Lihat' })))));
+}
+
+function fill(key, items) {
+  const count = new Map();
+  for (const p of items) for (const t of p[key]) count.set(t, (count.get(t) || 0) + 1);
+  if (state[key] && !count.has(state[key])) count.set(state[key], 0);
+  const s = $(key);
+  s.replaceChildren(el('option', { value: '', textContent: FACETS[key] }),
+    ...[...count].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([t, n]) => el('option', { value: t, textContent: `${t} (${n})` })));
+  s.value = state[key];
+  s.classList.toggle('on', !!state[key]);
+}
+
+function draw() {
+  $('list').replaceChildren(...results.slice(0, shown).map(card));
+  $('more').hidden = results.length <= shown;
+}
+
+function update({ typing = false } = {}) {
+  if (!typing) $('q').value = state.q;
+  $('clear').hidden = !state.q;
+  $('sort').value = state.sort;
+  [...$('levels').children].forEach(b => b.setAttribute('aria-pressed', b.textContent === state.level));
+  const url = new URLSearchParams(carry);
+  for (const [k, name] of Object.entries(PARAM)) if (state[k]) url.set(name, state[k]);
+  history.replaceState(null, '', location.pathname + (url.size ? '?' + url : ''));
+  if (!index) return;
+
+  const found = search(index, state.q), keys = Object.keys(FACETS);
+  const base = found.items.filter(p => !state.level || inLevel(p, state.level));
+  const pass = skip => base.filter(p => keys.every(k => k === skip || !state[k] || p[k].includes(state[k])));
+  // Kiraan setiap menu ambil kira pilihan lain, supaya pilihan kosong tak ditawarkan.
+  keys.forEach(k => fill(k, pass(k)));
+  results = pass();
+  if (state.sort === 'new') results.sort((a, b) => b.id - a.id);
+  if (state.sort) { const d = { low: 1, high: -1 }[state.sort]; if (d) results.sort((a, b) => d * (priceOf(a).low - priceOf(b).low)); }
+
+  const picked = state.level || keys.some(k => state[k]);
+  $('reset').hidden = !picked && !state.q;
+  const n = results.length.toLocaleString('en-MY');
+  $('status').textContent = !results.length ? 'Tiada produk dijumpai. Cuba perkataan lain atau kurangkan pilihan.'
+    : !picked && !state.q ? `Terbaru daripada ${n} produk`
+    : !found.exact ? `Tiada yang kena semua perkataan. ${n} produk paling hampir:`
+    : found.fixed.length ? `${n} produk untuk “${found.fixed.map(f => f[1]).join(' ')}”`
+    : `${n} produk`;
+  shown = STEP;
+  draw();
+}
+
+function pick(q, max) {
+  const items = search(index, q).items;
+  return max ? items.filter(p => priceOf(p).low <= max) : items;
+}
+
+function clearAll() { for (const k in state) state[k] = ''; }
+
+let timer;
+$('q').oninput = e => { state.q = e.target.value.trim(); clearTimeout(timer); timer = setTimeout(update, 120, { typing: true }); };
+$('form').onsubmit = e => { e.preventDefault(); $('q').blur(); $('levels').scrollIntoView({ block: 'center' }); };
+$('clear').onclick = () => { state.q = ''; update(); $('q').focus(); };
+$('reset').onclick = () => { clearAll(); update(); };
+$('more').onclick = () => { shown += STEP; draw(); };
+for (const k of [...Object.keys(FACETS), 'sort']) $(k).onchange = e => { state[k] = e.target.value; update(); };
+
+update();
+try {
+  const r = await fetch('data/products.json');
+  if (!r.ok) throw new Error(r.status);
+  const list = await r.json();
+  index = buildIndex(list);
+  update();
+  refresh(list);
+  setupAsk({ $, el, card, pick, showAll: q => { clearAll(); state.q = q; update(); $('form').scrollIntoView(); } });
+} catch (e) {
+  console.error(e);
+  $('status').replaceChildren('Produk tak dapat dimuatkan. ', el('a', { href: SHOP, textContent: 'Cari terus di Shop' }));
+}
+
+// Produk yang baru naik di Shop selepas kemas kini terakhir. Gagal pun tak apa.
+async function refresh(list) {
+  try {
+    const r = await fetch(API, { method: 'POST', body: listBody('modules', 40), headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(10000) });
+    const known = new Set(list.map(p => p.code)), fresh = rows(await r.json()).filter(x => !known.has(x.code)).map(x => compact(x, 'modules'));
+    if (!fresh.length) return;
+    index = buildIndex([...fresh, ...list].sort((a, b) => b.id - a.id));
+    if (shown === STEP && scrollY < 200) update({ typing: true });
+  } catch { /* guna data sedia ada */ }
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cari Produk Testpaper</title>
+<meta name="description" content="Cari modul, latihan, RPH dan soalan peperiksaan Testpaper ikut tahun, tingkatan dan subjek.">
+<meta name="theme-color" content="#ffd53d">
+<link rel="canonical" href="https://go.testpaper.com.my/">
+<meta property="og:title" content="Cari Produk Testpaper">
+<meta property="og:description" content="Cari modul, latihan, RPH dan soalan peperiksaan ikut tahun, tingkatan dan subjek.">
+<meta property="og:image" content="https://go.testpaper.com.my/assets/logo.png">
+<meta property="og:url" content="https://go.testpaper.com.my/">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="data/products.json" as="fetch" crossorigin>
+</head>
+<body>
+<header class="band hero">
+  <div class="top">
+    <a href="./" aria-label="Testpaper, mula semula"><img src="assets/logo.png" width="502" height="238" alt="Testpaper.com.my"></a>
+    <a class="shop" href="https://shop.testpaper.com.my">Pergi ke Shop</a>
+  </div>
+  <h1>Cari bahan ikut tahun, subjek atau peperiksaan</h1>
+</header>
+
+<form class="band bar" id="form" role="search">
+  <div class="box">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+    <input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+      placeholder="Contoh: BM tahun 4" aria-label="Cari produk">
+    <button type="button" id="clear" aria-label="Padam carian" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <button type="button" id="askopen" hidden>Tanya AI</button>
+</form>
+
+<main class="band">
+  <div class="tries" id="tries"><span>Cuba:</span></div>
+  <div class="levels" id="levels" role="group" aria-label="Pilih tahap"></div>
+  <div class="selects">
+    <label>Subjek<select id="subjects"></select></label>
+    <label>Jenis bahan<select id="types"></select></label>
+    <label>Peperiksaan<select id="exams"></select></label>
+    <label>Susunan<select id="sort">
+      <option value="">Paling sesuai</option><option value="new">Terbaru</option>
+      <option value="low">Harga rendah dulu</option><option value="high">Harga tinggi dulu</option>
+    </select></label>
+  </div>
+  <div class="status">
+    <p id="status" role="status">Memuatkan produk…</p>
+    <button type="button" id="reset" hidden>Kosongkan pilihan</button>
+  </div>
+  <ul id="list"></ul>
+  <button type="button" id="more" hidden>Tunjuk lagi</button>
+  <noscript><p>Carian ini perlukan JavaScript. Lihat semua produk di <a href="https://shop.testpaper.com.my">shop.testpaper.com.my</a>.</p></noscript>
+</main>
+
+<footer class="band">
+  <p>Pembelian dibuat di <a href="https://shop.testpaper.com.my">shop.testpaper.com.my</a>. Harga di Shop ialah harga muktamad.</p>
+</footer>
+<dialog id="ask" aria-labelledby="asktitle">
+  <header><h2 id="asktitle">Tanya AI</h2>
+    <button type="button" id="askclose" aria-label="Tutup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div id="log" aria-live="polite">
+    <div class="msg ai"><p>Ceritakan apa yang anda perlukan. Saya carikan bahan yang sesuai.</p></div>
+    <div id="asktries">
+      <button type="button">Anak saya Tahun 4, lemah Matematik</button>
+      <button type="button">Saya guru Sains Tingkatan 1, perlukan RPH 2027</button>
+      <button type="button">Persediaan masuk SBP dan MRSM</button>
+    </div>
+  </div>
+  <form id="askform">
+    <input id="askq" maxlength="500" autocomplete="off" enterkeyhint="send" placeholder="Tulis soalan anda" aria-label="Soalan anda">
+    <button id="asksend">Hantar</button>
+    <small>AI boleh tersilap. Jangan tulis maklumat peribadi.</small>
+  </form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+// POST /api/ask: AI faham keperluan pelanggan dan pulangkan carian.
+// Produk sebenar dicari oleh enjin di browser, jadi AI tak boleh reka produk atau harga.
+import Anthropic from '@anthropic-ai/sdk';
+import { SYSTEM, SCHEMA } from './prompt.js';
+
+const MAX_TEXT = 500, MAX_TURNS = 8;
+const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    if (url.pathname !== '/api/ask') return json({ error: 'not_found' }, 404);
+    if (req.method === 'GET') return json({ on: Boolean(env.ANTHROPIC_API_KEY) });
+    if (req.method !== 'POST') return json({ error: 'method' }, 405);
+    if (!env.ANTHROPIC_API_KEY) return json({ error: 'off' }, 503);
+    if (req.headers.get('Origin') !== url.origin) return json({ error: 'origin' }, 403);
+
+    const { success } = await env.ASK_LIMIT.limit({ key: req.headers.get('CF-Connecting-IP') || 'local' });
+    if (!success) return json({ error: 'busy' }, 429);
+
+    let messages;
+    try { messages = readMessages(await req.text()); } catch { return json({ error: 'bad_request' }, 400); }
+
+    try {
+      return json(await ask(env, messages));
+    } catch (e) {
+      if (e instanceof Anthropic.RateLimitError) { console.error('Had kadar Anthropic', e.message); return json({ error: 'busy' }, 429); }
+      if (e instanceof Anthropic.AuthenticationError) console.error('ANTHROPIC_API_KEY tidak sah');
+      else if (e instanceof Anthropic.APIError) console.error('Anthropic', e.status, e.message);
+      else console.error('Jawapan tak boleh dibaca', e);
+      return json({ error: 'failed' }, 502);
+    }
+  },
+};
+
+export function readMessages(body) {
+  if (body.length > 20000) throw new Error('terlalu besar');
+  const list = JSON.parse(body).messages;
+  if (!Array.isArray(list) || !list.length) throw new Error('kosong');
+  let turns = list.slice(-MAX_TURNS).map(({ role, content }) => {
+    if (!['user', 'assistant'].includes(role) || typeof content !== 'string' || !content.trim()) throw new Error('bentuk');
+    return { role, content: content.trim().slice(0, MAX_TEXT) };
+  });
+  while (turns.length && turns[0].role !== 'user') turns = turns.slice(1);
+  if (turns.at(-1)?.role !== 'user') throw new Error('giliran');
+  return turns;
+}
+
+async function ask(env, messages) {
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL || undefined, timeout: 30_000, maxRetries: 1 });
+  // Haiku tiada fallback di pihak server.
+  const fallback = env.MODEL.includes('haiku') ? {} : { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' };
+  const res = await client.beta.messages.create({
+    model: env.MODEL, max_tokens: 4000, system: SYSTEM, messages, ...fallback,
+    output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA } },
+  });
+  if (res.stop_reason === 'refusal') return { reply: 'Maaf, saya hanya boleh bantu cari bahan pembelajaran di Testpaper.', searches: [] };
+  if (res.stop_reason !== 'end_turn') throw new Error('stop_reason ' + res.stop_reason);
+  const out = JSON.parse(res.content.filter(b => b.type === 'text').map(b => b.text).join(''));
+  if (typeof out.reply !== 'string' || !Array.isArray(out.searches)) throw new Error('bentuk jawapan');
+  return {
+    reply: out.reply,
+    searches: out.searches.slice(0, 3)
+      .filter(s => typeof s?.query === 'string' && s.query.trim())
+      .map(s => ({ title: String(s.title || s.query), query: s.query, max_price: Number(s.max_price) || 0 })),
+  };
+}

@@ -1,0 +1,30 @@
+name: Kemas kini produk
+
+on:
+  schedule:
+    - cron: '17 */4 * * *' # setiap 4 jam
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/sync.mjs
+      # Cloudflare terbitkan semula laman bila commit ini masuk ke main.
+      - run: |
+          git diff --quiet -- public/data && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Kemas kini data produk' -- public/data
+          git pull --rebase origin main
+          git push origin HEAD:main
