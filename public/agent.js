@@ -16,12 +16,12 @@ export function agentCode(params, store) {
   } catch { return code; }
 }
 
-// Agent yang dikenali terima WhatsApp sendiri. Kod lain pergi ke admin, dengan kod disertakan.
+// Agent yang dikenali terima WhatsApp sendiri, selain itu ke admin. Kod agent sentiasa ada dalam mesej.
 export function whatsapp(code, agents, about = '') {
   const phone = Object.hasOwn(agents, code) ? agents[code] : '';
-  const lines = [`Salam${phone ? '' : ' Admin Testpaper'}! 👋 Saya dari page ${PAGE}.`, about || 'Saya ada pertanyaan:'];
-  if (!phone && code) lines.push(`(Kod agent: ${code})`);
-  return { label: phone ? 'WhatsApp agent Testpaper' : 'WhatsApp admin Testpaper', href: `https://wa.me/${phone || ADMIN}?text=${encodeURIComponent(lines.join('\n') + (about ? '' : '\n'))}` };
+  const lines = [`Salam${phone ? '' : ' Admin Testpaper'}! 👋 Saya dari page ${PAGE}.`, about || 'Saya ada pertanyaan.'];
+  lines.push(`(Kod agent: ${code || DEFAULT_CODE})`);
+  return { label: phone ? 'WhatsApp agent Testpaper' : 'WhatsApp admin Testpaper', href: `https://wa.me/${phone || ADMIN}?text=${encodeURIComponent(lines.join('\n'))}` };
 }
 
 // "window.MD_AGENTS={...};" -> { KOD: nombor }, nombor yang tak sah dibuang.

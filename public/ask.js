@@ -37,6 +37,13 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
   const jump = m => { log.scrollTop = m.offsetTop - log.offsetTop - 12; };
   const say = (who, ...kids) => { const m = el('div', { className: 'msg ' + who }, ...kids); log.append(m); jump(m); return m; };
 
+  // Butang WhatsApp dengan soalan dan kod agent sudah siap ditulis. Jawapan pendek ("Ya") perlukan soalan sebelumnya.
+  const support = text => {
+    const before = text.length < 25 && history.findLast(m => m.role === 'user')?.content;
+    const { label, href } = contact(`Saya nak tanya: ${before ? `${before} / ` : ''}${text}`);
+    return el('a', { className: 'admin', target: '_blank', rel: 'noopener', textContent: label, href });
+  };
+
   async function submit(text) {
     text = text.trim();
     if (!text || send.disabled) return;
@@ -74,14 +81,13 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
       if (searches.length && !found) wait.append(el('p', { textContent: 'Tiada produk yang sepadan dalam katalog buat masa ini. Cuba tahap, subjek atau bajet lain.' }));
       if (link) wait.append(el('a', { className: 'link', target: '_blank', rel: 'noopener', textContent: link.title, href: link.href }));
       if (admin) {
-        const { label, href } = contact(`Saya nak tanya: ${text}`);
-        wait.append(el('a', { className: 'admin', target: '_blank', rel: 'noopener', textContent: label, href }));
+        wait.append(support(text));
       }
       if (question) wait.append(el('p', { className: 'next', textContent: question }));
       if (options.length) wait.append(el('div', { className: 'quick' }, ...options.map(t => el('button', { type: 'button', textContent: t, onclick: () => submit(t) }))));
       history.push({ role: 'user', content: text }, { role: 'assistant', content: [reply, ...points, question].filter(Boolean).join('\n') + (chosen.length ? ` [Dipaparkan: ${chosen.map(p => p.code).join(', ')}]` : '') || '-' });
     } catch (e) {
-      wait.replaceChildren(el('p', { textContent: e === 429 ? 'Terlalu banyak soalan sekarang. Cuba lagi dalam seminit.' : 'AI tak dapat menjawab sekarang. Cuba lagi, atau guna kotak carian.' }));
+      wait.replaceChildren(el('p', { textContent: e === 429 ? 'Terlalu banyak soalan sekarang. Cuba lagi dalam seminit.' : 'AI tak dapat menjawab sekarang. Cuba lagi, atau WhatsApp kami.' }), ...(e === 429 ? [] : [support(text)]));
       input.value = text;
     }
     // Jawapan lebih tinggi daripada "Sedang menaip", jadi tatal semula ke permulaannya.

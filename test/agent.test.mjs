@@ -20,7 +20,8 @@ test('WhatsApp ikut agent, selain itu ke admin dengan kod', () => {
   assert.ok(b.href.startsWith(`https://wa.me/${ADMIN}?`));
   assert.match(text(b.href), /Kod agent: TIADA1/);
   assert.ok(whatsapp('CONSTRUCTOR', list).href.includes(ADMIN));
-  assert.doesNotMatch(text(whatsapp('', list).href), /Kod agent/);
+  assert.match(text(a.href), /Kod agent: ABCD1234/);
+  assert.match(text(whatsapp('', list).href), /Kod agent: DIGI002/);
 });
 test('nombor agent yang rosak dibuang', () => {
   assert.deepEqual(parseAgents('window.MD_AGENTS={"A1":"60123456789","B2":"012","C3":"javascript:1"};'), { A1: '60123456789' });
