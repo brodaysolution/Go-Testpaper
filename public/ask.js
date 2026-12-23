@@ -2,6 +2,8 @@
 // Alamat Worker AI. Kosong = domain yang sama.
 const WORKER = 'https://go-testpaper.brodaysolution.workers.dev';
 const API = WORKER + '/api/ask';
+// WhatsApp admin, format antarabangsa tanpa +, contohnya '60123456789'. Kosong = guna halaman Shop.
+const ADMIN = '';
 
 export async function setupAsk({ $, el, pick, byCode, card, showAll }) {
   try {
@@ -40,6 +42,7 @@ export async function setupAsk({ $, el, pick, byCode, card, showAll }) {
     text = text.trim();
     if (!text || send.disabled) return;
     $('asktries').hidden = true;
+    log.querySelectorAll('.quick').forEach(q => q.remove());
     input.value = '';
     send.disabled = true;
     say('me', el('p', { textContent: text }));
@@ -47,11 +50,12 @@ export async function setupAsk({ $, el, pick, byCode, card, showAll }) {
     try {
       const r = await fetch(API, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(65000),
-        body: JSON.stringify({ messages: [...history.slice(-6), { role: 'user', content: text }] }),
+        body: JSON.stringify({ messages: [...history.slice(-10), { role: 'user', content: text }] }),
       });
       if (!r.ok) throw r.status;
-      const { reply, codes = [], searches } = await r.json();
+      const { reply, points = [], codes = [], searches, question, options = [], admin } = await r.json();
       wait.replaceChildren(el('p', { textContent: reply }));
+      if (points.length) wait.append(el('ul', { className: 'points' }, ...points.map(t => el('li', { textContent: t }))));
       const seen = new Set();
       let found = 0;
       const chosen = codes.map(byCode).filter(Boolean);
@@ -69,7 +73,11 @@ export async function setupAsk({ $, el, pick, byCode, card, showAll }) {
         if (all.length > items.length && !s.max_price) wait.append(el('button', { type: 'button', className: 'all', textContent: `Lihat semua ${all.length} produk`, onclick: () => { toggle(false); showAll(s.query); } }));
       }
       if (searches.length && !found) wait.append(el('p', { textContent: 'Tiada produk yang sepadan dalam katalog buat masa ini. Cuba tahap, subjek atau bajet lain.' }));
-      history.push({ role: 'user', content: text }, { role: 'assistant', content: reply + (chosen.length ? ` [Dipaparkan: ${chosen.map(p => p.code).join(', ')}]` : '') || '-' });
+      if (admin) wait.append(el('a', { className: 'admin', target: '_blank', rel: 'noopener', textContent: ADMIN ? 'WhatsApp admin Testpaper' : 'Hubungi admin Testpaper',
+        href: ADMIN ? `https://wa.me/${ADMIN}?text=${encodeURIComponent('Hai admin Testpaper, saya perlukan bantuan: ' + text)}` : 'https://shop.testpaper.com.my' }));
+      if (question) wait.append(el('p', { className: 'next', textContent: question }));
+      if (options.length) wait.append(el('div', { className: 'quick' }, ...options.map(t => el('button', { type: 'button', textContent: t, onclick: () => submit(t) }))));
+      history.push({ role: 'user', content: text }, { role: 'assistant', content: [reply, ...points, question].filter(Boolean).join('\n') + (chosen.length ? ` [Dipaparkan: ${chosen.map(p => p.code).join(', ')}]` : '') || '-' });
     } catch (e) {
       wait.replaceChildren(el('p', { textContent: e === 429 ? 'Terlalu banyak soalan sekarang. Cuba lagi dalam seminit.' : 'AI tak dapat menjawab sekarang. Cuba lagi, atau guna kotak carian.' }));
       input.value = text;
