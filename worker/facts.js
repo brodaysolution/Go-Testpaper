@@ -5,6 +5,7 @@ import { SCHOOLS } from './schools.js';
 
 // Pautan yang AI boleh pilih melalui "link". AI beri kunci sahaja, jadi alamat tak boleh direka.
 export const LINKS = {
+  office: ['Buka lokasi di Google Maps', 'https://maps.app.goo.gl/gmKxbHPk82gHRzDNA'],
   login: ['Buka akaun TPizen', 'https://shop.testpaper.com.my/login'],
   refund: ['Baca syarat tukar baucar', 'https://shop.testpaper.com.my/refund'],
   review: ['Tuntut baucar RM5', 'https://kompas.testpaper.com.my/share-review/'],
@@ -20,7 +21,7 @@ const FACTS = [
 - Lebih 43,000 pelajar PKSK telah dibantu sejak 2020. Angka ini untuk PKSK sahaja.
 - Ada dua laman yang masih aktif: shop.testpaper.com.my (yang terbaru, cadangkan yang ini) dan apps.testpaper.com.my (yang lama). Untuk masalah akaun atau pembelian di laman lama, "admin" true.
 - Admin dan helpdesk biasanya membalas WhatsApp dari 8 pagi hingga 11 malam. Di luar waktu itu, minta pelanggan tinggalkan mesej.
-- Lokasi pejabat: "admin" true.
+- Lokasi pejabat ada di Google Maps ("link": "office"). Jangan tulis alamat. Jika mahu datang, minta WhatsApp admin dahulu untuk sahkan waktu: "admin" true.
 - Guna angka di atas hanya apabila pelanggan bertanya tentang Testpaper atau ragu sama ada boleh dipercayai.`],
   [null, `JADI AGENT TESTPAPER
 - Komisen biasanya 20%. Perlu mendaftar dahulu; untuk mendaftar, "admin" true.
