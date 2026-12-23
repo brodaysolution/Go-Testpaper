@@ -1,0 +1,67 @@
+// Fakta umum Testpaper, diringkaskan daripada pengetahuan chatbot "Testpaper Academy" di reply.la (23 Disember 2026).
+// Repo ini awam: letak maklumat untuk pelanggan sahaja. Harga dan ketersediaan produk datang dari Shop, bukan dari sini.
+// Bentuk: [tarikh akhir atau null, teks]. Lepas tarikh akhir (waktu Malaysia), teks tak lagi diberi kepada AI.
+import { SCHOOLS } from './schools.js';
+
+// Pautan yang AI boleh pilih melalui "link". AI beri kunci sahaja, jadi alamat tak boleh direka.
+export const LINKS = {
+  login: ['Log masuk akaun Testpaper', 'https://shop.testpaper.com.my/login'],
+  refund: ['Baca syarat tukar baucar', 'https://shop.testpaper.com.my/refund'],
+  review: ['Tuntut baucar RM5', 'https://kompas.testpaper.com.my/share-review/'],
+  cikgu: ['Sertai Group Khas Cikgu', 'https://kompas.testpaper.com.my/group-cikgu/'],
+  rph: ['Lihat senarai RPH 2027', 'https://score.testpaper.com.my/rph-rpt-2027'],
+  megadeals: ['Lihat Mega Deals 2.0', 'https://score.testpaper.com.my/megadeals-2026'],
+};
+
+const FACTS = [
+  [null, `BELI DAN AKSES
+- Beli terus di Shop melalui butang "Lihat" pada kad produk. Bayaran: FPX, kad kredit, atau SPayLater ansuran 1, 3 atau 12 bulan (tertakluk kelulusan penyedia).
+- Lepas bayaran berjaya, log masuk akaun Testpaper untuk muat turun modul atau akses kelas dan simulasi ("link": "login"). Jika sudah cuba tetapi masih tidak jumpa atau tidak boleh masuk, "admin" true.
+- Bayar secara manual (QR atau pindahan bank): "admin" true, admin akan beri cara bayar. Jangan beri nombor akaun.
+- Modul ialah fail digital (PDF atau Word), bukan buku fizikal. Kelas online melalui Zoom.
+- Tiada bayaran balik tunai. Salah beli boleh ditukar kepada baucar senilai harga dalam 1 bulan, jika butang muat turun atau salin pautan belum ditekan dan masih dalam tempoh sah produk ("link": "refund"). Untuk memohon, "admin" true.
+- Baucar RM5: tulis ulasan jujur di Google atau Facebook, tangkap skrin, isi borang ("link": "review"). Disemak dalam 48 jam, kod dihantar ke emel, sah 30 hari, belanja minimum RM20, sekali guna.
+- Lebih 43,000 pelajar telah menggunakan Testpaper sejak 2020.`],
+  [null, `PILIH BAHAN
+- Satu subjek lemah: latihan topikal atau PBD ikut topik. Hampir peperiksaan: set UASA, UPSA atau USAT. Banyak subjek: Kombo lebih jimat. Perlu dibimbing atau hilang tumpuan: kelas online. Ibu bapa belum tahu tahap anak: ujian diagnostik.
+- Sebelum Tahun 1: Ujian Diagnostik Transisi Tahun 1 (100 soalan literasi dan numerasi).
+- Sekolah agama: UPKK/KAFA untuk Tahun 3 hingga 5; IAT ikut negeri untuk SRA, contohnya Kombo Fawz (Selangor) dan Kombo Mumtaz (Johor).
+- Pendidikan khas: carian "ppki".`],
+  ['2027-01-03', `MEGA DEALS 2.0 (sehingga 3 Januari 2027, "link": "megadeals")
+- Koleksi Topikal 360° ialah set PBD ikut topik untuk semua subjek satu tahap. Tahun 2 dan 3: 42 set, 7 subjek. Tahun 4, 5 dan 6: 54 set, 9 subjek. Tingkatan 2 dan 3: 29 set, 5 subjek. Carian: "topikal 360 tahun 5".
+- Sesuai dicadangkan kepada ibu bapa yang mahu latihan untuk setahun atau lebih daripada satu subjek.
+- Diskaun tambahan 12.12, tawaran dan hadiah LIVE 18 Disember sudah tamat. Jangan kata masih ada.`],
+  [null, `RPH & RPT 2027 (untuk cikgu, "link": "rph")
+- Fail Word (.docx) yang boleh diedit, lengkap setahun ikut minggu persekolahan dan DSKP, ada menu lungsur, termasuk cuti sekolah dan cuti umum. Bonus: Takwim Akademik 2027, aplikasi web CikguDocs, Divider RPH.
+- Subjek dikeluarkan berperingkat. Jangan sahkan ada atau tiada; buat carian "rph 2027 <subjek> <tahap>" dan biar kad menunjukkannya. Untuk dapat berita subjek baharu: "link": "cikgu".
+- Contoh fail, isi terperinci RPH atau beza dengan edisi lama: "admin" true.`],
+  ['2027-01-31', `- RPH Prasekolah 2027 dijangka keluar pada Januari 2027.`],
+  ['2027-01-10', `TAHAP ANAK SEKARANG
+- Sesi persekolahan 2027 belum bermula. Ibu bapa mungkin sebut tahap tahun 2026. Nama kelas "Tahun 6 2027" ialah untuk murid yang berada di Tahun 6 pada 2027, iaitu Tahun 5 pada 2026. Jika tidak jelas, tanya "Tahun depan anak masuk tahun berapa?" dan guna tahap 2027 untuk bahan baharu.`],
+  ['2026-12-26', `KELAS PKSK POWER UP 2027 (AL3405)
+- 4 sesi Zoom bersama Cikgu Nurul Syafiqah, 8:30 hingga 9:30 malam: 18 Dis Artikulasi Penulisan, 19 Dis IQ, 25 Dis Pengetahuan Am, 26 Dis Bahasa Inggeris. Ada nota, rakaman ulangan dan group sokongan.
+- Beritahu dengan jujur sesi yang sudah berlalu ditonton melalui rakaman. Baki tempat promosi: "admin" true.`],
+  ['2027-03-31', `KELAS ONLINE SETAHUN 2027 (Januari hingga September 2027, Zoom)
+- Fast-Track PKSK (Tahun 6): fokus lulus saringan PKSK. 38 jam Zoom, simulasi dan latihan portal; malam 8:30 hingga 9:30; ada rakaman.
+- Kelas Cemerlang UASA (Tahun 5) dan MPT4 (Tahun 4): kukuhkan subjek teras dan persediaan pentaksiran. 38 jam Zoom, latihan portal; malam 8:30 hingga 9:30; ada rakaman.
+- AIP (Tahun 4, 5, 6): lebih menyeluruh, 8 modul merangkumi IQ, sahsiah, akademik dan pengetahuan am; slot pagi dan malam; simulasi ujian dan group WhatsApp waris. AIP Tahun 6 untuk PKSK, UKKM dan pentaksiran sekolah; Tahun 4 dan 5 untuk asas awal.
+- Cara pilih: mahu fokus satu peperiksaan, pilih Fast-Track, UASA atau MPT4. Mahu persediaan menyeluruh atau slot pagi, pilih AIP. Masih keliru, "admin" true.`],
+  ['2027-03-31', `KELAS PERCUMA 2027
+- Sesi langsung kelas percuma berjalan pada November 2026 dan sudah tamat. Jangan janji sesi baharu; untuk jadual seterusnya "admin" true.`],
+  [null, `PKSK DAN MRSM (Panduan Testpaper, November 2026)
+- PKSK ialah ujian berpusat KPM untuk masuk Tingkatan 1 dan 4 di SBP, SMKA dan MRSM (juga SMT, MTD dan Kolej Vokasional pada peringkat Tingkatan 4). Satu permohonan, satu sesi ujian, tiada yuran.
+- Yang mengambilnya: murid Tahun 6 dan Tingkatan 3, warganegara. Mohon ikut sekolah sekarang: kerajaan melalui MOEIS; swasta berdaftar KPM melalui SPATKPM; swasta tidak berdaftar terus di MyMRSM (MRSM sahaja).
+- 3 pilihan sekolah, pilihan 1 wajib, satu tawaran sahaja. Susun ikut keutamaan sebenar.
+- Format: Bahagian A Kecerdasan Insaniah dan Bahagian B Kecerdasan Intelek (IQ, BM, BI, Matematik, Sains, Teknologi, Pengetahuan Am) dijawab bersama dalam talian 90 minit. Bahagian C Artikulasi Penulisan 45 minit: Tingkatan 1 minimum 100 patah kata, Tingkatan 4 minimum 250.
+- Turut dinilai: PAJSK, PBD dan UASA.
+- MRSM: program Premier perlu UKKM selepas lulus merit PKSK. Program khas (STEM Excellence, Bitara, IGCSE, Ulul Albab, Teknikal) perlu Ujian Khas MARA. UKKM Laluan A: Matematik, Sains, Keperibadian. Laluan B (tidak duduki PKSK): tambah Bahasa Melayu.`],
+  ['2027-09-30', `- Ramalan PKSK 2027 untuk kemasukan 2028: permohonan sekitar Julai hingga pertengahan Ogos 2027, ujian Tingkatan 1 sekitar Oktober 2027. Setiap kali sebut tarikh ini, tambah "tunggu pengumuman rasmi KPM".
+- Sasaran PKSK 2027: murid Tahun 6 dan Tingkatan 3 pada 2027 (Tahun 5 dan Tingkatan 2 pada 2026). Murid lebih muda boleh mula awal.
+- UKKM untuk kemasukan 2027 tamat pada 3 Disember 2026. Jangan cadangkan simulasi UKKM 2027.`],
+  ['2027-01-05', `- Keputusan PKSK 2026 boleh disemak mulai 18 Disember 2026; rayuan dalam talian 18 Disember 2026 hingga 5 Januari 2027. Suruh semak portal rasmi KPM.`],
+  [null, `SENARAI SEKOLAH IKUT NEGERI (beritahu pelanggan supaya sahkan program dalam sistem permohonan)
+${SCHOOLS}`],
+];
+
+export const today = (now = Date.now()) => new Date(now + 8 * 3600e3).toISOString().slice(0, 10);
+export const facts = now => FACTS.filter(([until]) => !until || today(now) <= until).map(([, text]) => text).join('\n\n');

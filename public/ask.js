@@ -51,7 +51,7 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
         body: JSON.stringify({ messages: [...history.slice(-10), { role: 'user', content: text }] }),
       });
       if (!r.ok) throw r.status;
-      const { reply, points = [], codes = [], searches, question, options = [], admin } = await r.json();
+      const { reply, points = [], codes = [], searches, question, options = [], admin, link } = await r.json();
       wait.replaceChildren(el('p', { textContent: reply }));
       if (points.length) wait.append(el('ul', { className: 'points' }, ...points.map(t => el('li', { textContent: t }))));
       const seen = new Set();
@@ -71,6 +71,7 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
         if (all.length > items.length && !s.max_price) wait.append(el('button', { type: 'button', className: 'all', textContent: `Lihat semua ${all.length} produk`, onclick: () => { toggle(false); showAll(s.query); } }));
       }
       if (searches.length && !found) wait.append(el('p', { textContent: 'Tiada produk yang sepadan dalam katalog buat masa ini. Cuba tahap, subjek atau bajet lain.' }));
+      if (link) wait.append(el('a', { className: 'link', target: '_blank', rel: 'noopener', textContent: link.title, href: link.href }));
       if (admin) {
         const { label, href } = contact(`Saya nak tanya: ${text}`);
         wait.append(el('a', { className: 'admin', target: '_blank', rel: 'noopener', textContent: label, href }));

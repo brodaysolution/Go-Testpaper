@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import worker, { readMessages } from '../worker/index.js';
 import { brief } from '../public/catalog.js';
 import { knowledge } from '../worker/prompt.js';
+import { today } from '../worker/facts.js';
 
 const env = { ANTHROPIC_API_KEY: 'x', MODEL: 'm', ASK_LIMIT: { limit: async () => ({ success: true }) } };
 const post = (body, origin = 'https://go.test') => new Request('https://go.test/api/ask', { method: 'POST', body, headers: { Origin: origin } });
@@ -34,4 +35,12 @@ test('pengetahuan TP Bot: hanya kelas semasa, harga ikut tarikh promosi', () => 
   assert.match(text, /AL2 \| Kelas 2027 \| RM48\.00/);
   assert.match(text, /AL3 \| Kelas 2027 \| RM60\.00/);
   assert.match(text, /TP1/);
+});
+test('fakta yang tamat tarikh tak lagi diberi kepada AI', () => {
+  const at = d => knowledge({ classes: [], latest: [] }, Date.parse(d));
+  assert.match(at('2026-12-23T04:00:00Z'), /MEGA DEALS 2\.0/);
+  assert.match(at('2026-12-23T04:00:00Z'), /POWER UP 2027/);
+  assert.doesNotMatch(at('2027-01-04T04:00:00Z'), /MEGA DEALS 2\.0|POWER UP 2027/);
+  assert.match(at('2027-01-04T04:00:00Z'), /MRSM/);
+  assert.equal(today(Date.parse('2026-12-31T17:00:00Z')), '2027-01-01');
 });

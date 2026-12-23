@@ -2,6 +2,7 @@
 // Produk sebenar dilukis oleh browser daripada katalog, jadi AI tak boleh reka produk.
 import Anthropic from '@anthropic-ai/sdk';
 import { SYSTEM, SCHEMA, knowledge } from './prompt.js';
+import { LINKS } from './facts.js';
 
 const MAX_TEXT = { user: 500, assistant: 1200 }, MAX_TURNS = 12;
 // Laman di GitHub Pages memanggil Worker ini dari domain lain.
@@ -80,14 +81,18 @@ async function ask(env, messages) {
   if (res.stop_reason !== 'end_turn') throw new Error('stop_reason ' + res.stop_reason);
   const out = JSON.parse(res.content.filter(b => b.type === 'text').map(b => b.text).join(''));
   if (typeof out.reply !== 'string' || !Array.isArray(out.codes) || !Array.isArray(out.searches)) throw new Error('bentuk jawapan');
-  const texts = (a, n) => (Array.isArray(a) ? a : []).filter(t => typeof t === 'string' && t.trim()).slice(0, n);
-  const question = typeof out.question === 'string' ? out.question.trim() : '';
+  // Gaya Testpaper: tiada tanda seru.
+  const calm = t => t.trim().replace(/!+/g, '.');
+  const texts = (a, n) => (Array.isArray(a) ? a : []).filter(t => typeof t === 'string' && t.trim()).slice(0, n).map(calm);
+  const question = typeof out.question === 'string' ? calm(out.question) : '';
+  const [title, href] = (Object.hasOwn(LINKS, out.link) && LINKS[out.link]) || [];
   return {
-    reply: out.reply,
+    reply: calm(out.reply),
     points: texts(out.points, 3),
     question,
     options: question ? texts(out.options, 4) : [],
     admin: out.admin === true,
+    link: href ? { title, href } : null,
     codes: [...new Set(out.codes)].filter(c => known.has(c)).slice(0, 3),
     searches: out.searches.slice(0, 3)
       .filter(s => typeof s?.query === 'string' && s.query.trim())
