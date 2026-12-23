@@ -34,7 +34,8 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
   for (const b of $('asktries').children) b.onclick = () => submit(b.textContent);
   $('askform').onsubmit = e => { e.preventDefault(); submit(input.value); };
 
-  const say = (who, ...kids) => { const m = el('div', { className: 'msg ' + who }, ...kids); log.append(m); log.scrollTop = m.offsetTop - log.offsetTop - 12; return m; };
+  const jump = m => { log.scrollTop = m.offsetTop - log.offsetTop - 12; };
+  const say = (who, ...kids) => { const m = el('div', { className: 'msg ' + who }, ...kids); log.append(m); jump(m); return m; };
 
   async function submit(text) {
     text = text.trim();
@@ -83,6 +84,8 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
       wait.replaceChildren(el('p', { textContent: e === 429 ? 'Terlalu banyak soalan sekarang. Cuba lagi dalam seminit.' : 'AI tak dapat menjawab sekarang. Cuba lagi, atau guna kotak carian.' }));
       input.value = text;
     }
+    // Jawapan lebih tinggi daripada "Sedang menaip", jadi tatal semula ke permulaannya.
+    jump(wait);
     send.disabled = false;
     if (mouse) input.focus();
   }
