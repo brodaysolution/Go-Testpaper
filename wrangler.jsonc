@@ -3,8 +3,7 @@
   "name": "go-testpaper",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
-  // Domain dan rekod DNS dibuat automatik masa deploy. Zon testpaper.com.my mesti dalam akaun Cloudflare yang sama.
-  "routes": [{ "pattern": "go.testpaper.com.my", "custom_domain": true }],
+  // Domain belum dipasang: go.testpaper.com.my masih dipakai funnel systeme.io.
   "workers_dev": true,
   // Laman statik dihidang terus; hanya /api/* menjalankan Worker.
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
