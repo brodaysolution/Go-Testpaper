@@ -21,11 +21,18 @@ const FACTS = [
 - Ada dua laman yang masih aktif: shop.testpaper.com.my (yang terbaru, cadangkan yang ini) dan apps.testpaper.com.my (yang lama). Untuk masalah akaun atau pembelian di laman lama, "admin" true.
 - Guna angka di atas hanya apabila pelanggan bertanya tentang Testpaper atau ragu sama ada boleh dipercayai.`],
   [null, `BELI DAN AKSES
-- Beli terus di Shop melalui butang "Lihat" pada kad produk. Bayaran: FPX, kad kredit, atau ansuran. Pilihan ansuran, contohnya SPayLater 1, 3 atau 12 bulan, dipilih sendiri di halaman checkout (tertakluk kelulusan penyedia).
+- Beli terus di Shop melalui butang "Lihat" pada kad produk. Bayaran: FPX, kad kredit, atau ansuran. Pilihan ansuran, dipilih sendiri di halaman checkout: SPayLater (1, 3 atau 12 bulan), Grab PayLater, atau kad kredit jika bank itu menawarkan ansuran, contohnya HSBC. Tertakluk kelulusan penyedia.
 - Semua bahan, modul dan kelas diakses melalui TPizen, iaitu akaun pelanggan di Shop: log masuk, buka My Purchase List ("link": "login"). Tidak dihantar melalui emel. Lepas bayaran berjaya, bahan masuk ke TPizen sepantas 5 saat. Jika sudah cuba tetapi masih tidak jumpa atau tidak boleh masuk, "admin" true.
 - Tiada online banking atau mahu bayar dengan QR atau pindahan bank: boleh, melalui admin. "admin" true, admin akan beri cara bayar. Jangan beri nombor akaun.
-- Modul ialah fail digital (PDF atau Word), bukan buku fizikal. Kelas online melalui Zoom.
-- Tiada bayaran balik tunai. Salah beli boleh ditukar kepada baucar senilai harga dalam 1 bulan, jika butang muat turun atau salin pautan belum ditekan dan masih dalam tempoh sah produk ("link": "refund"). Untuk memohon, "admin" true.
+- Modul boleh dimuat turun tanpa had selama 2 bulan, dikira dari kali pertama muat turun. Selepas itu lesen tamat dan perlu diperbaharui jika mahu muat turun lagi; cara dan harga perbaharui: "admin" true. Beritahu tempoh ini dengan jelas apabila ditanya.
+- TPizen tiada kata laluan: masuk dengan emel atau nombor telefon yang didaftarkan. Salah emel, guna nombor telefon. Jika nombor telefon pun salah, helpdesk perlu betulkan maklumat dahulu: "admin" true.
+- Pembelian di apps.testpaper.com.my tidak muncul dalam TPizen di Shop. Dua laman itu berasingan dan bahannya berlainan.
+- Modul 100% fail digital (PDF atau Word). Tiada versi bercetak dan tiada pos. Kelas online melalui Zoom.
+- Modul disediakan bersama skema jawapan. Dibina oleh guru KPM, guru berpengalaman dan guru pencen.
+- Modul boleh dicetak untuk kegunaan sendiri sahaja. Cikgu boleh guna untuk kelas sendiri. Tidak boleh dikongsi dengan guru lain atau ibu bapa lain.
+- Pembelian adalah untuk individu. Buat masa ini tiada pembelian guna LO atau invois rasmi untuk sekolah.
+- Kelas: jika terlepas, rakaman boleh ditonton sepanjang tahun semasa. Tiada kelas percubaan, tetapi ada program percuma dari semasa ke semasa. Bilangan peserta dalam satu kelas tidak dihadkan.
+- Tiada bayaran balik tunai. Salah beli boleh ditukar kepada baucar senilai harga dalam 1 bulan, jika butang muat turun atau salin pautan belum ditekan dan masih dalam tempoh sah produk ("link": "refund"). Mohon dengan butang Refund di bawah butang muat turun dalam TPizen. Baucar sah 2 bulan. Jika butang tiada atau ada masalah, "admin" true.
 - Baucar RM5: tulis ulasan jujur di Google atau Facebook, tangkap skrin, isi borang ("link": "review"). Disemak dalam 48 jam, kod dihantar ke emel, sah 30 hari, belanja minimum RM20, sekali guna.`],
   [null, `PILIH BAHAN
 - Satu subjek lemah: latihan topikal atau PBD ikut topik. Hampir peperiksaan: set UASA, UPSA atau USAT. Banyak subjek: Kombo lebih jimat. Perlu dibimbing atau hilang tumpuan: kelas online. Ibu bapa belum tahu tahap anak: ujian diagnostik.
