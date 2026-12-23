@@ -15,6 +15,16 @@ test('mesej dibersihkan dan mesti berakhir dengan pengguna', () => {
   assert.throws(() => readMessages(JSON.stringify({ messages: [u, a] })));
   assert.throws(() => readMessages(JSON.stringify({ messages: [{ role: 'system', content: 'x' }] })));
 });
+test('gambar hanya pada mesej terakhir, JPEG sahaja dan ada had saiz', () => {
+  const ask = (image, content = 'x') => readMessages(JSON.stringify({ messages: [{ role: 'user', content: 'a' }, { role: 'assistant', content: 'b' }, { role: 'user', content }], image }));
+  const out = ask('/9j/AAAA');
+  assert.equal(out[0].content, 'a');
+  assert.deepEqual(out.at(-1).content.map(b => b.type), ['image', 'text']);
+  assert.equal(out.at(-1).content[0].source.data, '/9j/AAAA');
+  assert.equal(ask('/9j/' + 'A'.repeat(1_400_000)).length, 3);
+  for (const bad of ['iVBORw0KGgo', '/9j/AA AA', '', 5, null, '/9j/' + 'A'.repeat(1_500_000)]) assert.throws(() => ask(bad));
+  assert.throws(() => ask(undefined, 'a'.repeat(21000)));
+});
 test('hanya laman go dibenarkan dari domain lain', async () => {
   const get = (o, method = 'GET') => worker.fetch(new Request('https://w.test/api/ask', { method, headers: { Origin: o } }), env);
   assert.equal((await get('https://go.testpaper.com.my', 'OPTIONS')).headers.get('Access-Control-Allow-Origin'), 'https://go.testpaper.com.my');

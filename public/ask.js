@@ -3,6 +3,30 @@ import { WORKER } from './agent.js';
 const API = WORKER + '/api/ask';
 // Chat disimpan dalam telefon pelanggan sahaja, dan dibuang 7 hari selepas mesej terakhir.
 const KEEP = 7 * 864e5, MAX_SAVED = 20;
+const PHOTO_ASK = 'Tolong tengok gambar ini dan cadangkan bahan yang sesuai.', PHOTO_SIDE = 1280;
+const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  camera: svg('<path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.500"/>'),
+  gallery: svg('<rect x="3.500" y="4.500" width="17" height="15" rx="2"/><path d="m4 17 5-5 4 4 3-3 4 4"/><circle cx="15.500" cy="9" r="1.200"/>'),
+  chat: svg('<path d="M4 20l1.300-4A8 8 0 1 1 8.500 19Z"/>'),
+};
+
+// Kecilkan gambar dalam telefon sebelum dihantar. Lukisan semula juga membuang lokasi GPS dalam fail asal.
+async function shrink(file) {
+  const src = URL.createObjectURL(file), img = new Image();
+  try {
+    img.src = src;
+    await img.decode();
+    const k = Math.min(1, PHOTO_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas'), g = c.getContext('2d');
+    c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(img, 0, 0, c.width, c.height);
+    const url = c.toDataURL('image/jpeg', .8);
+    if (!url.startsWith('data:image/jpeg;base64,')) throw new Error('jpeg');
+    return url;
+  } finally { URL.revokeObjectURL(src); }
+}
 
 export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) {
   try {
@@ -12,8 +36,8 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
 
   const box = $('ask'), log = $('log'), input = $('askq'), send = $('asksend');
   const history = [];
-  let busy = false;
-  const ready = () => { send.disabled = busy || !input.value.trim(); };
+  let busy = false, photo = null; // photo: gambar yang menunggu dihantar (data URL)
+  const ready = () => { send.disabled = busy || !(input.value.trim() || photo); };
   input.addEventListener('input', ready);
   let turns = []; // [{ text, data }]: soalan dan jawapan penuh, untuk dilukis semula
   const store = () => { try { if (turns.length) localStorage.setItem('chat', JSON.stringify({ at: Date.now(), turns })); else localStorage.removeItem('chat'); } catch { /* tiada storan */ } };
@@ -45,20 +69,50 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
   };
   for (const b of $('asktries').children) b.onclick = () => submit(b.textContent);
 
-  // Butang +: contoh soalan dan WhatsApp.
+  // Butang +: gambar dan WhatsApp.
   const menu = $('askmenu'), plus = $('askplus');
   const showMenu = on => { menu.hidden = !on; plus.setAttribute('aria-expanded', on); };
   plus.onclick = () => {
     if (!menu.hidden) return showMenu(false);
     const { label, href } = contact();
-    menu.replaceChildren(...[...$('asktries').children].map(b => el('button', { type: 'button', textContent: b.textContent, onclick: () => { showMenu(false); submit(b.textContent); } })),
-      el('a', { href, target: '_blank', rel: 'noopener', textContent: label, onclick: () => showMenu(false) }));
+    const item = (icon, text, capture) => {
+      const b = el('button', { type: 'button', innerHTML: ICON[icon], onclick: () => { showMenu(false); choose(capture); } });
+      b.append(text);
+      return b;
+    };
+    const wa = el('a', { href, target: '_blank', rel: 'noopener', innerHTML: ICON.chat, onclick: () => showMenu(false) });
+    wa.append(label);
+    menu.replaceChildren(...(matchMedia('(pointer: coarse)').matches ? [item('camera', 'Ambil gambar', true)] : []), item('gallery', 'Pilih gambar', false), wa,
+      el('p', { textContent: 'Tutup nama anak dan sekolah dahulu. Gambar dihantar kepada AI untuk dibaca, dan laman ini tidak menyimpannya.' }));
     showMenu(true);
   };
   box.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && !plus.contains(e.target)) showMenu(false); });
 
+  const usual = $('asknote').textContent, hint = input.placeholder;
+  const attach = url => {
+    photo = url;
+    $('askphoto')?.remove();
+    if (url) {
+      const x = el('button', { type: 'button', innerHTML: '<span aria-hidden="true">×</span>', onclick: () => { attach(null); input.focus(); } });
+      x.setAttribute('aria-label', 'Buang gambar');
+      $('askbox').before(el('div', { id: 'askphoto' }, el('img', { src: url, alt: 'Gambar yang akan dihantar' }), x));
+    }
+    input.placeholder = url ? 'Tambah soalan' : hint;
+    $('asknote').textContent = usual;
+    ready();
+  };
+  function choose(capture) {
+    const f = el('input', { type: 'file', accept: 'image/*' });
+    if (capture) f.setAttribute('capture', 'environment');
+    f.onchange = async () => {
+      if (!f.files[0]) return;
+      try { attach(await shrink(f.files[0])); } catch { $('asknote').textContent = 'Gambar tak dapat dibuka. Cuba gambar lain.'; }
+    };
+    f.click();
+  }
+
   // Mikrofon: suara jadi teks melalui pelayar. Pelanggan semak dahulu, kemudian hantar sendiri.
-  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition, mic = $('askmic'), note = $('asknote'), usual = note.textContent;
+  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition, mic = $('askmic'), note = $('asknote');
   let ear = null;
   if (Speech) {
     mic.hidden = false;
@@ -82,6 +136,12 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
   const jump = m => { log.scrollTop = m.offsetTop - log.offsetTop - 12; };
   const say = (who, ...kids) => { const m = el('div', { className: 'msg ' + who }, ...kids); log.append(m); jump(m); return m; };
 
+  // Mesej pelanggan. Gambar hanya kelihatan semasa chat dibuka; selepas itu tinggal tanda.
+  const mine = (text, pic) => [
+    ...(typeof pic === 'string' ? [el('img', { src: pic, alt: 'Gambar anda' })] : pic ? [el('p', { textContent: '[Gambar]' })] : []),
+    ...(pic && text === PHOTO_ASK ? [] : [el('p', { textContent: text })]),
+  ];
+
   // Butang WhatsApp dengan soalan dan kod agent sudah siap ditulis. Jawapan pendek ("Ya") perlukan soalan sebelumnya.
   const support = text => {
     const before = text.length < 25 && history.findLast(m => m.role === 'user')?.content;
@@ -90,7 +150,7 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
   };
 
   // Lukis satu jawapan. Produk dan harga sentiasa daripada katalog semasa, juga untuk chat lama.
-  function answer(wait, text, { reply, points = [], codes = [], searches = [], question, options = [], admin, link }) {
+  function answer(wait, text, { reply, points = [], codes = [], searches = [], question, options = [], admin, link, photo_note: photoNote = '' }) {
     wait.replaceChildren(el('p', { textContent: reply }));
     if (points.length) wait.append(el('ul', { className: 'points' }, ...points.map(t => el('li', { textContent: t }))));
     const seen = new Set();
@@ -112,11 +172,11 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
     if (searches.length && !found) wait.append(el('p', { textContent: 'Tiada produk yang sepadan dalam katalog buat masa ini. Cuba tahap, subjek atau bajet lain.' }));
     if (link) wait.append(el('a', { className: 'link', target: '_blank', rel: 'noopener', textContent: link.title, href: link.href }));
     if (admin) {
-      wait.append(support(text));
+      wait.append(support(photoNote ? `${text === PHOTO_ASK ? '' : text + ' '}(gambar: ${photoNote})` : text));
     }
     if (question) wait.append(el('p', { className: 'next', textContent: question }));
     if (options.length) wait.append(el('div', { className: 'quick' }, ...options.map(t => el('button', { type: 'button', textContent: t, onclick: () => submit(t) }))));
-    history.push({ role: 'user', content: text }, { role: 'assistant', content: [reply, ...points, question].filter(Boolean).join('\n') + (chosen.length ? ` [Dipaparkan: ${chosen.map(p => p.code).join(', ')}]` : '') || '-' });
+    history.push({ role: 'user', content: text }, { role: 'assistant', content: [reply, ...points, question].filter(Boolean).join('\n') + (chosen.length ? ` [Dipaparkan: ${chosen.map(p => p.code).join(', ')}]` : '') + (photoNote ? ` [Isi gambar pelanggan: ${photoNote}]` : '') || '-' });
   }
 
   function remember(text, data) {
@@ -129,33 +189,36 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
     turns = []; history.length = 0; store();
     log.querySelectorAll('.msg').forEach((m, i) => { if (i) m.remove(); });
     $('asktries').hidden = false; $('asknew').hidden = true;
-    input.value = ''; ready(); log.scrollTop = 0;
+    input.value = ''; attach(null); log.scrollTop = 0;
   };
 
   async function submit(text) {
-    text = text.trim();
+    const sent = photo;
+    text = text.trim() || (sent ? PHOTO_ASK : '');
     if (!text || busy) return;
     ear?.abort();
     $('asktries').hidden = true;
     log.querySelectorAll('.quick').forEach(q => q.remove());
     input.value = '';
     busy = true;
-    ready();
-    say('me', el('p', { textContent: text }));
-    const wait = say('ai', el('p', { className: 'wait', textContent: 'Sedang menaip…' }));
+    attach(null);
+    say('me', ...mine(text, sent));
+    const wait = say('ai', el('p', { className: 'wait', textContent: sent ? 'Sedang tengok gambar…' : 'Sedang menaip…' }));
     try {
       const r = await fetch(API, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(65000),
-        body: JSON.stringify({ messages: [...history.slice(-10), { role: 'user', content: text }] }),
+        body: JSON.stringify({ messages: [...history.slice(-10), { role: 'user', content: text }], image: sent ? sent.slice(sent.indexOf(',') + 1) : undefined }),
       });
       if (!r.ok) throw r.status;
       const data = await r.json();
+      if (sent) data.photo = true; // hanya tanda; gambar tidak disimpan
       answer(wait, text, data);
       remember(text, data);
       store();
     } catch (e) {
       wait.replaceChildren(el('p', { textContent: e === 429 ? 'Terlalu banyak soalan sekarang. Cuba lagi dalam seminit.' : 'AI tak dapat menjawab sekarang. Cuba lagi, atau WhatsApp kami.' }), ...(e === 429 ? [] : [support(text)]));
-      input.value = text;
+      input.value = text === PHOTO_ASK ? '' : text;
+      attach(sent);
     }
     // Jawapan lebih tinggi daripada "Sedang menaip", jadi tatal semula ke permulaannya.
     jump(wait);
@@ -170,7 +233,7 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
     if (old && Date.now() - old.at < KEEP) {
       for (const { text, data } of old.turns) {
         log.querySelectorAll('.quick').forEach(q => q.remove());
-        say('me', el('p', { textContent: text }));
+        say('me', ...mine(text, data.photo));
         answer(say('ai'), text, data);
         remember(text, data);
       }

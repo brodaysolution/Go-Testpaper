@@ -6,6 +6,7 @@ import { LINKS } from './facts.js';
 export { News } from './news.js';
 
 const MAX_TEXT = { user: 500, assistant: 1200 }, MAX_TURNS = 12;
+const MAX_IMAGE = 1_500_000; // panjang base64; laman mengecilkan gambar kepada 1280px dahulu
 // Laman di GitHub Pages memanggil Worker ini dari domain lain.
 const SITES = ['https://go.testpaper.com.my'];
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -49,6 +50,7 @@ async function handle(req, env, allowed) {
   const { success } = await env.ASK_LIMIT.limit({ key: req.headers.get('CF-Connecting-IP') || 'local' });
   if (!success) return json({ error: 'busy' }, 429);
 
+  if (Number(req.headers.get('Content-Length')) > MAX_IMAGE + 20000) return json({ error: 'too_large' }, 413);
   let messages;
   try { messages = readMessages(await req.text()); } catch { return json({ error: 'bad_request' }, 400); }
 
@@ -75,8 +77,10 @@ async function push(req, env, allowed) {
 }
 
 export function readMessages(body) {
-  if (body.length > 20000) throw new Error('terlalu besar');
-  const list = JSON.parse(body).messages;
+  if (body.length > MAX_IMAGE + 20000) throw new Error('terlalu besar');
+  const { messages: list, image } = JSON.parse(body);
+  if (image !== undefined && (typeof image !== 'string' || image.length > MAX_IMAGE || !/^\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(image))) throw new Error('gambar');
+  if (body.length - (image?.length || 0) > 20000) throw new Error('terlalu besar');
   if (!Array.isArray(list) || !list.length) throw new Error('kosong');
   let turns = list.slice(-MAX_TURNS).map(({ role, content }) => {
     if (!['user', 'assistant'].includes(role) || typeof content !== 'string' || !content.trim()) throw new Error('bentuk');
@@ -84,6 +88,8 @@ export function readMessages(body) {
   });
   while (turns.length && turns[0].role !== 'user') turns = turns.slice(1);
   if (turns.at(-1)?.role !== 'user') throw new Error('giliran');
+  // Gambar hanya untuk mesej terakhir, dan tidak disimpan.
+  if (image) turns.push({ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: image } }, { type: 'text', text: turns.pop().content }] });
   return turns;
 }
 
@@ -116,6 +122,7 @@ async function ask(env, messages) {
     question,
     options: question ? texts(out.options, 4) : [],
     admin: out.admin === true,
+    photo_note: Array.isArray(messages.at(-1).content) && typeof out.photo_note === 'string' ? out.photo_note.trim().slice(0, 200) : '',
     link: href ? { title, href } : null,
     codes: [...new Set(out.codes)].filter(c => known.has(c)).slice(0, 3),
     searches: out.searches.slice(0, 3)
