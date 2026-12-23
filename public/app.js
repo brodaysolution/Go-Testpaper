@@ -34,6 +34,10 @@ function updateContact() {
   $('walabel').textContent = label;
 }
 
+// Produk dalam notifikasi: /?baru=TP1,TP2 memaparkan produk itu sahaja sehingga pelanggan mencari yang lain.
+let picks = new Set((params.get('baru') || '').split(',').filter(Boolean).slice(0, 30));
+const idle = () => Object.values(state).every(v => !v);
+
 let index, shown = STEP, results = [];
 
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
@@ -94,6 +98,8 @@ function update({ typing = false } = {}) {
   document.querySelectorAll('#levels button').forEach(b => b.setAttribute('aria-pressed', b.dataset.level === state.level));
   const url = new URLSearchParams(carry);
   for (const [k, name] of Object.entries(PARAM)) if (state[k]) url.set(name, state[k]);
+  if (picks.size && !idle()) picks = new Set();
+  if (picks.size) url.set('baru', [...picks].join(','));
   history.replaceState(history.state, '', location.pathname + (url.size ? '?' + url : ''));
   updateContact();
   if (!index) return;
@@ -104,14 +110,16 @@ function update({ typing = false } = {}) {
   // Kiraan setiap menu ambil kira pilihan lain, supaya pilihan kosong tak ditawarkan.
   keys.forEach(k => fill(k, pass(k)));
   results = pass();
+  if (picks.size) results = results.filter(p => picks.has(p.code));
   if (state.sort === 'new') results.sort((a, b) => b.id - a.id);
   if (state.sort) { const d = { low: 1, high: -1 }[state.sort]; if (d) results.sort((a, b) => d * (priceOf(a).low - priceOf(b).low)); }
 
   const picked = state.level || keys.some(k => state[k]);
-  $('reset').hidden = !picked && !state.q;
+  $('reset').hidden = !picked && !state.q && !picks.size;
   $('tries').classList.toggle('used', !!(picked || state.q));
   const n = results.length.toLocaleString('en-MY');
   $('status').textContent = !results.length ? 'Tiada produk dijumpai. Cuba perkataan lain atau kurangkan pilihan.'
+    : picks.size ? `${n} produk baru`
     : !picked && !state.q ? `Terbaru daripada ${n} produk`
     : !found.exact ? `Tiada yang kena semua perkataan. ${n} produk paling hampir:`
     : found.fixed.length ? `${n} produk untuk “${found.fixed.map(f => f[1]).join(' ')}”`
@@ -126,7 +134,7 @@ function pick(q, max) {
   return max ? items.filter(p => priceOf(p).low <= max) : items;
 }
 
-function clearAll() { for (const k in state) state[k] = ''; }
+function clearAll() { picks = new Set(); for (const k in state) state[k] = ''; }
 
 let timer;
 $('q').oninput = e => { state.q = e.target.value.trim(); clearTimeout(timer); timer = setTimeout(update, 60, { typing: true }); };
@@ -149,7 +157,9 @@ try {
   const list = await r.json();
   index = buildIndex(list);
   update();
-  setTimeout(refresh, 4000, list); // biar gambar siap dulu
+  // Biar gambar siap dulu, kecuali pelanggan datang dari notifikasi untuk produk yang belum ada dalam data.
+  const have = new Set(list.map(p => p.code)), wanted = [...picks, ...(/^[A-Z]{2}\d+$/.test(state.q) ? [state.q] : [])];
+  setTimeout(refresh, wanted.some(c => !have.has(c)) ? 0 : 4000, list);
   setupAsk({ $, el, card, pick, contact, byCode: c => index.docs.find(d => d.p.code === c)?.p, showAll: q => { clearAll(); state.q = q; update(); $('form').scrollIntoView(); } });
 } catch (e) {
   console.error(e);
@@ -159,8 +169,11 @@ try {
 // Produk yang baru naik di Shop selepas kemas kini terakhir. Gagal pun tak apa.
 async function refresh(list) {
   try {
-    const r = await fetch(API, { method: 'POST', body: listBody('modules', 40), headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(10000) });
-    const known = new Set(list.map(p => p.code)), fresh = rows(await r.json()).filter(x => !known.has(x.code)).map(x => compact(x, 'modules'));
+    const newest = async view => {
+      const r = await fetch(API, { method: 'POST', body: listBody(view, 40), headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(10000) });
+      return rows(await r.json()).map(x => compact(x, view));
+    };
+    const known = new Set(list.map(p => p.code)), fresh = (await Promise.all(['modules', 'activity'].map(newest))).flat().filter(p => !known.has(p.code));
     if (!fresh.length) return;
     index = buildIndex([...fresh, ...list].sort((a, b) => b.id - a.id));
     if (shown === STEP && scrollY < 200) update({ typing: true });

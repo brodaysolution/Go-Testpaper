@@ -60,11 +60,11 @@ export async function setupNews({ $, el }) {
     } else if (!reg) {
       out.push(p('Pelayar ini tak menyokong notifikasi. Buka go.testpaper.com.my dalam Chrome (Android) atau Safari (iPhone).'));
     } else if (sub) {
-      out.push(p('Notifikasi sudah hidup. Kami beritahu bila ada produk atau kelas baru, paling banyak sekali sehari.'), button('Matikan notifikasi', run(off), 'plain'));
+      out.push(p('Notifikasi sudah hidup. Kami beritahu sebaik ada modul atau kelas baru.'), button('Matikan notifikasi', run(off), 'plain'));
     } else if (Notification.permission === 'denied') {
       out.push(p('Notifikasi untuk laman ini telah disekat. Buka tetapan laman pada pelayar atau telefon, benarkan Notifikasi, kemudian muat semula.'));
     } else {
-      out.push(p('Kami beritahu bila ada produk atau kelas baru, paling banyak sekali sehari. Tak perlu nama atau nombor telefon.'), button(busy ? 'Sebentar…' : 'Hidupkan notifikasi', run(on)));
+      out.push(p('Kami beritahu sebaik ada modul atau kelas baru. Tak perlu nama atau nombor telefon.'), button(busy ? 'Sebentar…' : 'Hidupkan notifikasi', run(on)));
     }
     if (error) out.push(p(error, 'bad'));
     if (!installed() && prompt) out.push(button('Tambah ke skrin utama', async () => { const x = prompt; prompt = null; await x.prompt(); await x.userChoice; redraw(); }, 'plain'));

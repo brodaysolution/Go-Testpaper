@@ -1,11 +1,13 @@
 // Notifikasi produk baru. Satu Durable Object menyimpan alamat push setiap telefon (tiada nama atau nombor),
 // kunci VAPID yang dijana sendiri, dan kod produk yang sudah pernah dilihat.
-import { priceOf } from '../public/catalog.js';
+import { API, compact, listBody, priceOf, rows } from '../public/catalog.js';
 import { encrypt, newKeys, unb64, vapid } from './webpush.js';
 
 const SITE = 'https://go.testpaper.com.my';
 // Had pelan percuma ialah 50 permintaan keluar bagi setiap larian, jadi hantar 40 sekali kemudian sambung.
 const BATCH = 40;
+// Waktu Malaysia untuk memaklumkan produk baru: 8 pagi hingga 10 malam.
+const DAY = [8, 22];
 // Hanya pelayan push sebenar diterima, supaya Worker tak boleh disuruh memanggil alamat lain.
 const PUSH_HOSTS = /^(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|([a-z0-9-]+\.)+(push\.apple\.com|notify\.windows\.com|push\.services\.mozilla\.com))$/;
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -18,11 +20,31 @@ export function readSub(body) {
   return { endpoint: u.href, p256dh: keys.p256dh, auth: keys.auth };
 }
 
+const KIND = { modules: 'Modul', activity: 'Kelas' };
 export function message(fresh) {
   const short = n => (n.length > 70 ? n.slice(0, 69).trimEnd() + '…' : n);
-  if (fresh.length === 1) return { title: 'Produk baru di Testpaper', body: `${short(fresh[0].name)}, ${priceOf(fresh[0]).text}`, url: '/?q=' + encodeURIComponent(fresh[0].code) };
+  if (fresh.length === 1) return { title: `${KIND[fresh[0].view] || 'Produk'} baru di Testpaper`, body: `${short(fresh[0].name)}, ${priceOf(fresh[0]).text}`, url: '/?q=' + encodeURIComponent(fresh[0].code) };
   const rest = fresh.length - 2;
-  return { title: `${fresh.length} produk baru di Testpaper`, body: fresh.slice(0, 2).map(p => short(p.name)).join('\n') + (rest ? `\ndan ${rest} lagi` : ''), url: '/?susun=new' };
+  return { title: `${fresh.length} produk baru di Testpaper`, body: fresh.slice(0, 2).map(p => short(p.name)).join('\n') + (rest ? `\ndan ${rest} lagi` : ''), url: '/?baru=' + fresh.slice(0, 30).map(p => encodeURIComponent(p.code)).join(',') };
+}
+
+// 40 modul dan kelas terbaru terus dari Shop.
+async function latest() {
+  const lists = await Promise.all(['modules', 'activity', 'digital'].map(async view => {
+    const r = await fetch(API, { method: 'POST', body: listBody(view, 40), headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw new Error(`${view} ${r.status}`);
+    return rows(await r.json()).map(x => compact(x, view));
+  }));
+  if (!lists[0].length) throw new Error('modules kosong');
+  return lists.flat();
+}
+// Seluruh katalog laman go, dikemas kini setiap 4 jam.
+async function catalogue() {
+  const r = await fetch(`${SITE}/data/products.json?t=${Date.now()}`, { signal: AbortSignal.timeout(20000) });
+  if (!r.ok) throw new Error('products.json ' + r.status);
+  const list = await r.json();
+  if (!Array.isArray(list) || !list.length) throw new Error('katalog kosong');
+  return list;
 }
 
 export class News {
@@ -38,11 +60,10 @@ export class News {
 
   async fetch(req) {
     const { pathname } = new URL(req.url);
-    if (pathname === '/check') return json(await this.check());
-    if (pathname === '/manual') return json(await this.manual());
+    if (pathname === '/tick') return json(await this.tick());
     if (req.method === 'GET') {
       if (Date.now() - (this.looked || 0) > 30_000) await this.manual().catch(e => console.error('notify.json', e.message));
-      return json({ key: this.keys.pub, last: (await this.store.get('manual')) || null });
+      return json({ key: this.keys.pub, last: (await this.store.get('manual')) || null, check: this.last || null });
     }
     let sub;
     try { sub = readSub(await req.text()); } catch { return json({ error: 'bad_request' }, 400); }
@@ -59,20 +80,30 @@ export class News {
 
   drop(endpoint) { this.sql.exec('DELETE FROM subs WHERE endpoint = ?', endpoint); }
 
-  // Dipanggil cron sekali sehari. Kali pertama (biasanya semasa langganan pertama) hanya merekod katalog, tanpa menghantar apa-apa.
+  // Dipanggil cron setiap 10 minit. Mesej manual didahulukan; produk baru menunggu giliran seterusnya.
+  async tick(now = Date.now()) {
+    const manual = await this.manual().catch(e => { console.error('notify.json', e.message); return {}; });
+    if (manual.sent) return { manual: true };
+    // Produk yang naik lewat malam dimaklumkan pada pagi esok.
+    const hour = new Date(now + 8 * 36e5).getUTCHours();
+    return hour >= DAY[0] && hour < DAY[1] ? this.check() : { night: true };
+  }
+
+  // Semakan pertama (biasanya semasa langganan pertama) hanya merekod seluruh katalog, tanpa menghantar apa-apa.
   async check() {
-    const r = await fetch(`${SITE}/data/products.json?t=${Date.now()}`, { signal: AbortSignal.timeout(20000) });
-    if (!r.ok) throw new Error('products.json ' + r.status);
-    const list = await r.json(), seen = await this.store.get('seen');
-    if (!Array.isArray(list) || !list.length) throw new Error('katalog kosong');
+    const seen = await this.store.get('seen');
+    let list, from = 'shop';
+    if (seen) list = await latest().catch(e => console.error('API Shop gagal, guna katalog laman', e.message));
+    if (!list) { list = await catalogue(); from = 'laman'; }
     const known = new Set(seen), fresh = list.filter(p => !known.has(p.code));
-    if (!fresh.length) return { fresh: 0 };
+    this.last = { at: new Date().toISOString(), from, fresh: seen ? fresh.length : 0 };
+    if (!fresh.length) return this.last;
     await this.store.put('seen', [...known, ...fresh.map(p => p.code)]);
-    if (!seen) return { fresh: 0, first: true };
-    // Lebih 200 sekali gus bermaksud data berubah bentuk, bukan produk baru.
-    if (fresh.length > 200) { console.error('Terlalu banyak produk baru, notifikasi tak dihantar', fresh.length); return { fresh: fresh.length, skipped: true }; }
+    if (!seen) return this.last;
+    // Terlalu banyak sekali gus bermaksud data berubah bentuk, bukan produk baru.
+    if (fresh.length > 60) { console.error('Terlalu banyak produk baru, notifikasi tak dihantar', fresh.length); return { ...this.last, skipped: true }; }
     await this.queue(message(fresh));
-    return { fresh: fresh.length };
+    return this.last;
   }
 
   async queue(note) {

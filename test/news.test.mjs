@@ -53,17 +53,19 @@ test('hanya alamat pelayan push sebenar diterima', () => {
   assert.throws(() => readSub(JSON.stringify({ ...sub, keys: { p256dh: 'AA', auth: 'AA' } })));
 });
 test('teks notifikasi untuk satu atau banyak produk', () => {
-  assert.deepEqual(message([product('TP9')]), { title: 'Produk baru di Testpaper', body: 'Modul TP9, RM5.00', url: '/?q=TP9' });
+  assert.deepEqual(message([product('TP9', { view: 'modules' })]), { title: 'Modul baru di Testpaper', body: 'Modul TP9, RM5.00', url: '/?q=TP9' });
   const m = message([1, 2, 3, 4, 5].map(n => product('TP' + n)));
   assert.equal(m.title, '5 produk baru di Testpaper');
+  assert.equal(m.url, '/?baru=TP1,TP2,TP3,TP4,TP5');
   assert.match(m.body, /Modul TP1\nModul TP2\ndan 3 lagi/);
   assert.ok(Buffer.byteLength(JSON.stringify(message([product('A', { name: 'é'.repeat(900) }), product('B', { name: 'é'.repeat(900) })]))) < 3000);
 });
 test('dari langgan hingga notifikasi: sekali setiap telefon, berkelompok, alamat mati dibuang', async t => {
-  let list = [product('TP1')];
+  let list = [product('TP1')], shop = true;
   const sent = [], dead = new Set();
   t.mock.method(globalThis, 'fetch', async (url, init) => {
     if (String(url).includes('/data/products.json')) return Response.json(list);
+    if (String(url).endsWith('/api/list')) return shop ? Response.json({ data: { products: JSON.parse(init.body).view === 'modules' ? list.map(p => ({ code: p.code, name: p.name, base_placeholder: p.price, base_selling_price: 5 })) : [] } }) : new Response(null, { status: 500 });
     if (String(url).includes('/data/notify.json')) return new Response(null, { status: 404 });
     sent.push({ url: String(url), body: init.body });
     return new Response(null, { status: dead.has(String(url)) ? 410 : 201 });
@@ -78,18 +80,26 @@ test('dari langgan hingga notifikasi: sekali setiap telefon, berkelompok, alamat
   assert.equal(sent.length, 45);
   assert.match(phones[0].open(sent[0].body).title, /sudah hidup/);
 
-  assert.deepEqual(await o.news.check(), { fresh: 0 });
+  const noon = Date.parse('2026-12-23T04:00:00Z'), night = Date.parse('2026-12-23T15:00:00Z');
+  assert.equal((await o.news.tick(noon)).fresh, 0);
   assert.equal(o.storage.alarm, null);
 
   list = [product('TP2'), ...list]; sent.length = 0;
   dead.add(phones[3].sub.endpoint);
   await call(o.news, 'DELETE', phones[4].sub);
-  assert.deepEqual(await o.news.check(), { fresh: 1 });
+  assert.deepEqual(await o.news.tick(night), { night: true });
+  const r = await o.news.tick(noon);
+  assert.equal(r.from, 'shop'); assert.equal(r.fresh, 1);
   while (o.storage.alarm) { o.storage.alarm = null; const before = sent.length; await o.news.alarm(); assert.ok(sent.length - before <= 40); }
   assert.equal(sent.length, 44);
   assert.equal(new Set(sent.map(s => s.url)).size, 44);
   assert.equal(phones[44].open(sent.find(s => s.url === phones[44].sub.endpoint).body).url, '/?q=TP2');
   assert.equal(o.count(), 43);
+
+  shop = false; list = [product('TP3'), ...list]; // Shop gagal: guna katalog laman
+  const f = await o.news.tick(noon);
+  assert.equal(f.from, 'laman'); assert.equal(f.fresh, 1);
+  o.storage.alarm = null;
 
   list = Array.from({ length: 300 }, (_, i) => product('X' + i)); // data rosak: jangan hantar
   assert.equal((await o.news.check()).skipped, true);
