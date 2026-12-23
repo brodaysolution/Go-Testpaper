@@ -5,7 +5,7 @@ import { SCHOOLS } from './schools.js';
 
 // Pautan yang AI boleh pilih melalui "link". AI beri kunci sahaja, jadi alamat tak boleh direka.
 export const LINKS = {
-  login: ['Log masuk akaun Testpaper', 'https://shop.testpaper.com.my/login'],
+  login: ['Buka akaun TPizen', 'https://shop.testpaper.com.my/login'],
   refund: ['Baca syarat tukar baucar', 'https://shop.testpaper.com.my/refund'],
   review: ['Tuntut baucar RM5', 'https://kompas.testpaper.com.my/share-review/'],
   cikgu: ['Sertai Group Khas Cikgu', 'https://kompas.testpaper.com.my/group-cikgu/'],
@@ -14,14 +14,19 @@ export const LINKS = {
 };
 
 const FACTS = [
+  [null, `TENTANG TESTPAPER (disahkan pemilik, Disember 2026)
+- Ditubuhkan pada 2019. Platform e-dagang bahan pembelajaran digital dan kelas online, merangkumi hampir semua kurikulum, format peperiksaan dan persediaan exam di Malaysia. Kata "hampir semua", bukan "semua".
+- Lebih 1 juta modul digital telah terjual.
+- Lebih 43,000 pelajar PKSK telah dibantu sejak 2020. Angka ini untuk PKSK sahaja.
+- Ada dua laman yang masih aktif: shop.testpaper.com.my (yang terbaru, cadangkan yang ini) dan apps.testpaper.com.my (yang lama). Untuk masalah akaun atau pembelian di laman lama, "admin" true.
+- Guna angka di atas hanya apabila pelanggan bertanya tentang Testpaper atau ragu sama ada boleh dipercayai.`],
   [null, `BELI DAN AKSES
-- Beli terus di Shop melalui butang "Lihat" pada kad produk. Bayaran: FPX, kad kredit, atau SPayLater ansuran 1, 3 atau 12 bulan (tertakluk kelulusan penyedia).
-- Lepas bayaran berjaya, log masuk akaun Testpaper untuk muat turun modul atau akses kelas dan simulasi ("link": "login"). Jika sudah cuba tetapi masih tidak jumpa atau tidak boleh masuk, "admin" true.
-- Bayar secara manual (QR atau pindahan bank): "admin" true, admin akan beri cara bayar. Jangan beri nombor akaun.
+- Beli terus di Shop melalui butang "Lihat" pada kad produk. Bayaran: FPX, kad kredit, atau ansuran. Pilihan ansuran, contohnya SPayLater 1, 3 atau 12 bulan, dipilih sendiri di halaman checkout (tertakluk kelulusan penyedia).
+- Semua bahan, modul dan kelas diakses melalui TPizen, iaitu akaun pelanggan di Shop: log masuk, buka My Purchase List ("link": "login"). Tidak dihantar melalui emel. Lepas bayaran berjaya, bahan masuk ke TPizen sepantas 5 saat. Jika sudah cuba tetapi masih tidak jumpa atau tidak boleh masuk, "admin" true.
+- Tiada online banking atau mahu bayar dengan QR atau pindahan bank: boleh, melalui admin. "admin" true, admin akan beri cara bayar. Jangan beri nombor akaun.
 - Modul ialah fail digital (PDF atau Word), bukan buku fizikal. Kelas online melalui Zoom.
 - Tiada bayaran balik tunai. Salah beli boleh ditukar kepada baucar senilai harga dalam 1 bulan, jika butang muat turun atau salin pautan belum ditekan dan masih dalam tempoh sah produk ("link": "refund"). Untuk memohon, "admin" true.
-- Baucar RM5: tulis ulasan jujur di Google atau Facebook, tangkap skrin, isi borang ("link": "review"). Disemak dalam 48 jam, kod dihantar ke emel, sah 30 hari, belanja minimum RM20, sekali guna.
-- Lebih 43,000 pelajar telah menggunakan Testpaper sejak 2020.`],
+- Baucar RM5: tulis ulasan jujur di Google atau Facebook, tangkap skrin, isi borang ("link": "review"). Disemak dalam 48 jam, kod dihantar ke emel, sah 30 hari, belanja minimum RM20, sekali guna.`],
   [null, `PILIH BAHAN
 - Satu subjek lemah: latihan topikal atau PBD ikut topik. Hampir peperiksaan: set UASA, UPSA atau USAT. Banyak subjek: Kombo lebih jimat. Perlu dibimbing atau hilang tumpuan: kelas online. Ibu bapa belum tahu tahap anak: ujian diagnostik.
 - Sebelum Tahun 1: Ujian Diagnostik Transisi Tahun 1 (100 soalan literasi dan numerasi).
