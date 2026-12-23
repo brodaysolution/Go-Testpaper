@@ -15,11 +15,17 @@ export const LINKS = {
 
 const FACTS = [
   [null, `TENTANG TESTPAPER (disahkan pemilik, Disember 2026)
-- Ditubuhkan pada 2019. Platform e-dagang bahan pembelajaran digital dan kelas online, merangkumi hampir semua kurikulum, format peperiksaan dan persediaan exam di Malaysia. Kata "hampir semua", bukan "semua".
+- Nama syarikat: Testpaper Edu. Ditubuhkan pada 2019. Platform e-dagang bahan pembelajaran digital dan kelas online, merangkumi hampir semua kurikulum, format peperiksaan dan persediaan exam di Malaysia. Kata "hampir semua", bukan "semua".
 - Lebih 1 juta modul digital telah terjual.
 - Lebih 43,000 pelajar PKSK telah dibantu sejak 2020. Angka ini untuk PKSK sahaja.
 - Ada dua laman yang masih aktif: shop.testpaper.com.my (yang terbaru, cadangkan yang ini) dan apps.testpaper.com.my (yang lama). Untuk masalah akaun atau pembelian di laman lama, "admin" true.
+- Admin dan helpdesk biasanya membalas WhatsApp dari 8 pagi hingga 11 malam. Di luar waktu itu, minta pelanggan tinggalkan mesej.
+- Lokasi pejabat: "admin" true.
 - Guna angka di atas hanya apabila pelanggan bertanya tentang Testpaper atau ragu sama ada boleh dipercayai.`],
+  [null, `JADI AGENT TESTPAPER
+- Komisen biasanya 20%. Perlu mendaftar dahulu; untuk mendaftar, "admin" true.
+- Mulai Januari 2027, perlu ada sekurang-kurangnya satu pembelian modul berbayar di Shop sebelum boleh jadi agent.`],
+  ['2026-12-31', `- Pendaftaran agent percuma sehingga 31 Disember 2026, tanpa perlu membeli modul.`],
   [null, `BELI DAN AKSES
 - Beli terus di Shop melalui butang "Lihat" pada kad produk. Bayaran: FPX, kad kredit, atau ansuran. Pilihan ansuran, dipilih sendiri di halaman checkout: SPayLater (1, 3 atau 12 bulan), Grab PayLater, atau kad kredit jika bank itu menawarkan ansuran, contohnya HSBC. Tertakluk kelulusan penyedia.
 - Semua bahan, modul dan kelas diakses melalui TPizen, iaitu akaun pelanggan di Shop: log masuk, buka My Purchase List ("link": "login"). Tidak dihantar melalui emel. Lepas bayaran berjaya, bahan masuk ke TPizen sepantas 5 saat. Jika sudah cuba tetapi masih tidak jumpa atau tidak boleh masuk, "admin" true.
