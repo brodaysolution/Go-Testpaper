@@ -54,5 +54,7 @@ test('fakta yang tamat tarikh tak lagi diberi kepada AI', () => {
   assert.match(at('2027-01-04T04:00:00Z'), /MRSM/);
   assert.match(at('2026-12-31T04:00:00Z'), /agent percuma/);
   assert.doesNotMatch(at('2027-01-01T04:00:00Z'), /agent percuma/);
+  assert.match(at('2027-01-04T04:00:00Z'), /28 Disember 2026/);
+  assert.doesNotMatch(at('2027-01-05T04:00:00Z'), /28 Disember 2026/);
   assert.equal(today(Date.parse('2026-12-31T17:00:00Z')), '2027-01-01');
 });

@@ -29,8 +29,9 @@ const FACTS = [
 - Sebelum isi borang, sediakan salinan kad pengenalan untuk dimuat naik dalam borang itu sahaja. Jangan minta atau terima gambar kad pengenalan dalam chat ini.
 - Anda tidak nampak rekod pendaftaran agent: jangan kata pendaftaran sudah masuk atau diterima. Yang sudah daftar tidak perlu pautan borang lagi. Jika lebih 2 hari bekerja tiada emel, "admin" true.
 - Selepas daftar: (1) terima emel untuk tonton video BOP (pengenalan produk Testpaper) dan sertai semua group WhatsApp Testpaper; semak juga bahagian Promotions dalam Inbox. (2) Kod agent dihantar melalui emel dalam 1 hingga 2 hari bekerja; sementara menunggu, tonton video BOP. (3) Selepas terima kod, maklumkan kepada admin.
-- Komisen diuruskan dalam sistem portal agent. Tarikh atau kitaran bayaran belum diketahui: jangan teka, "admin" true.
+- Komisen dibayar setiap bulan melalui sistem portal agent. Agent perlu buat permohonan pengeluaran dalam portal sebelum tarikh akhir bulan itu: minimum RM200, dan sekali sahaja bagi setiap tempoh. Tarikh akhir permohonan dan tarikh bayaran setiap bulan dipaparkan dalam portal; jangan teka tarikh yang tiada di sini.
 - Mulai Januari 2027, perlu ada sekurang-kurangnya satu pembelian modul berbayar di Shop sebelum boleh jadi agent.`],
+  ['2027-01-04', `- Tempoh komisen agent semasa: mohon selewatnya 28 Disember 2026 (Isnin), bayaran 4 Januari 2027 (Isnin). Permohonan ditutup 29 Disember 2026 hingga 4 Januari 2027.`],
   ['2026-12-31', `- Pendaftaran agent percuma sehingga 31 Disember 2026, tanpa perlu membeli modul.`],
   [null, `BELI DAN AKSES
 - Beli terus di Shop melalui butang "Lihat" pada kad produk. Bayaran: FPX, kad kredit, atau ansuran. Pilihan ansuran, dipilih sendiri di halaman checkout: SPayLater (1, 3 atau 12 bulan), Grab PayLater, atau kad kredit jika bank itu menawarkan ansuran, contohnya HSBC. Tertakluk kelulusan penyedia.
