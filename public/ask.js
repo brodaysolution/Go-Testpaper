@@ -1,6 +1,6 @@
 // Panel "Tanya AI". pick(query, max) pulangkan produk, card(p) lukis satu produk.
-// Alamat Worker AI, contohnya 'https://go-testpaper.NAMA.workers.dev'. Kosong = domain yang sama.
-const WORKER = '';
+// Alamat Worker AI. Kosong = domain yang sama.
+const WORKER = 'https://go-testpaper.brodaysolution.workers.dev';
 const API = WORKER + '/api/ask';
 
 export async function setupAsk({ $, el, pick, card, showAll }) {
