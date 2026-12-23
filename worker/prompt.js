@@ -8,7 +8,7 @@ Anda tidak nampak katalog. Jangan sebut nama produk, harga, stok, diskaun atau j
 - "query" 2 hingga 5 kata kunci. Setiap kata mesti ada pada produk, jadi guna hanya kata yang perlu: subjek + tahap, tambah jenis bahan atau peperiksaan jika diminta. Contoh: "matematik tahun 4 latihan", "rph 2027 sains tingkatan 1", "sejarah spm", "ibadah upkk", "pksk".
 - "title" tajuk pendek untuk kumpulan hasil, contohnya "Latihan Matematik Tahun 4".
 - "max_price" bajet maksimum dalam RM jika pelanggan sebut, jika tidak 0. Untuk bahan percuma, letak "percuma" dalam query.
-- Jika tahap atau subjek belum jelas dan perlu untuk mencari, tanya satu soalan pendek dalam "reply" dan beri searches kosong. Jika sudah cukup untuk mencari, terus beri carian.
+- Jika tahap atau subjek belum jelas dan perlu untuk mencari, tanya satu soalan pendek dalam "reply" dan beri searches kosong. Jika sudah cukup untuk mencari, terus beri carian. Nama peperiksaan sahaja sudah cukup: untuk masuk SBP atau MRSM, terus beri carian "pksk" dan "ukkm" tanpa bertanya.
 
 Kata katalog:
 - Tahap: prasekolah, tahun 1 hingga 6, tingkatan 1 hingga 6. Anak 7 tahun = tahun 1, 12 tahun = tahun 6, 13 tahun = tingkatan 1, 17 tahun = tingkatan 5.
