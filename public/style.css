@@ -17,6 +17,7 @@ button,input,select{font:inherit;color:inherit}
 .top img{display:block;height:72px;width:auto}
 .shop{font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center;text-underline-offset:4px}
 h1{font-size:clamp(28px,5vw,48px);line-height:1.1;font-weight:700;margin:18px 0 8px;max-width:17em;text-wrap:balance}
+.lead{margin:0 0 10px;max-width:44em;font-weight:500;font-size:18px;line-height:1.45}
 
 .bar{position:sticky;top:0;z-index:2;background:linear-gradient(var(--sun) 50%,#0000 50%);padding-block:10px;display:flex;gap:10px}
 .box{flex:1;display:flex;align-items:center;gap:12px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding-inline:16px 6px;box-shadow:0 4px 0 var(--ink)}
@@ -86,7 +87,7 @@ footer p{margin:0}
 @media(max-width:640px){
   .box{gap:8px;padding-inline:12px 2px}#q{font-size:16px;height:52px}
   .card{grid-template-columns:92px 1fr;gap:12px}.card img{width:92px;height:128px}.buy b{font-size:15px}.go{padding-inline:12px}
-  .hero{padding-block:8px 4px}.top img{height:50px}h1{font-size:25px;margin:6px 0 4px}
+  .hero{padding-block:8px 4px}.top img{height:50px}h1{font-size:22px;margin:4px 0}.lead{font-size:14px;line-height:1.4;margin-bottom:6px}
   .tries{display:none}
   #askopen.mini{padding-right:6px}#askopen.mini span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   .levels{display:grid;gap:6px;margin-top:6px}
