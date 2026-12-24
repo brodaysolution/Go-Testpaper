@@ -112,7 +112,8 @@ async function ask(env, messages) {
   const out = JSON.parse(res.content.filter(b => b.type === 'text').map(b => b.text).join(''));
   if (typeof out.reply !== 'string' || !Array.isArray(out.codes) || !Array.isArray(out.searches)) throw new Error('bentuk jawapan');
   // Gaya Testpaper: tiada tanda seru.
-  const calm = t => t.trim().replace(/!+/g, '.');
+  // Butang menyatakan siapa yang menjawab (agent, Admin atau Team), jadi ayat kekal neutral.
+  const calm = t => t.trim().replace(/!+/g, '.').replace(/\bWhatsApp (?:dengan )?admin\b/gi, 'WhatsApp kami');
   const texts = (a, n) => (Array.isArray(a) ? a : []).filter(t => typeof t === 'string' && t.trim()).slice(0, n).map(calm);
   const question = typeof out.question === 'string' ? calm(out.question) : '';
   const [title, href] = (Object.hasOwn(LINKS, out.link) && LINKS[out.link]) || [];
