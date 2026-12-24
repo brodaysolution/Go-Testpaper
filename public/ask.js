@@ -74,15 +74,18 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
   const showMenu = on => { menu.hidden = !on; plus.setAttribute('aria-expanded', on); };
   plus.onclick = () => {
     if (!menu.hidden) return showMenu(false);
-    const { label, href } = contact();
     const item = (icon, text, capture) => {
       const b = el('button', { type: 'button', innerHTML: ICON[icon], onclick: () => { showMenu(false); choose(capture); } });
       b.append(text);
       return b;
     };
-    const wa = el('a', { href, target: '_blank', rel: 'noopener', innerHTML: ICON.chat, onclick: () => showMenu(false) });
-    wa.append(label);
-    menu.replaceChildren(...(matchMedia('(pointer: coarse)').matches ? [item('camera', 'Ambil gambar', true)] : []), item('gallery', 'Pilih gambar', false), wa,
+    const wa = ({ href }, text) => {
+      const a = el('a', { href, target: '_blank', rel: 'noopener', innerHTML: ICON.chat, onclick: () => showMenu(false) });
+      a.append(text);
+      return a;
+    };
+    const main = contact(), help = contact('Saya ada masalah teknikal.', 'teknikal');
+    menu.replaceChildren(...(matchMedia('(pointer: coarse)').matches ? [item('camera', 'Ambil gambar', true)] : []), item('gallery', 'Pilih gambar', false), wa(main, main.label), ...(main.agent ? [wa(help, 'Masalah teknikal: Admin')] : []),
       el('p', { textContent: 'Tutup nama anak dan sekolah dahulu. Gambar dihantar kepada AI untuk dibaca, dan laman ini tidak menyimpannya.' }));
     showMenu(true);
   };
@@ -143,14 +146,14 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
   ];
 
   // Butang WhatsApp dengan soalan dan kod agent sudah siap ditulis. Jawapan pendek ("Ya") perlukan soalan sebelumnya.
-  const support = text => {
+  const support = (text, topic) => {
     const before = text.length < 25 && history.findLast(m => m.role === 'user')?.content;
-    const { label, href } = contact(`Saya nak tanya: ${before ? `${before} / ` : ''}${text}`);
+    const { label, href } = contact(`Saya nak tanya: ${before ? `${before} / ` : ''}${text}`, topic);
     return el('a', { className: 'admin', target: '_blank', rel: 'noopener', textContent: label, href });
   };
 
   // Lukis satu jawapan. Produk dan harga sentiasa daripada katalog semasa, juga untuk chat lama.
-  function answer(wait, text, { reply, points = [], codes = [], searches = [], question, options = [], admin, link, photo_note: photoNote = '' }) {
+  function answer(wait, text, { reply, points = [], codes = [], searches = [], question, options = [], admin, topic, link, photo_note: photoNote = '' }) {
     wait.replaceChildren(el('p', { textContent: reply }));
     if (points.length) wait.append(el('ul', { className: 'points' }, ...points.map(t => el('li', { textContent: t }))));
     const seen = new Set();
@@ -172,7 +175,7 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
     if (searches.length && !found) wait.append(el('p', { textContent: 'Tiada produk yang sepadan dalam katalog buat masa ini. Cuba tahap, subjek atau bajet lain.' }));
     if (link) wait.append(el('a', { className: 'link', target: '_blank', rel: 'noopener', textContent: link.title, href: link.href }));
     if (admin) {
-      wait.append(support(photoNote ? `${text === PHOTO_ASK ? '' : text + ' '}(gambar: ${photoNote})` : text));
+      wait.append(support(photoNote ? `${text === PHOTO_ASK ? '' : text + ' '}(gambar: ${photoNote})` : text, topic));
     }
     if (question) wait.append(el('p', { className: 'next', textContent: question }));
     if (options.length) wait.append(el('div', { className: 'quick' }, ...options.map(t => el('button', { type: 'button', textContent: t, onclick: () => submit(t) }))));

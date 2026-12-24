@@ -33,12 +33,19 @@ const shopQuery = new URLSearchParams(carry);
 shopQuery.set('code', agent || DEFAULT_CODE);
 document.querySelectorAll('a[href="https://shop.testpaper.com.my"]').forEach(a => { a.href += '?' + shopQuery; });
 
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 let agents = {};
 // about: apa yang pelanggan sedang cari atau tanya, masuk dalam mesej WhatsApp.
-const contact = about => whatsapp(agent, agents, about);
+const contact = (about, topic) => whatsapp(agent, agents, about, topic);
+// Pelanggan agent dapat pautan kedua di kaki laman untuk masalah teknikal.
+const tech = el('p', { hidden: true }, 'Masalah teknikal? ', el('a', { target: '_blank', rel: 'noopener' }));
+$('walabel').parentElement.after(tech);
 function updateContact() {
   const looking = [state.q, state.level, state.subjects, state.types, state.exams].filter(Boolean).join(', ');
-  const { label, href } = contact(looking && `Saya sedang cari: ${looking}.`);
+  const { label, href, agent: own } = contact(looking && `Saya sedang cari: ${looking}.`);
+  const help = contact('Saya ada masalah teknikal.', 'teknikal');
+  tech.hidden = !own;
+  Object.assign(tech.lastChild, { href: help.href, textContent: help.label });
   for (const a of document.querySelectorAll('.wa')) { a.href = href; a.setAttribute('aria-label', label); }
   $('walabel').textContent = label;
 }
@@ -51,7 +58,6 @@ let index, classes = new Set(), shown = STEP, results = [];
 // Kelas semasa sahaja; kelas tahun lepas tidak masuk.
 const setIndex = list => { classes = new Set(brief(list).classes.map(p => p.code)); index = buildIndex(list); };
 
-const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const inLevel = (p, l) => p.levels.some(x => x === l || x.startsWith(l + ' '));
 
 for (const t of TRIES) $('tries').append(el('button', { type: 'button', textContent: t, onclick: () => { clearAll(); state.q = t; update(); } }));

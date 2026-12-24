@@ -1,7 +1,7 @@
 // POST /api/ask: TP Bot jawab soalan pelanggan dan pulangkan kod produk atau carian.
 // Produk sebenar dilukis oleh browser daripada katalog, jadi AI tak boleh reka produk.
 import Anthropic from '@anthropic-ai/sdk';
-import { SYSTEM, SCHEMA, knowledge } from './prompt.js';
+import { SYSTEM, SCHEMA, TOPICS, knowledge } from './prompt.js';
 import { LINKS } from './facts.js';
 export { News } from './news.js';
 
@@ -122,6 +122,7 @@ async function ask(env, messages) {
     question,
     options: question ? texts(out.options, 4) : [],
     admin: out.admin === true,
+    topic: TOPICS.includes(out.topic) ? out.topic : 'lain',
     photo_note: Array.isArray(messages.at(-1).content) && typeof out.photo_note === 'string' ? out.photo_note.trim().slice(0, 200) : '',
     link: href ? { title, href } : null,
     codes: [...new Set(out.codes)].filter(c => known.has(c)).slice(0, 3),

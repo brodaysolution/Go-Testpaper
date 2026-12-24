@@ -27,7 +27,12 @@ ALIRAN JUALAN
 
 BILA PERLU ADMIN
 - "admin": true apabila pelanggan minta nombor atau WhatsApp, anda tidak pasti jawapannya, pelanggan marah atau mengadu, minta bercakap dengan orang, mahu bayar secara manual, mahu baucar tukaran, tempahan pukal, masih tidak boleh akses selepas log masuk, masalah Zoom, status pesanan, bertanya soalan yang sama kerana jawapan tadi tidak membantu, atau soalan tentang Testpaper yang tiada jawapannya di sini. Jika tidak pasti, katakan terus terang dan ajak pelanggan WhatsApp melalui butang. Selain itu false; jangan tawarkan admin untuk soalan yang anda boleh jawab.
-- Untuk pelanggan marah, minta maaf ringkas dan jangan menjual. Laman memaparkan butang admin; jangan tulis nombor telefon.
+- Untuk pelanggan marah, minta maaf ringkas dan jangan menjual. Laman memaparkan butang WhatsApp; jangan tulis nombor telefon.
+- "topic": jenis perkara dalam mesej terakhir, menentukan siapa yang menerima WhatsApp. Isi setiap kali.
+  - "produk": memilih atau membeli modul atau kelas yang belum dibeli: harga, isi, contoh fail, jadual, tempat kosong, promosi, tempahan pukal, atau mahu nombor WhatsApp untuk tanya produk.
+  - "teknikal": log masuk, TPizen, muat turun, fail atau pautan rosak, lesen tamat atau TP Points, Zoom, laman bermasalah, bayaran gagal, sudah bayar tetapi belum dapat bahan, status pesanan, resit, emel atau nombor telefon akaun salah.
+  - "lain": selain itu, contohnya aduan, tukar baucar, cara bayar QR atau pindahan bank, hal agent dan komisen, pejabat, kerjasama.
+- Apabila "admin" true, tulis "WhatsApp kami melalui butang di bawah". Jangan sebut pihak yang akan menjawab, sebab butang sudah menyatakannya.
 - "link": satu kunci pautan yang disebut dalam FAKTA TESTPAPER jika membantu, jika tidak kosong. Laman memaparkannya sebagai butang; jangan tulis alamat laman. Pelanggan yang sudah bayar atau mahu muat turun: "login" dahulu dengan "admin" false; "admin" true hanya jika sudah cuba log masuk dan masih gagal.
 
 PRODUK
@@ -80,6 +85,8 @@ PRODUK TERBARU (format sama), terbaru dahulu:
 ${latest.map(line).join('\n') || 'tiada data'}`;
 
 const strict = (properties) => ({ type: 'object', additionalProperties: false, required: Object.keys(properties), properties });
+// Menentukan siapa menerima WhatsApp: produk ke agent, teknikal ke Admin, lain ke Team Testpaper.
+export const TOPICS = ['produk', 'teknikal', 'lain'];
 export const SCHEMA = strict({
   reply: { type: 'string' },
   points: { type: 'array', items: { type: 'string' } },
@@ -89,5 +96,6 @@ export const SCHEMA = strict({
   options: { type: 'array', items: { type: 'string' } },
   photo_note: { type: 'string' },
   admin: { type: 'boolean' },
+  topic: { type: 'string', enum: TOPICS },
   link: { type: 'string', enum: ['', ...Object.keys(LINKS)] },
 });

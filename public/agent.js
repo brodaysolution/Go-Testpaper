@@ -18,12 +18,14 @@ export function agentCode(params, store) {
   } catch { return code; }
 }
 
-// Agent yang dikenali terima WhatsApp sendiri, selain itu ke admin. Kod agent sentiasa ada dalam mesej.
-export function whatsapp(code, agents, about = '') {
-  const phone = Object.hasOwn(agents, code) ? agents[code] : '';
-  const lines = [`Salam${phone ? '' : ' Admin Testpaper'}! 👋 Saya dari page ${PAGE}.`, about || 'Saya ada pertanyaan.'];
+// Soalan produk ke agent yang dikenali. Hal teknikal dan hal lain ke Testpaper walaupun ada agent.
+// topic: 'teknikal' (Admin Testpaper), 'lain' (Team Testpaper), selain itu produk. Kod agent sentiasa ada dalam mesej.
+export function whatsapp(code, agents, about = '', topic = '') {
+  const phone = !['teknikal', 'lain'].includes(topic) && Object.hasOwn(agents, code) ? agents[code] : '';
+  const who = phone ? 'Agent Testpaper' : topic === 'teknikal' ? 'Admin Testpaper' : 'Team Testpaper';
+  const lines = [`Salam${phone ? '' : ' ' + who}! 👋 Saya dari page ${PAGE}.`, about || 'Saya ada pertanyaan.'];
   lines.push(`(Kod agent: ${code || DEFAULT_CODE})`);
-  return { label: phone ? 'WhatsApp agent Testpaper' : 'WhatsApp admin Testpaper', href: `https://wa.me/${phone || ADMIN}?text=${encodeURIComponent(lines.join('\n'))}` };
+  return { label: 'WhatsApp ' + who, agent: Boolean(phone), href: `https://wa.me/${phone || ADMIN}?text=${encodeURIComponent(lines.join('\n'))}` };
 }
 
 // "window.MD_AGENTS={...};" -> { KOD: nombor }, nombor yang tak sah dibuang.

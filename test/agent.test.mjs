@@ -26,3 +26,13 @@ test('WhatsApp ikut agent, selain itu ke admin dengan kod', () => {
 test('nombor agent yang rosak dibuang', () => {
   assert.deepEqual(parseAgents('window.MD_AGENTS={"A1":"60123456789","B2":"012","C3":"javascript:1"};'), { A1: '60123456789' });
 });
+test('hal teknikal dan hal lain ke Testpaper walaupun ada agent', () => {
+  for (const [topic, who] of [['teknikal', 'Admin Testpaper'], ['lain', 'Team Testpaper']]) {
+    const w = whatsapp('ABCD1234', list, 'Tak boleh log masuk.', topic);
+    assert.ok(w.href.startsWith(`https://wa.me/${ADMIN}?`));
+    assert.equal(w.label, 'WhatsApp ' + who);
+    assert.match(text(w.href), new RegExp(`Salam ${who}[^]*Kod agent: ABCD1234`));
+  }
+  assert.equal(whatsapp('ABCD1234', list, '', 'produk').label, 'WhatsApp Agent Testpaper');
+  assert.equal(whatsapp('', list, '', 'produk').label, 'WhatsApp Team Testpaper');
+});
