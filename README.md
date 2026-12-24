@@ -35,3 +35,5 @@ Butang + menghantar satu gambar (dikecilkan ke JPEG 1280px dalam telefon). Gamba
 
 Link agent: `https://go.testpaper.com.my/?code=KODAGENT`. Kod dibawa ke Shop (tanpa kod: `DIGI002`), dan WhatsApp pergi ke nombor agent itu. Kod yang tiada dalam senarai pergi ke admin. Mesej WhatsApp sentiasa membawa kod agent. Butang WhatsApp ada di kaki laman, dan dalam chat apabila TP Bot tidak pasti atau pelanggan perlukan bantuan.
 Tambah atau ubah agent dalam `event/megadeals-2026/agents.js` di repo Kompas-Testpaper; `scripts/agents.mjs` menyalinnya setiap 4 jam.
+
+Butang Modul, Kelas online dan Modul percuma: link terus `?cari=modul`, `?cari=kelas` atau `?cari=percuma`, boleh digabung dengan tahap dan kod agent, contohnya `/?cari=kelas&tahap=Tahun+5&code=KODAGENT`. Kelas ikut data Shop; laman tidak tahu kelas yang sudah penuh.

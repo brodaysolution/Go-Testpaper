@@ -1,4 +1,4 @@
-import { API, COVER, listBody, compact, rows, priceOf } from './catalog.js';
+import { API, COVER, listBody, compact, rows, priceOf, brief } from './catalog.js';
 import { buildIndex, search } from './search.js';
 import { setupAsk } from './ask.js';
 import { setupNews } from './news.js';
@@ -9,11 +9,19 @@ const SHOP = 'https://shop.testpaper.com.my', STEP = 24;
 const LEVELS = ['Prasekolah', ...[1, 2, 3, 4, 5, 6].map(n => 'Tahun ' + n), ...[1, 2, 3, 4, 5].map(n => 'Tingkatan ' + n), 'Tingkatan 6'];
 const TRIES = ['RPH 2027', 'UASA tahun 6', 'UPKK', 'PKSK', 'SPM', 'Percuma'];
 const FACETS = { subjects: 'Semua subjek', types: 'Semua jenis', exams: 'Semua peperiksaan' };
-const PARAM = { q: 'q', level: 'tahap', subjects: 'subjek', types: 'jenis', exams: 'peperiksaan', sort: 'susun' };
+const PARAM = { q: 'q', level: 'tahap', subjects: 'subjek', types: 'jenis', exams: 'peperiksaan', sort: 'susun', goal: 'cari' };
 
 const params = new URLSearchParams(location.search);
 const state = Object.fromEntries(Object.entries(PARAM).map(([k, name]) => [k, params.get(name) || '']));
 if (!LEVELS.includes(state.level)) state.level = '';
+// Pintasan di atas carian. Kelas bertanya tahap, kemudian tujuan.
+const GOALS = {
+  modul: ['Modul', p => p.view !== 'activity', '<path d="M5 4h10a4 4 0 0 1 4 4v12H8a3 3 0 0 1-3-3ZM9 9h6M9 13h6"/>'],
+  kelas: ['Kelas online', p => classes.has(p.code), '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="m10.500 8.500 4 2.500-4 2.500ZM8 21h8"/>'],
+  percuma: ['Modul percuma', p => p.view !== 'activity' && priceOf(p).low === 0, '<path d="M4 10h16v10H4ZM3 6.500h18V10H3ZM12 6.500V20M12 6.500c-5 0-5-4-2.500-4S12 6.500 12 6.500Zm0 0c5 0 5-4 2.500-4S12 6.500 12 6.500Z"/>'],
+};
+const AIM = { 'Ujian Akhir Sesi Akademik (UASA)': 'UASA', 'Matriks Pembelajaran Malaysia': 'Matriks', 'Pentaksiran Kemasukan Sekolah Khusus (PKSK)': 'PKSK (SBP)', 'Ujian Penilaian Kelas KAFA (UPKK)': 'KAFA', 'Ujian Kecenderungan Kemasukan MRSM (UKKM)': 'UKKM (MRSM)' };
+if (!GOALS[state.goal]) state.goal = '';
 if (!['new', 'low', 'high'].includes(state.sort)) state.sort = '';
 
 // Kod agent dan utm_* dibawa sekali ke Shop, dan kekal dalam URL bila laman dikongsi.
@@ -38,7 +46,9 @@ function updateContact() {
 let picks = new Set((params.get('baru') || '').split(',').filter(Boolean).slice(0, 30));
 const idle = () => Object.values(state).every(v => !v);
 
-let index, shown = STEP, results = [];
+let index, classes = new Set(), shown = STEP, results = [];
+// Kelas semasa sahaja; kelas tahun lepas tidak masuk.
+const setIndex = list => { classes = new Set(brief(list).classes.map(p => p.code)); index = buildIndex(list); };
 
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const inLevel = (p, l) => p.levels.some(x => x === l || x.startsWith(l + ' '));
@@ -46,7 +56,7 @@ const inLevel = (p, l) => p.levels.some(x => x === l || x.startsWith(l + ' '));
 for (const t of TRIES) $('tries').append(el('button', { type: 'button', textContent: t, onclick: () => { clearAll(); state.q = t; update(); } }));
 // Semua tahap nampak sekali gus: satu baris untuk Tahun, satu baris untuk Tingkatan.
 const levelButton = (l, text = l) => {
-  const b = el('button', { type: 'button', textContent: text, onclick: () => { state.level = state.level === l ? '' : l; update(); } });
+  const b = el('button', { type: 'button', textContent: text, onclick: () => { state.level = state.level === l ? '' : l; if (state.goal === 'kelas') state.exams = ''; update(); } });
   b.dataset.level = l;
   b.setAttribute('aria-label', l || text);
   return b;
@@ -55,6 +65,18 @@ const levelRow = (name, ...kids) => el('div', { className: 'row' }, el('span', {
 $('levels').append(
   levelRow('Tahap', levelButton('', 'Semua'), levelButton('Prasekolah')),
   ...['Tahun', 'Tingkatan'].map(t => levelRow(t, ...[1, 2, 3, 4, 5, 6].map(n => levelButton(`${t} ${n}`, n)))));
+
+// Dibina di sini supaya laman lama dalam cache pelayar tetap berfungsi.
+const group = (id, label) => { const e = el('div', { id }); e.setAttribute('role', 'group'); e.setAttribute('aria-label', label); return e; };
+$('tries').before(group('goals', 'Apa yang anda cari?'), el('h2', { id: 'ask1', textContent: 'Anak anda tahap apa?', hidden: true }));
+$('levels').after(
+  el('button', { type: 'button', id: 'other', hidden: true, textContent: 'Tahap anak tiada di sini? Tanya TP Bot', onclick: () => { if ($('askopen').hidden) open(contact('Saya cari kelas online untuk anak.').href, '_blank', 'noopener'); else $('askopen').click(); } }),
+  el('h2', { id: 'ask2', textContent: 'Kelas untuk apa?', hidden: true }), group('aims', 'Tujuan kelas'));
+for (const [k, [name, , icon]] of Object.entries(GOALS)) {
+  const b = el('button', { type: 'button', innerHTML: `<svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><span>${name.replace('&', '&amp;')}</span><small></small>`, onclick: () => { const on = state.goal === k; clearAll(); state.goal = on ? '' : k; update(); } });
+  b.dataset.goal = k;
+  $('goals').append(b);
+}
 
 function card(p, i = 9) {
   const { text, was } = priceOf(p), qs = shopQuery.toString();
@@ -65,7 +87,7 @@ function card(p, i = 9) {
     img.src = COVER + p.img;
   };
   const lv = p.levels.length > 3 ? `${p.levels.length} tahap` : p.levels.join(', ');
-  const sub = p.subjects.length > 2 ? `${p.subjects.length} subjek` : p.subjects.join(', ');
+  const sub = p.view === 'activity' && p.subjects.length < 6 ? p.subjects.join(', ') : p.subjects.length > 2 ? `${p.subjects.length} subjek` : p.subjects.join(', ');
   return el('li', {}, el('a', { className: 'card', href: `${SHOP}/${p.view}/${encodeURIComponent(p.code)}/details/${encodeURIComponent(p.slug)}?${qs}` },
     img, el('div', { className: 'info' },
       el('h2', { textContent: p.name }),
@@ -105,7 +127,21 @@ function update({ typing = false } = {}) {
   if (!index) return;
 
   const found = search(index, state.q), keys = Object.keys(FACETS);
-  const base = found.items.filter(p => !state.level || inLevel(p, state.level));
+  const wanted = GOALS[state.goal]?.[1] || (() => true), kelas = state.goal === 'kelas';
+  const pool = found.items.filter(wanted), base = pool.filter(p => !state.level || inLevel(p, state.level));
+  document.querySelectorAll('#goals button').forEach(b => {
+    b.setAttribute('aria-pressed', b.dataset.goal === state.goal);
+    b.lastChild.textContent = index.docs.filter(d => GOALS[b.dataset.goal][1](d.p)).length.toLocaleString('en-MY') + (b.dataset.goal === 'kelas' ? ' kelas' : ' modul');
+  });
+  document.body.classList.toggle('kelas', kelas);
+  // Dalam kelas, hanya tahap yang ada kelas dipaparkan.
+  document.querySelectorAll('#levels button').forEach(b => { const l = b.dataset.level; b.hidden = kelas && !!l && l !== state.level && !pool.some(p => inLevel(p, l)); });
+  document.querySelectorAll('#levels .row').forEach(r => { r.hidden = ![...r.querySelectorAll('button')].some(b => !b.hidden); });
+  $('ask1').hidden = !kelas;
+  $('other').hidden = !kelas || !!state.level;
+  const aims = kelas ? [...new Set(base.flatMap(p => p.exams))].filter(x => AIM[x]) : [];
+  $('ask2').hidden = $('aims').hidden = !(kelas && state.level && (aims.length > 1 || state.exams));
+  $('aims').replaceChildren(...['', ...aims].map(x => { const b = el('button', { type: 'button', textContent: x ? AIM[x] : 'Semua', onclick: () => { state.exams = x; update(); } }); b.setAttribute('aria-pressed', x === state.exams); return b; }));
   const pass = skip => base.filter(p => keys.every(k => k === skip || !state[k] || p[k].includes(state[k])));
   // Kiraan setiap menu ambil kira pilihan lain, supaya pilihan kosong tak ditawarkan.
   keys.forEach(k => fill(k, pass(k)));
@@ -114,11 +150,11 @@ function update({ typing = false } = {}) {
   if (state.sort === 'new') results.sort((a, b) => b.id - a.id);
   if (state.sort) { const d = { low: 1, high: -1 }[state.sort]; if (d) results.sort((a, b) => d * (priceOf(a).low - priceOf(b).low)); }
 
-  const picked = state.level || keys.some(k => state[k]);
+  const picked = state.goal || state.level || keys.some(k => state[k]);
   $('reset').hidden = !picked && !state.q && !picks.size;
   $('tries').classList.toggle('used', !!(picked || state.q));
   const n = results.length.toLocaleString('en-MY');
-  $('status').textContent = !results.length ? 'Tiada produk dijumpai. Cuba perkataan lain atau kurangkan pilihan.'
+  $('status').textContent = kelas && results.length ? `${n} kelas ${state.level ? 'untuk ' + state.level : 'online'}` : !results.length ? 'Tiada produk dijumpai. Cuba perkataan lain atau kurangkan pilihan.'
     : picks.size ? `${n} produk baru`
     : !picked && !state.q ? `Terbaru daripada ${n} produk`
     : !found.exact ? `Tiada yang kena semua perkataan. ${n} produk paling hampir:`
@@ -155,7 +191,7 @@ try {
   const r = await fetch('data/products.json');
   if (!r.ok) throw new Error(r.status);
   const list = await r.json();
-  index = buildIndex(list);
+  setIndex(list);
   update();
   // Biar gambar siap dulu, kecuali pelanggan datang dari notifikasi untuk produk yang belum ada dalam data.
   const have = new Set(list.map(p => p.code)), wanted = [...picks, ...(/^[A-Z]{2}\d+$/.test(state.q) ? [state.q] : [])];
@@ -175,7 +211,7 @@ async function refresh(list) {
     };
     const known = new Set(list.map(p => p.code)), fresh = (await Promise.all(['modules', 'activity'].map(newest))).flat().filter(p => !known.has(p.code));
     if (!fresh.length) return;
-    index = buildIndex([...fresh, ...list].sort((a, b) => b.id - a.id));
+    setIndex([...fresh, ...list].sort((a, b) => b.id - a.id));
     if (shown === STEP && scrollY < 200) update({ typing: true });
   } catch { /* guna data sedia ada */ }
 }
