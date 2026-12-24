@@ -15,10 +15,11 @@ const params = new URLSearchParams(location.search);
 const state = Object.fromEntries(Object.entries(PARAM).map(([k, name]) => [k, params.get(name) || '']));
 if (!LEVELS.includes(state.level)) state.level = '';
 // Pintasan di atas carian. Kelas bertanya tahap, kemudian tujuan.
+const NOT_LESSON = ['TP11']; // kalendar akademik: percuma, tapi bukan bahan latihan
 const GOALS = {
   modul: ['Modul', p => p.view === 'modules', '<path d="M5 4h10a4 4 0 0 1 4 4v12H8a3 3 0 0 1-3-3ZM9 9h6M9 13h6"/>'],
   kelas: ['Kelas online', p => classes.has(p.code), '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="m10.500 8.500 4 2.500-4 2.500ZM8 21h8"/>'],
-  percuma: ['Modul percuma', p => p.view === 'modules' && priceOf(p).low === 0, '<path d="M4 10h16v10H4ZM3 6.500h18V10H3ZM12 6.500V20M12 6.500c-5 0-5-4-2.500-4S12 6.500 12 6.500Zm0 0c5 0 5-4 2.500-4S12 6.500 12 6.500Z"/>'],
+  percuma: ['Modul percuma', p => p.view === 'modules' && !NOT_LESSON.includes(p.code) && priceOf(p).low === 0, '<path d="M4 10h16v10H4ZM3 6.500h18V10H3ZM12 6.500V20M12 6.500c-5 0-5-4-2.500-4S12 6.500 12 6.500Zm0 0c5 0 5-4 2.500-4S12 6.500 12 6.500Z"/>'],
 };
 const AIM = { 'Ujian Akhir Sesi Akademik (UASA)': 'UASA', 'Matriks Pembelajaran Malaysia': 'Matriks', 'Pentaksiran Kemasukan Sekolah Khusus (PKSK)': 'PKSK (SBP)', 'Ujian Penilaian Kelas KAFA (UPKK)': 'KAFA', 'Ujian Kecenderungan Kemasukan MRSM (UKKM)': 'UKKM (MRSM)' };
 if (!GOALS[state.goal]) state.goal = '';
