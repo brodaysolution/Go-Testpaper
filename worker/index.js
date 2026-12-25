@@ -5,7 +5,7 @@ import { SYSTEM, SCHEMA, TOPICS, knowledge } from './prompt.js';
 import { LINKS } from './facts.js';
 export { News } from './news.js';
 
-const MAX_TEXT = { user: 500, assistant: 1200 }, MAX_TURNS = 12;
+const MAX_TEXT = { user: 500, assistant: 2000 }, MAX_TURNS = 12;
 const MAX_IMAGE = 1_500_000; // panjang base64; laman mengecilkan gambar kepada 1280px dahulu
 // Laman di GitHub Pages memanggil Worker ini dari domain lain.
 const SITES = ['https://go.testpaper.com.my'];
@@ -93,6 +93,9 @@ export function readMessages(body) {
   return turns;
 }
 
+// Kod produk yang sudah dipaparkan dalam chat, termasuk hasil carian. Laman tetap menyemak kod itu dalam katalog.
+export const displayed = messages => messages.filter(m => m.role === 'assistant').flatMap(m => [...m.content.matchAll(/\[Dipaparkan: ([^\]]*)/g)].flatMap(x => x[1].match(/\b[A-Z]{2}\d{1,6}\b/g) || []));
+
 async function readBrief(env) {
   try { return await (await env.ASSETS.fetch('https://assets.local/data/bot.json')).json(); }
   catch (e) { console.error('bot.json gagal dibaca', e); return { classes: [], latest: [] }; }
@@ -100,6 +103,7 @@ async function readBrief(env) {
 
 async function ask(env, messages) {
   const brief = await readBrief(env), known = new Set([...brief.classes, ...brief.latest].map(p => p.code));
+  for (const c of displayed(messages)) known.add(c);
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL || undefined, timeout: 30_000, maxRetries: 1 });
   // Haiku tiada fallback di pihak server.
   const fallback = env.MODEL.includes('haiku') ? {} : { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' };

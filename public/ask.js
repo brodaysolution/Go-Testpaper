@@ -156,18 +156,18 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
   function answer(wait, text, { reply, points = [], codes = [], searches = [], question, options = [], admin, topic, link, photo_note: photoNote = '' }) {
     wait.replaceChildren(el('p', { textContent: reply }));
     if (points.length) wait.append(el('ul', { className: 'points' }, ...points.map(t => el('li', { textContent: t }))));
-    const seen = new Set();
+    const seen = new Set(), shown = [];
     let found = 0;
     const chosen = codes.map(byCode).filter(Boolean);
     if (chosen.length) {
-      chosen.forEach(p => seen.add(p.code));
+      chosen.forEach(p => { seen.add(p.code); shown.push(p); });
       found += chosen.length;
       wait.append(el('ul', {}, ...chosen.map(p => card(p))));
     }
     for (const s of searches) {
       const all = pick(s.query, s.max_price), items = all.filter(p => !seen.has(p.code)).slice(0, chosen.length ? 2 : 3);
       if (!items.length) continue;
-      items.forEach(p => seen.add(p.code));
+      items.forEach(p => { seen.add(p.code); shown.push(p); });
       found += items.length;
       wait.append(el('h3', { textContent: s.title }), el('ul', {}, ...items.map(p => card(p))));
       if (all.length > items.length && !s.max_price) wait.append(el('button', { type: 'button', className: 'all', textContent: `Lihat semua ${all.length} produk`, onclick: () => { window.history.replaceState(null, ''); toggle(false); showAll(s.query); } }));
@@ -179,7 +179,8 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
     }
     if (question) wait.append(el('p', { className: 'next', textContent: question }));
     if (options.length) wait.append(el('div', { className: 'quick' }, ...options.map(t => el('button', { type: 'button', textContent: t, onclick: () => submit(t) }))));
-    history.push({ role: 'user', content: text }, { role: 'assistant', content: [reply, ...points, question].filter(Boolean).join('\n') + (chosen.length ? ` [Dipaparkan: ${chosen.map(p => p.code).join(', ')}]` : '') + (photoNote ? ` [Isi gambar pelanggan: ${photoNote}]` : '') || '-' });
+    // TP Bot perlu tahu produk yang pelanggan nampak, supaya "nak yang tu" merujuk produk yang betul.
+    history.push({ role: 'user', content: text }, { role: 'assistant', content: [reply, ...points, question].filter(Boolean).join('\n') + (shown.length ? ` [Dipaparkan: ${shown.slice(0, 5).map(p => `${p.code} ${p.name.slice(0, 70)} (${p.price})`).join('; ')}]` : '') + (photoNote ? ` [Isi gambar pelanggan: ${photoNote}]` : '') || '-' });
   }
 
   function remember(text, data) {
