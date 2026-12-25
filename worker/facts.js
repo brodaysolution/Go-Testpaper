@@ -75,6 +75,11 @@ const FACTS = [
 - Cara pilih: mahu fokus satu peperiksaan, pilih Fast-Track, UASA atau MPT4. Mahu persediaan menyeluruh atau slot pagi, pilih AIP. Masih keliru, "admin" true.`],
   ['2027-03-31', `KELAS PERCUMA 2027
 - Sesi langsung kelas percuma berjalan pada November 2026 dan sudah tamat. Jangan janji sesi baharu; untuk jadual seterusnya "admin" true.`],
+  ['2027-03-31', `STATUS KELAS PENDEK
+- AL3586 Kelas Cemerlang MPT4 Khas Cuti Sekolah: sesi langsung 18 hingga 23 Disember 2026 sudah tamat. Untuk kelas langsung Tahun 4, cadangkan AL3595 atau AL3600.
+- AL3585 Bengkel Math Genius: sesi langsung 9, 11 dan 16 Disember 2026 sudah tamat, tinggal rakaman.
+- AL2049 Kelas Asas IQ: kelas penuh, akses ulangan sahaja. Jangan cadangkan.`],
+  ['2026-12-30', `- AL3584 Bengkel Smart KAFA: sesi berbaki 29 dan 30 Disember 2026, 8:30 hingga 9:30 malam; sesi 15 dan 17 Disember sudah berlalu.`],
   [null, `PKSK DAN MRSM (Panduan Testpaper, November 2026)
 - PKSK ialah ujian berpusat KPM untuk masuk Tingkatan 1 dan 4 di SBP, SMKA dan MRSM (juga SMT, MTD dan Kolej Vokasional pada peringkat Tingkatan 4). Satu permohonan, satu sesi ujian, tiada yuran.
 - Yang mengambilnya: murid Tahun 6 dan Tingkatan 3, warganegara. Mohon ikut sekolah sekarang: kerajaan melalui MOEIS; swasta berdaftar KPM melalui SPATKPM; swasta tidak berdaftar terus di MyMRSM (MRSM sahaja).
