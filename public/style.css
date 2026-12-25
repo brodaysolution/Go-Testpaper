@@ -160,12 +160,12 @@ footer p{margin:0}
 .tape{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:4px 16px;border:0;background:var(--plum);color:#fff;font-size:15px;font-weight:600;white-space:nowrap;clip-path:polygon(0 6%,2% 24%,0 42%,2% 60%,0 78%,2% 100%,98% 94%,100% 76%,98% 58%,100% 40%,98% 22%,100% 0)}
 span.tape{background:#e9e1fa;color:var(--plum)}
 button.tape{cursor:pointer}button.tape:hover{background:var(--ink)}button.tape b{color:var(--sun);letter-spacing:.03em}button.tape span{text-decoration:underline;text-underline-offset:3px;font-weight:500}
-.fine{grid-column:1/-1;margin:0;padding:8px 24px;border-top:2.5px solid var(--ink);background:#f1ebfd;font-size:13px;line-height:1.45}.fine b{display:block;font-size:17px;font-weight:700;color:var(--plum)}.fine i{font-style:normal;font-size:13px;font-weight:500}
+.fine{grid-column:1/-1;margin:0;padding:8px 24px;border-top:2.5px solid var(--ink);background:#f1ebfd;font-size:13px;line-height:1.45}.fine b{display:block;font-size:17px;font-weight:700;color:var(--plum)}
 @media(max-width:900px){#offer{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
   #offer{margin:10px 0 8px}.cover{padding:12px 14px 10px}.cover h2{font-size:26px}.cover p{margin:2px 0 8px;font-size:14px}
   .clock{gap:6px}.clock b{font-size:25px;line-height:42px}.clock span{font-size:12px}
   .pages>div{padding:10px 15px 11px 8px}.pages>div+div{padding:10px 8px 11px 15px}
   .pages h3{font-size:14px}.pages strong{font-size:min(7.2vw,30px)}.pages p{margin:5px 0 8px;font-size:min(3.6vw,14px)}
-  .tape{padding:4px 10px;gap:6px;font-size:min(3.6vw,14px)}.fine{padding:7px 14px;font-size:12px}.fine b{font-size:min(4.1vw,16px)}.fine i{font-size:12px}
+  .tape{padding:4px 10px;gap:6px;font-size:min(3.6vw,14px)}.fine{padding:7px 14px;font-size:12px}.fine b{font-size:min(4.6vw,18px)}
 }
