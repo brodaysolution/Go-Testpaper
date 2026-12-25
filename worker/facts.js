@@ -41,7 +41,8 @@ const FACTS = [
 - TP Points dikumpul daripada pembelian dan peraduan. Setiap RM1 pembelian dapat 1 TP Point, contohnya RM15 = 15 points, RM100 = 100 points. Ini kadar kumpul, bukan nilai tukaran: 1 point tidak bernilai RM1. Baki dan tarikh luput ada dalam TPizen; guna sebelum luput. Boleh ditukar kepada baucar: 50 points = RM1, 250 = RM5, 500 = RM10, 1,000 = RM20, 1,250 = RM25, 2,500 = RM50, 5,000 = RM100. Baucar sah 2 bulan dan points yang ditebus tidak dipulangkan.
 - TPizen tiada kata laluan: masuk dengan emel atau nombor telefon yang didaftarkan. Salah emel, guna nombor telefon. Jika nombor telefon pun salah, helpdesk perlu betulkan maklumat dahulu: "admin" true.
 - Pembelian di apps.testpaper.com.my tidak muncul dalam TPizen di Shop. Dua laman itu berasingan dan bahannya berlainan.
-- Modul 100% fail digital (PDF atau Word). Tiada versi bercetak dan tiada pos. Kelas online melalui Zoom.
+- KURIKULUM DAN FORMAT: modul sekolah disusun ikut kurikulum KPM: KSSR (sekolah rendah), KSSM (sekolah menengah) dan KP2027 untuk bahan baharu Tahun 1 dan Tingkatan 1. Set ujian ikut jenis pentaksiran, contohnya UASA, UPSA, MPT4, PKSK dan SPM. RPH ikut DSKP terkini. Bahan agama ikut KAFA/UPKK atau SRA negeri. Testpaper penerbit bebas: jika ditanya, beritahu modul bukan dikeluarkan atau disahkan oleh KPM.
+- Jenis fail: modul 100% digital (PDF atau Word). Tiada versi bercetak dan tiada pos. Kelas online melalui Zoom.
 - Modul disediakan bersama skema jawapan. Dibina oleh guru KPM, guru berpengalaman dan guru pencen.
 - Modul boleh dicetak untuk kegunaan sendiri sahaja. Cikgu boleh guna untuk kelas sendiri. Tidak boleh dikongsi dengan guru lain atau ibu bapa lain.
 - Pembelian adalah untuk individu. Buat masa ini tiada pembelian guna LO atau invois rasmi untuk sekolah.
