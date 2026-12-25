@@ -37,3 +37,10 @@ test('promosi tamat kembali ke harga asal', () => {
   assert.equal(priceOf(p, Date.parse('2027-01-31T15:59:00Z')).text, 'RM49.90');
   assert.equal(priceOf(p, Date.parse('2027-01-31T16:01:00Z')).text, 'RM59.90');
 });
+
+test('TP Bot: subjek tepat dahulu dan RPH hanya bila diminta', async () => {
+  const { forChat } = await import('../public/search.js');
+  const list = [['A', 'RPH & RPT 2027 : SMK Sains', ['Sains']], ['B', 'Asas Sains Komputer Tingkatan 2', ['Asas Sains Komputer']], ['C', 'Sains Tingkatan 2', ['Sains']], ['D', 'Topikal 360', []]].map(([code, name, subjects]) => ({ code, name, subjects }));
+  assert.deepEqual(forChat('sains tingkatan 2 latihan', list).map(p => p.code), ['C', 'D', 'B']);
+  assert.equal(forChat('rph sains', list)[0].code, 'A');
+});

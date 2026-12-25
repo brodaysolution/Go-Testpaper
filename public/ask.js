@@ -1,5 +1,6 @@
 // Panel TP Bot. pick(query, max) dan byCode(kod) pulangkan produk, card(p) lukis satu produk.
 import { WORKER } from './agent.js';
+import { forChat } from './search.js';
 const API = WORKER + '/api/ask';
 // Chat disimpan dalam telefon pelanggan sahaja, dan dibuang 7 hari selepas mesej terakhir.
 const KEEP = 7 * 864e5, MAX_SAVED = 20;
@@ -165,7 +166,7 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
       wait.append(el('ul', {}, ...chosen.map(p => card(p))));
     }
     for (const s of searches) {
-      const all = pick(s.query, s.max_price), items = all.filter(p => !seen.has(p.code)).slice(0, chosen.length ? 2 : 3);
+      const all = forChat(s.query, pick(s.query, s.max_price)), items = all.filter(p => !seen.has(p.code)).slice(0, chosen.length ? 2 : 3);
       if (!items.length) continue;
       items.forEach(p => { seen.add(p.code); shown.push(p); });
       found += items.length;
@@ -180,7 +181,7 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
     if (question) wait.append(el('p', { className: 'next', textContent: question }));
     if (options.length) wait.append(el('div', { className: 'quick' }, ...options.map(t => el('button', { type: 'button', textContent: t, onclick: () => submit(t) }))));
     // TP Bot perlu tahu produk yang pelanggan nampak, supaya "nak yang tu" merujuk produk yang betul.
-    history.push({ role: 'user', content: text }, { role: 'assistant', content: [reply, ...points, question].filter(Boolean).join('\n') + (shown.length ? ` [Dipaparkan: ${shown.slice(0, 5).map(p => `${p.code} ${p.name.slice(0, 70)} (${p.price})`).join('; ')}]` : '') + (photoNote ? ` [Isi gambar pelanggan: ${photoNote}]` : '') || '-' });
+    history.push({ role: 'user', content: text }, { role: 'assistant', content: [reply, ...points, question].filter(Boolean).join('\n') + (shown.length ? ` [Dipaparkan: ${shown.slice(0, 5).map(p => `${p.code} ${p.name.replace(/[[\];]/g, '').slice(0, 70)} (${p.price})`).join('; ')}]` : '') + (photoNote ? ` [Isi gambar pelanggan: ${photoNote}]` : '') || '-' });
   }
 
   function remember(text, data) {

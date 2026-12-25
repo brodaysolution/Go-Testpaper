@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import worker, { readMessages } from '../worker/index.js';
+import worker, { displayed, readMessages } from '../worker/index.js';
 import { brief } from '../public/catalog.js';
 import { knowledge } from '../worker/prompt.js';
 import { today } from '../worker/facts.js';
@@ -57,4 +57,8 @@ test('fakta yang tamat tarikh tak lagi diberi kepada AI', () => {
   assert.match(at('2027-01-04T04:00:00Z'), /28 Disember 2026/);
   assert.doesNotMatch(at('2027-01-05T04:00:00Z'), /28 Disember 2026/);
   assert.equal(today(Date.parse('2026-12-31T17:00:00Z')), '2027-01-01');
+});
+
+test('kod hasil carian yang dipaparkan boleh dirujuk semula', () => {
+  assert.deepEqual(displayed([{ role: 'user', content: '[Dipaparkan: TP999]' }, { role: 'assistant', content: 'Ini. [Dipaparkan: TP12 Sains Tingkatan 2 (RM10.00); AL3 Kelas (FREE)]' }]), ['TP12', 'AL3']);
 });

@@ -50,6 +50,13 @@ function distance(a, b, max) {
   return prev[b.length];
 }
 
+// Susunan untuk TP Bot: RPH cikgu hanya bila diminta, dan subjek yang tepat dahulu ("sains" bukan "Asas Sains Komputer").
+export function forChat(query, products) {
+  const q = query.toLowerCase(), words = new Set(q.split(/\s+/)), teacher = /\brp[ht]\b/.test(q);
+  const off = p => (p.subjects.length > 0 && !p.subjects.some(s => s.toLowerCase().split(/\s+/).every(w => words.has(w)))) ? 1 : 0;
+  return products.filter(p => teacher || !/\brp[ht]\b/i.test(p.name)).sort((a, b) => off(a) - off(b));
+}
+
 export function buildIndex(products) {
   const vocab = new Map(), maxId = Math.max(1, ...products.map(p => p.id));
   const docs = products.map(p => {

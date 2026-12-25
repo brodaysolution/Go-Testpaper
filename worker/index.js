@@ -94,7 +94,7 @@ export function readMessages(body) {
 }
 
 // Kod produk yang sudah dipaparkan dalam chat, termasuk hasil carian. Laman tetap menyemak kod itu dalam katalog.
-export const displayed = messages => messages.filter(m => m.role === 'assistant').flatMap(m => [...m.content.matchAll(/\[Dipaparkan: ([^\]]*)/g)].flatMap(x => x[1].match(/\b[A-Z]{2}\d{1,6}\b/g) || []));
+export const displayed = messages => messages.filter(m => m.role === 'assistant').flatMap(m => [...m.content.matchAll(/\[Dipaparkan: ([^\]]*)/g)].flatMap(x => [...x[1].matchAll(/(?:^|; )([A-Z]{2}\d{1,6})\b/g)].map(y => y[1])));
 
 async function readBrief(env) {
   try { return await (await env.ASSETS.fetch('https://assets.local/data/bot.json')).json(); }
@@ -120,7 +120,10 @@ async function ask(env, messages) {
   const calm = t => t.trim().replace(/!+/g, '.').replace(/\bWhatsApp (?:dengan )?admin\b/gi, 'WhatsApp kami');
   const texts = (a, n) => (Array.isArray(a) ? a : []).filter(t => typeof t === 'string' && t.trim()).slice(0, n).map(calm);
   const question = typeof out.question === 'string' ? calm(out.question) : '';
-  const [title, href] = (Object.hasOwn(LINKS, out.link) && LINKS[out.link]) || [];
+  // Lokasi pejabat hanya bila pelanggan benar-benar bertanya tentangnya.
+  const last = messages.at(-1).content, said = Array.isArray(last) ? last.find(b => b.type === 'text').text : last;
+  const stray = out.link === 'office' && !/pejabat|office|ofis|alamat|lokasi|maps?\b|datang|kat mana|di mana|cawangan|cheras/i.test(said);
+  const [title, href] = (!stray && Object.hasOwn(LINKS, out.link) && LINKS[out.link]) || [];
   return {
     reply: calm(out.reply),
     points: texts(out.points, 3),
