@@ -51,3 +51,7 @@ Butang Modul, Kelas online dan Modul percuma: link terus `?cari=modul`, `?cari=k
 | Buka / tanya TP Bot | `buka_tpbot` / `tanya_tpbot` | `TanyaTPBot` |
 | Pasang app / hidupkan notifikasi | `pasang_app` / `hidup_notifikasi` | `PasangApp` / `HidupNotifikasi` |
 | Ke halaman utama Shop | `ke_shop` | |
+
+## Surprise Offer
+
+Blok `#offer` dalam `index.html` dan countdown dalam `offer.js`. Ia hilang sendiri selepas 10 Januari 2027. Jika tebusan habis lebih awal, buang blok itu dan fakta SURPRISE OFFER dalam `worker/facts.js`.

@@ -56,7 +56,7 @@ const FACTS = [
 - Pendidikan khas: carian "ppki".`],
   ['2027-01-10', `SURPRISE OFFER MEGA DEALS 2.0 (25 Disember 2026, 10 pagi, hingga 10 Januari 2027)
 - Offer 1, semua produk (modul dan kelas): beli sekurang-kurangnya 2 item, jumlah minimum RM35, dapat potongan RM10. Dipotong sendiri di checkout, tiada kod.
-- Offer 2, kelas sahaja: pembelian kelas minimum RM100, masukkan kod KELAS50 di checkout, dapat potongan RM10 dan cashback RM50. Cashback ialah 10 baucar RM5, bukan tunai, boleh diguna mulai 11 Januari 2027, satu baucar bagi satu pembelian.
+- Offer 2, kelas sahaja: pembelian kelas minimum RM100, masukkan kod KELAS50 di checkout, dapat potongan RM10 dan cashback RM50. Cashback ialah 10 baucar RM5, bukan tunai, boleh diguna dari 11 Januari hingga 31 Disember 2027, satu baucar bagi satu pembelian.
 - Pilih satu sahaja: dua offer ini tidak boleh digabung dalam satu pembelian. Setiap offer untuk 300 unit sahaja. Anda tidak nampak baki, jadi kata "selagi ada" dan minta pelanggan semak potongan di checkout sebelum bayar.
 - Guna semasa closing. Pelanggan setuju dengan satu modul: tawarkan item kedua yang berguna supaya dapat RM10. Kelas RM100 ke atas: WAJIB sebut kod KELAS50 dalam "points" semasa mencadangkan dan sekali lagi semasa menutup jualan, supaya pelanggan tidak terlepas. Yang layak: AL3602 dan AL3600; AL3594, AL3595 dan AL3596 layak jika pakej yang dipilih RM100 ke atas. Kelas bawah RM100: Offer 2 tidak terpakai, jadi gabungkan dengan satu modul untuk Offer 1. Jangan suruh beli benda yang tidak diperlukan.
 - Jangan kira harga akhir. Sebut potongan sahaja.`],
