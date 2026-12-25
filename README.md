@@ -37,3 +37,17 @@ Link agent: `https://go.testpaper.com.my/?code=KODAGENT`. Kod dibawa ke Shop (ta
 Tambah atau ubah agent dalam `event/megadeals-2026/agents.js` di repo Kompas-Testpaper; `scripts/agents.mjs` menyalinnya setiap 4 jam.
 
 Butang Modul, Kelas online dan Modul percuma: link terus `?cari=modul`, `?cari=kelas` atau `?cari=percuma`, boleh digabung dengan tahap dan kod agent, contohnya `/?cari=kelas&tahap=Tahun+5&code=KODAGENT`. Kelas ikut data Shop; laman tidak tahu kelas yang sudah penuh.
+
+## Tracking
+
+`public/track.js` menghantar ke GA4 dan Meta Pixel yang sama dengan Shop, Kompas dan Class. Hanya `go.testpaper.com.my` dikira; localhost dan pelayar automatik tidak. Setiap event membawa `agent` (kod agent atau `tiada`). Isi chat, gambar dan teks mesej WhatsApp tidak dihantar.
+
+| Tindakan | GA4 | Meta Pixel |
+|---|---|---|
+| Cari | `search` | `Search` |
+| Pilih jenis, tahap atau subjek | `tapis` | |
+| Tekan produk | `select_item` | `ViewContent` |
+| Tekan WhatsApp | `klik_whatsapp` | `Contact` |
+| Buka / tanya TP Bot | `buka_tpbot` / `tanya_tpbot` | `TanyaTPBot` |
+| Pasang app / hidupkan notifikasi | `pasang_app` / `hidup_notifikasi` | `PasangApp` / `HidupNotifikasi` |
+| Ke halaman utama Shop | `ke_shop` | |

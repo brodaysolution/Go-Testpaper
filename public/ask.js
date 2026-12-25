@@ -1,6 +1,7 @@
 // Panel TP Bot. pick(query, max) dan byCode(kod) pulangkan produk, card(p) lukis satu produk.
 import { WORKER } from './agent.js';
 import { forChat } from './search.js';
+import { asked, event } from './track.js';
 const API = WORKER + '/api/ask';
 // Chat disimpan dalam telefon pelanggan sahaja, dan dibuang 7 hari selepas mesej terakhir.
 const KEEP = 7 * 864e5, MAX_SAVED = 20;
@@ -56,10 +57,10 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
   // Di telefon panel penuh skrin, jadi butang Back menutup chat dan bukan keluar dari laman.
   // Kembali dari Shop atau muat semula membuka chat itu semula.
   const inChat = () => Boolean(window.history.state?.ask);
-  const open = () => { if (matchMedia('(max-width: 640px)').matches && !inChat()) window.history.pushState({ ask: true }, ''); toggle(true); };
+  const open = () => { if (matchMedia('(max-width: 640px)').matches && !inChat()) History.prototype.pushState.call(window.history, { ask: true }, ''); toggle(true); };
   const close = () => { if (inChat()) window.history.back(); else toggle(false); };
   addEventListener('popstate', () => { if (inChat() !== box.open) toggle(inChat()); });
-  $('askopen').onclick = open;
+  $('askopen').onclick = () => { event('buka_tpbot'); open(); };
   $('askclose').onclick = close;
   box.onkeydown = e => { if (e.key === 'Escape') { if (menu.hidden) close(); else showMenu(false); } };
   // Papan kekunci iPhone menutup bahagian bawah skrin, jadi panel dinaikkan ke atasnya.
@@ -220,6 +221,7 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
       answer(wait, text, data);
       remember(text, data);
       store();
+      asked(data.topic);
     } catch (e) {
       wait.replaceChildren(el('p', { textContent: e === 429 ? 'Terlalu banyak soalan sekarang. Cuba lagi dalam seminit.' : 'AI tak dapat menjawab sekarang. Cuba lagi, atau WhatsApp kami.' }), ...(e === 429 ? [] : [support(text)]));
       input.value = text === PHOTO_ASK ? '' : text;

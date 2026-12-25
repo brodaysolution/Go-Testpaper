@@ -3,6 +3,7 @@ import { buildIndex, search } from './search.js';
 import { setupAsk } from './ask.js';
 import { setupNews } from './news.js';
 import { DEFAULT_CODE, agentCode, whatsapp } from './agent.js';
+import { start, searched } from './track.js';
 
 const $ = id => document.getElementById(id);
 const SHOP = 'https://shop.testpaper.com.my', STEP = 24;
@@ -27,6 +28,7 @@ if (!['new', 'low', 'high'].includes(state.sort)) state.sort = '';
 
 // Kod agent dan utm_* dibawa sekali ke Shop, dan kekal dalam URL bila laman dikongsi.
 const agent = agentCode(params, localStorage);
+start(agent);
 const carry = new URLSearchParams([...params].filter(([k]) => k.startsWith('utm_')));
 if (agent) carry.set('code', agent);
 const shopQuery = new URLSearchParams(carry);
@@ -54,7 +56,7 @@ function updateContact() {
 let picks = new Set((params.get('baru') || '').split(',').filter(Boolean).slice(0, 30));
 const idle = () => Object.values(state).every(v => !v);
 
-let index, classes = new Set(), shown = STEP, results = [];
+let ready = false, index, classes = new Set(), shown = STEP, results = [];
 // Kelas semasa sahaja; kelas tahun lepas tidak masuk.
 const setIndex = list => { classes = new Set(brief(list).classes.map(p => p.code)); index = buildIndex(list); };
 
@@ -95,13 +97,15 @@ function card(p, i = 9) {
   };
   const lv = p.levels.length > 3 ? `${p.levels.length} tahap` : p.levels.join(', ');
   const sub = p.view === 'activity' && p.subjects.length < 6 ? p.subjects.join(', ') : p.subjects.length > 2 ? `${p.subjects.length} subjek` : p.subjects.join(', ');
-  return el('li', {}, el('a', { className: 'card', href: `${SHOP}/${p.view}/${encodeURIComponent(p.code)}/details/${encodeURIComponent(p.slug)}?${qs}` },
+  const a = el('a', { className: 'card', href: `${SHOP}/${p.view}/${encodeURIComponent(p.code)}/details/${encodeURIComponent(p.slug)}?${qs}` },
     img, el('div', { className: 'info' },
       el('h2', { textContent: p.name }),
       el('p', { className: 'meta', textContent: [lv, sub, p.code].filter(Boolean).join(' · ') }),
       el('div', { className: 'buy' },
         el('span', {}, el('b', { textContent: text }), ...(was ? [el('s', { textContent: 'RM' + was.toFixed(2) })] : [])),
-        el('span', { className: 'go', textContent: 'Lihat' })))));
+        el('span', { className: 'go', textContent: 'Lihat' }))));
+  Object.assign(a.dataset, { code: p.code, name: p.name, price: priceOf(p).low });
+  return el('li', {}, a);
 }
 
 function fill(key, items) {
@@ -129,7 +133,8 @@ function update({ typing = false } = {}) {
   for (const [k, name] of Object.entries(PARAM)) if (state[k]) url.set(name, state[k]);
   if (picks.size && !idle()) picks = new Set();
   if (picks.size) url.set('baru', [...picks].join(','));
-  history.replaceState(history.state, '', location.pathname + (url.size ? '?' + url : ''));
+  // Kaedah asal, supaya GA tidak mengira setiap tapisan sebagai paparan laman baru.
+  History.prototype.replaceState.call(history, history.state, '', location.pathname + (url.size ? '?' + url : ''));
   updateContact();
   if (!index) return;
 
@@ -168,6 +173,8 @@ function update({ typing = false } = {}) {
     : found.fixed.length ? `${n} produk untuk “${found.fixed.map(f => f[1]).join(' ')}”`
     : `${n} produk`;
   shown = STEP;
+  searched(state, results.length, !ready);
+  ready = true;
   draw();
 }
 

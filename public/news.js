@@ -1,5 +1,6 @@
 // Butang loceng: panel "Terbaru" (notifikasi 30 hari lepas), hidup/mati notifikasi dan "Tambah ke skrin utama".
 import { WORKER } from './agent.js';
+import { event } from './track.js';
 const API = WORKER + '/api/push';
 const ua = navigator.userAgent;
 const IOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
@@ -15,7 +16,7 @@ if (!IOS) document.querySelector('link[rel=manifest]').href = 'app.webmanifest';
 let prompt; // tawaran pasang daripada Chrome
 let redraw = () => {};
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; redraw(); });
-addEventListener('appinstalled', () => { prompt = null; redraw(); });
+addEventListener('appinstalled', () => { prompt = null; redraw(); event('pasang_app', 'PasangApp'); });
 
 const save = (method, sub) => fetch(API, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(sub), signal: AbortSignal.timeout(20000) }).then(r => { if (!r.ok) throw new Error(r.status); });
 
@@ -85,6 +86,7 @@ export async function setupNews({ $, el, ...rest }) {
     // Pelayan tak dapat dihubungi: batalkan, supaya butang tak menunjukkan "hidup" secara palsu.
     try { await save('POST', s); } catch (e) { await s.unsubscribe(); throw e; }
     sub = s;
+    event('hidup_notifikasi', 'HidupNotifikasi');
   }
   async function off() {
     await save('DELETE', sub).catch(() => { /* alamat mati dibuang sendiri oleh Worker */ });
