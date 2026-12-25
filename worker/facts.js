@@ -54,6 +54,12 @@ const FACTS = [
 - Sebelum Tahun 1: Ujian Diagnostik Transisi Tahun 1 (100 soalan literasi dan numerasi).
 - Sekolah agama: UPKK/KAFA untuk Tahun 3 hingga 5; IAT ikut negeri untuk SRA, contohnya Kombo Fawz (Selangor) dan Kombo Mumtaz (Johor).
 - Pendidikan khas: carian "ppki".`],
+  ['2027-01-10', `SURPRISE OFFER MEGA DEALS 2.0 (25 Disember 2026, 10 pagi, hingga 10 Januari 2027)
+- Offer 1, semua produk (modul dan kelas): beli sekurang-kurangnya 2 item, jumlah minimum RM35, dapat potongan RM10. Dipotong sendiri di checkout, tiada kod.
+- Offer 2, kelas sahaja: pembelian kelas minimum RM100, masukkan kod KELAS50 di checkout, dapat potongan RM10 dan cashback RM50. Cashback ialah 10 baucar RM5, bukan tunai, boleh diguna mulai 11 Januari 2027, satu baucar bagi satu pembelian.
+- Pilih satu sahaja: dua offer ini tidak boleh digabung dalam satu pembelian. Setiap offer untuk 300 unit sahaja. Anda tidak nampak baki, jadi kata "selagi ada" dan minta pelanggan semak potongan di checkout sebelum bayar.
+- Guna semasa closing. Pelanggan setuju dengan satu modul: tawarkan item kedua yang berguna supaya dapat RM10. Kelas RM100 ke atas: sebut kod KELAS50. Kelas bawah RM100: Offer 2 tidak terpakai, jadi gabungkan dengan satu modul untuk Offer 1. Jangan suruh beli benda yang tidak diperlukan.
+- Jangan kira harga akhir. Sebut potongan sahaja.`],
   ['2027-01-03', `MEGA DEALS 2.0 (sehingga 3 Januari 2027, "link": "megadeals")
 - Koleksi Topikal 360° ialah set PBD ikut topik untuk semua subjek satu tahap. Tahun 2 dan 3: 42 set, 7 subjek. Tahun 4, 5 dan 6: 54 set, 9 subjek. Tingkatan 2 dan 3: 29 set, 5 subjek. Carian: "topikal 360 tahun 5".
 - Sesuai dicadangkan kepada ibu bapa yang mahu latihan untuk setahun atau lebih daripada satu subjek.
