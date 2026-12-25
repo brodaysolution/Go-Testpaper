@@ -51,9 +51,9 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
     if (open && log.lastElementChild?.matches('.msg')) jump(log.lastElementChild);
     if (!open) $('askopen').focus({ preventScroll: true }); else if (mouse) input.focus(); else $('askclose').focus();
   };
+  // Tinggal ikon sahaja di telefon (gaya .mini hanya untuk skrin kecil), supaya butang tak menutup pilihan dan produk.
+  $('askopen').classList.add('mini');
   $('askopen').hidden = false;
-  // Bila menatal, tinggal ikon sahaja supaya butang tak menutup produk.
-  addEventListener('scroll', () => $('askopen').classList.toggle('mini', scrollY > 150), { passive: true });
   // Di telefon panel penuh skrin, jadi butang Back menutup chat dan bukan keluar dari laman.
   // Kembali dari Shop atau muat semula membuka chat itu semula.
   const inChat = () => Boolean(window.history.state?.ask);
