@@ -44,7 +44,7 @@ function updateContact() {
   const { label, href } = contact(looking && `Saya sedang cari: ${looking}.`);
   const help = contact('Saya ada masalah teknikal.', 'teknikal');
   // Page lama dalam cache belum ada pautan ini.
-  if ($('walabeltech')) Object.assign($('walabeltech'), { href: help.href, textContent: help.label });
+  if ($('watech')) $('watech').href = help.href;
   for (const a of document.querySelectorAll('.wa')) { a.href = href; a.setAttribute('aria-label', label); }
   $('walabel').textContent = label;
 }
