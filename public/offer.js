@@ -1,6 +1,6 @@
-// Countdown Surprise Offer. Blok hilang sendiri bila tamat (tengah malam selepas 10 Januari 2027, waktu Malaysia).
+// Countdown Surprise Offer. Blok hilang sendiri bila tamat (10 Januari 2027, 10 malam, waktu Malaysia).
 import { event } from './track.js';
-const END = Date.parse('2027-01-11T00:00:00+08:00');
+const END = Date.parse('2027-01-10T22:00:00+08:00');
 const box = document.getElementById('offer'), digits = box.querySelectorAll('.clock b'), copy = document.getElementById('offercode');
 
 function tick() {

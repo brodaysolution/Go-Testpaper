@@ -54,4 +54,4 @@ Butang Modul, Kelas online dan Modul percuma: link terus `?cari=modul`, `?cari=k
 
 ## Surprise Offer
 
-Blok `#offer` dalam `index.html` dan countdown dalam `offer.js`. Ia hilang sendiri selepas 10 Januari 2027. Jika tebusan habis lebih awal, buang blok itu dan fakta SURPRISE OFFER dalam `worker/facts.js`.
+Blok `#offer` dalam `index.html` dan countdown dalam `offer.js`. Ia hilang sendiri pada 10 Januari 2027, 10 malam. Jika tebusan habis lebih awal, buang blok itu dan fakta SURPRISE OFFER dalam `worker/facts.js`.

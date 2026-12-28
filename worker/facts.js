@@ -54,7 +54,7 @@ const FACTS = [
 - Sebelum Tahun 1: Ujian Diagnostik Transisi Tahun 1 (100 soalan literasi dan numerasi).
 - Sekolah agama: UPKK/KAFA untuk Tahun 3 hingga 5; IAT ikut negeri untuk SRA, contohnya Kombo Fawz (Selangor) dan Kombo Mumtaz (Johor).
 - Pendidikan khas: carian "ppki".`],
-  ['2027-01-10', `SURPRISE OFFER MEGA DEALS 2.0 (25 Disember 2026, 10 pagi, hingga 10 Januari 2027)
+  ['2027-01-10T21:59', `SURPRISE OFFER MEGA DEALS 2.0 (25 Disember 2026, 10 pagi, hingga 10 Januari 2027, 10 malam)
 - Offer 1, semua produk (modul dan kelas): beli sekurang-kurangnya 2 item, jumlah minimum RM35, dapat potongan RM10. Dipotong sendiri di checkout, tiada kod.
 - Offer 2, kelas sahaja: pembelian kelas minimum RM100, masukkan kod KELAS50 di checkout, dapat potongan RM10 dan cashback RM50. Cashback ialah 10 baucar RM5, bukan tunai, boleh diguna dari 11 Januari hingga 31 Disember 2027, satu baucar bagi satu pembelian.
 - Pilih satu sahaja: dua offer ini tidak boleh digabung dalam satu pembelian. Setiap offer untuk 300 unit sahaja. Anda tidak nampak baki, jadi kata "selagi ada" dan minta pelanggan semak potongan di checkout sebelum bayar.
@@ -102,4 +102,6 @@ ${SCHOOLS}`],
 ];
 
 export const today = (now = Date.now()) => new Date(now + 8 * 3600e3).toISOString().slice(0, 10);
-export const facts = now => FACTS.filter(([until]) => !until || today(now) <= until).map(([, text]) => text).join('\n\n');
+// Tarikh tamat: hari terakhir (YYYY-MM-DD) atau minit terakhir (YYYY-MM-DDTHH:MM), waktu Malaysia.
+const local = (now = Date.now()) => new Date(now + 8 * 3600e3).toISOString();
+export const facts = now => FACTS.filter(([until]) => !until || local(now).slice(0, until.length) <= until).map(([, text]) => text).join('\n\n');

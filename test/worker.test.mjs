@@ -51,7 +51,8 @@ test('fakta yang tamat tarikh tak lagi diberi kepada AI', () => {
   assert.match(at('2026-12-23T04:00:00Z'), /MEGA DEALS 2\.0/);
   assert.match(at('2026-12-23T04:00:00Z'), /POWER UP 2027/);
   assert.match(at('2027-01-10T04:00:00Z'), /KELAS50/);
-  assert.doesNotMatch(at('2027-01-10T17:00:00Z'), /KELAS50/);
+  assert.match(at('2027-01-10T13:59:59Z'), /KELAS50/);
+  assert.doesNotMatch(at('2027-01-10T14:00:00Z'), /KELAS50/);
   assert.doesNotMatch(at('2027-01-04T04:00:00Z'), /Koleksi Topikal 360° ialah|POWER UP 2027/);
   assert.match(at('2027-01-04T04:00:00Z'), /MRSM/);
   assert.match(at('2026-12-31T04:00:00Z'), /agent percuma/);
