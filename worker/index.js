@@ -117,7 +117,7 @@ async function ask(env, messages) {
   if (typeof out.reply !== 'string' || !Array.isArray(out.codes) || !Array.isArray(out.searches)) throw new Error('bentuk jawapan');
   // Gaya Testpaper: tiada tanda seru.
   // Butang menyatakan siapa yang menjawab (agent, Admin atau Team), jadi ayat kekal neutral.
-  const calm = t => t.trim().replace(/!+/g, '.').replace(/\bWhatsApp (?:dengan )?admin\b/gi, 'WhatsApp kami');
+  const calm = t => t.trim().replace(/!+/g, '.').replace(/\bWhatsApp (?:dengan )?admin\b/gi, 'WhatsApp kami').replace(/\b(?:pihak )?admin (?:kami|Testpaper)\b/gi, 'kami').replace(/\b(dengan|kepada|hubungi|tanya) admin\b/gi, '$1 kami');
   const texts = (a, n) => (Array.isArray(a) ? a : []).filter(t => typeof t === 'string' && t.trim()).slice(0, n).map(calm);
   const question = typeof out.question === 'string' ? calm(out.question) : '';
   // Lokasi pejabat hanya bila pelanggan benar-benar bertanya tentangnya.
