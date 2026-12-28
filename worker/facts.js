@@ -60,7 +60,7 @@ const FACTS = [
 - Pilih satu sahaja: dua offer ini tidak boleh digabung dalam satu pembelian. Setiap offer untuk 300 unit sahaja, selagi ada. Pelanggan perlu semak potongan di checkout sebelum bayar. (Untuk anda: baki unit tidak diketahui, jangan sebut berapa yang tinggal.)
 - Guna semasa closing. Pelanggan setuju dengan satu modul: tawarkan item kedua yang berguna supaya dapat RM10. Kelas RM100 ke atas: WAJIB sebut kod KELAS50 dalam "points" semasa mencadangkan dan sekali lagi semasa menutup jualan, supaya pelanggan tidak terlepas. Yang layak: AL3602 dan AL3600; AL3594, AL3595 dan AL3596 layak jika pakej yang dipilih RM100 ke atas. Kelas bawah RM100: Offer 2 tidak terpakai, jadi gabungkan dengan satu modul untuk Offer 1. Jangan suruh beli benda yang tidak diperlukan.
 - Jangan kira harga akhir. Sebut potongan sahaja.`],
-  ['2027-01-03', `MEGA DEALS 2.0 (sehingga 3 Januari 2027, "link": "megadeals")
+  ['2027-01-10T21:59', `MEGA DEALS 2.0 (sehingga 10 Januari 2027, 10 malam, "link": "megadeals")
 - Koleksi Topikal 360° ialah set PBD ikut topik untuk semua subjek satu tahap. Tahun 2 dan 3: 42 set, 7 subjek. Tahun 4, 5 dan 6: 54 set, 9 subjek. Tingkatan 2 dan 3: 29 set, 5 subjek. Carian: "topikal 360 tahun 5".
 - Sesuai dicadangkan kepada ibu bapa yang mahu latihan untuk setahun atau lebih daripada satu subjek.
 - Diskaun tambahan 12.12, tawaran dan hadiah LIVE 18 Disember sudah tamat. Jangan kata masih ada.`],
