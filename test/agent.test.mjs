@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ADMIN, agentCode, parseAgents, whatsapp } from '../public/agent.js';
+import { ADMIN, agentCode, parseAgents, whatsapp, withCode } from '../public/agent.js';
 
 const list = { ABCD1234: '60123456789' }, text = u => new URL(u).searchParams.get('text');
 const store = () => { const m = {}; return { setItem: (k, v) => { m[k] = v; }, getItem: k => m[k] ?? null }; };
@@ -35,4 +35,10 @@ test('hal teknikal dan hal lain ke Testpaper walaupun ada agent', () => {
   }
   assert.equal(whatsapp('ABCD1234', list, '', 'produk').label, 'WhatsApp Agent Testpaper');
   assert.equal(whatsapp('', list, '', 'produk').label, 'WhatsApp Team Testpaper');
+});
+
+test('link page Go dalam chat bawa kod agent, link luar kekal', () => {
+  assert.equal(withCode('https://go.testpaper.com.my/megadeals-2026/', 'ABCD1234'), 'https://go.testpaper.com.my/megadeals-2026/?code=ABCD1234');
+  assert.equal(withCode('https://go.testpaper.com.my/rph-rpt-2027/', ''), 'https://go.testpaper.com.my/rph-rpt-2027/?code=DIGI002');
+  assert.equal(withCode('https://shop.testpaper.com.my/refund', 'ABCD1234'), 'https://shop.testpaper.com.my/refund');
 });

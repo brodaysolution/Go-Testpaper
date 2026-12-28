@@ -30,7 +30,7 @@ async function shrink(file) {
   } finally { URL.revokeObjectURL(src); }
 }
 
-export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) {
+export async function setupAsk({ $, el, pick, byCode, card, contact, linkTo, showAll }) {
   try {
     const r = await fetch(API);
     if (!r.ok || !(await r.json()).on) return;
@@ -175,7 +175,7 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, showAll }) 
       if (all.length > items.length && !s.max_price) wait.append(el('button', { type: 'button', className: 'all', textContent: `Lihat semua ${all.length} produk`, onclick: () => { window.history.replaceState(null, ''); toggle(false); showAll(s.query); } }));
     }
     if (searches.length && !found) wait.append(el('p', { textContent: 'Tiada produk yang sepadan dalam katalog buat masa ini. Cuba tahap, subjek atau bajet lain.' }));
-    if (link) wait.append(el('a', { className: 'link', target: '_blank', rel: 'noopener', textContent: link.title, href: link.href }));
+    if (link) wait.append(el('a', { className: 'link', target: '_blank', rel: 'noopener', textContent: link.title, href: linkTo(link.href) }));
     if (admin) {
       wait.append(support(photoNote ? `${text === PHOTO_ASK ? '' : text + ' '}(gambar: ${photoNote})` : text, topic));
     }

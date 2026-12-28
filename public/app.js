@@ -2,7 +2,7 @@ import { API, COVER, listBody, compact, rows, priceOf, brief } from './catalog.j
 import { buildIndex, search } from './search.js';
 import { setupAsk } from './ask.js';
 import { setupNews } from './news.js';
-import { DEFAULT_CODE, agentCode, whatsapp } from './agent.js';
+import { DEFAULT_CODE, agentCode, whatsapp, withCode } from './agent.js';
 import { start, searched } from './track.js';
 
 const $ = id => document.getElementById(id);
@@ -210,7 +210,7 @@ try {
   // Biar gambar siap dulu, kecuali pelanggan datang dari notifikasi untuk produk yang belum ada dalam data.
   const have = new Set(list.map(p => p.code)), wanted = [...picks, ...(/^[A-Z]{2}\d+$/.test(state.q) ? [state.q] : [])];
   setTimeout(refresh, wanted.some(c => !have.has(c)) ? 0 : 4000, list);
-  setupAsk({ $, el, card, pick, contact, byCode: c => index.docs.find(d => d.p.code === c)?.p, showAll: q => { clearAll(); state.q = q; update(); $('form').scrollIntoView(); } });
+  setupAsk({ $, el, card, pick, contact, linkTo: h => withCode(h, agent), byCode: c => index.docs.find(d => d.p.code === c)?.p, showAll: q => { clearAll(); state.q = q; update(); $('form').scrollIntoView(); } });
 } catch (e) {
   console.error(e);
   $('status').replaceChildren('Produk tak dapat dimuatkan. ', el('a', { href: `${SHOP}/?${shopQuery}`, textContent: 'Cari terus di Shop' }));

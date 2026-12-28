@@ -11,8 +11,8 @@ export const LINKS = {
   refund: ['Baca syarat tukar baucar', 'https://shop.testpaper.com.my/refund'],
   review: ['Tuntut baucar RM5', 'https://kompas.testpaper.com.my/share-review/'],
   cikgu: ['Sertai Group Khas Cikgu', 'https://kompas.testpaper.com.my/group-cikgu/'],
-  rph: ['Lihat senarai RPH 2027', 'https://score.testpaper.com.my/rph-rpt-2027'],
-  megadeals: ['Lihat Mega Deals 2.0', 'https://score.testpaper.com.my/megadeals-2026'],
+  rph: ['Lihat senarai RPH 2027', 'https://go.testpaper.com.my/rph-rpt-2027/'],
+  megadeals: ['Lihat Mega Deals 2.0', 'https://go.testpaper.com.my/megadeals-2026/'],
 };
 
 const FACTS = [

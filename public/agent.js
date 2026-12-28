@@ -18,6 +18,9 @@ export function agentCode(params, store) {
   } catch { return code; }
 }
 
+// Page lain di Go (Megadeals, RPH) perlu kod agent dalam link.
+export const withCode = (href, code) => href.startsWith(`https://${PAGE}/`) ? `${href}?code=${encodeURIComponent(code || DEFAULT_CODE)}` : href;
+
 // Soalan produk ke agent yang dikenali. Hal teknikal dan hal lain ke Testpaper walaupun ada agent.
 // topic: 'teknikal' (Admin Testpaper), 'lain' (Team Testpaper), selain itu produk. Kod agent sentiasa ada dalam mesej.
 export function whatsapp(code, agents, about = '', topic = '') {
