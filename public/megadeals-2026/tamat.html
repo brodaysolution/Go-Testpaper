@@ -1,0 +1,56 @@
+<!doctype html><html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Megadeals 2.0 telah tamat | Testpaper</title>
+<style>body{display:grid;place-items:center;min-height:100svh;margin:0;background:#f3faef;color:#103d31;font:18px/1.5 system-ui;text-align:center}main{padding:24px}img{width:160px}</style>
+<script>
+(() => {
+  if (!window.fbq) {
+    const queue = function () {
+      if (queue.callMethod) queue.callMethod.apply(queue, arguments);
+      else queue.queue.push(arguments);
+    };
+    queue.queue = [];
+    queue.push = queue;
+    queue.loaded = true;
+    queue.version = '2.0';
+    window.fbq = window._fbq = queue;
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.append(script);
+  }
+
+  const page = location.pathname.includes('/rph-rpt-2027') ? 'RPH & RPT 2027' : location.pathname.startsWith('/score/') ? 'Score' : 'Megadeals 2.0';
+  fbq('init', '884628334286994');
+  fbq('track', 'PageView');
+  fbq('track', 'ViewContent', { content_name: page });
+
+  // Delegate clicks because subject links are rebuilt after each status refresh.
+  function trackLink(event) {
+    if (event.defaultPrevented || (event.type === 'auxclick' && event.button !== 1)) return;
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+    const url = new URL(link.href);
+    const label = link.getAttribute('aria-label') || link.textContent.trim();
+    if (url.hostname === 'wa.me' || url.hostname === 'api.whatsapp.com') {
+      fbq('trackCustom', 'WhatsAppClick', { page, content_name: label });
+      return;
+    }
+    if (url.hostname !== 'shop.testpaper.com.my') return;
+    const product = url.pathname.match(/^\/(modules|activity)\/(TP\d+|AL\d+|search-result)\//);
+    if (!product) return;
+    const data = {
+      page,
+      content_name: link.closest('article')?.querySelector('h3')?.textContent || label,
+      content_category: product[1] === 'activity' ? 'Kelas' : 'Modul'
+    };
+    if (product[2] !== 'search-result') data.content_ids = [product[2]];
+    fbq('trackCustom', 'ProductClick', data);
+  }
+  document.addEventListener('click', trackLink);
+  document.addEventListener('auxclick', trackLink);
+})();
+</script>
+</head><body><main><img src="/score/assets/testpaper-logo.webp" alt="Testpaper">
+<h1>Megadeals 2.0 telah tamat</h1><p>Pembelian ditutup pada 10 Januari 2027, jam 10 malam.</p>
+<a href="https://shop.testpaper.com.my/login">Akses pembelian di Portal TPizen</a></main></body></html>
