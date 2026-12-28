@@ -42,4 +42,9 @@ const list = [...all.values()].sort((a, b) => b.id - a.id);
 await writeFile(OUT, '[\n' + list.map(p => JSON.stringify(p)).join(',\n') + '\n]\n');
 // Kelas semasa dan produk terbaru, untuk pengetahuan TP Bot.
 await writeFile(new URL('../public/data/bot.json', import.meta.url), JSON.stringify(brief(list), null, 1) + '\n');
-console.log('Jumlah', list.length);
+// Harga dan nombor kulit untuk senarai di page RPH.
+const page27 = await readFile(new URL('../public/rph-rpt-2027/index.html', import.meta.url), 'utf8');
+const { products } = JSON.parse(page27.match(/id="initial">(.*?)<\/script>/s)[1]);
+const rph = Object.values(products).map(path => all.get(path.split('/')[0])).filter(Boolean).map(p => [p.code, [p.price, p.img]]);
+await writeFile(new URL('../public/data/rph.json', import.meta.url), JSON.stringify(Object.fromEntries(rph)) + '\n');
+console.log('Jumlah', list.length, 'RPH', rph.length);
