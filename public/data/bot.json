@@ -314,6 +314,48 @@
  ],
  "latest": [
   {
+   "code": "TP3690",
+   "name": "RPH & RPT 2027 : SK Alam dan Manusia Tahun 1 (KP2027)",
+   "price": "RM30.00",
+   "low": 30,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Alam dan Manusia"
+   ]
+  },
+  {
+   "code": "TP3689",
+   "name": "RPH & RPT 2027 : SK Matematik Tahun 1 (KP2027)",
+   "price": "RM30.00",
+   "low": 30,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Matematik"
+   ]
+  },
+  {
+   "code": "TP3687",
+   "name": "Bahasa Arab Tahun 1 (KP2027) : SMART KIDS – Pakej Premium Nota Digital & Lembaran Kerja",
+   "price": "RM39.90",
+   "low": 39.9,
+   "was": 59.9,
+   "end": "2027-02-01 00:00:00",
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Bahasa Arab"
+   ]
+  },
+  {
    "code": "TP3683",
    "name": "Kombo 10 set Tahun 6 : SK Ujian DIagnostik 2027",
    "price": "RM25.00",
@@ -700,48 +742,6 @@
    "end": null,
    "levels": [
     "Tahun 6"
-   ],
-   "subjects": [
-    "Bahasa Inggeris"
-   ]
-  },
-  {
-   "code": "TP3656",
-   "name": "Bahasa Inggeris Tahun 5 : SK Ujian Diagnostik 2027",
-   "price": "RM13.00-RM15.00",
-   "low": 13,
-   "was": 0,
-   "end": null,
-   "levels": [
-    "Tahun 5"
-   ],
-   "subjects": [
-    "Bahasa Inggeris"
-   ]
-  },
-  {
-   "code": "TP3655",
-   "name": "Bahasa Inggeris Tahun 4 : SK Ujian Diagnostik 2027",
-   "price": "RM13.00-RM15.00",
-   "low": 13,
-   "was": 0,
-   "end": null,
-   "levels": [
-    "Tahun 4"
-   ],
-   "subjects": [
-    "Bahasa Inggeris"
-   ]
-  },
-  {
-   "code": "TP3654",
-   "name": "Bahasa Inggeris Tahun 3 : SK Ujian Diagnostik 2027",
-   "price": "RM13.00-RM15.00",
-   "low": 13,
-   "was": 0,
-   "end": null,
-   "levels": [
-    "Tahun 3"
    ],
    "subjects": [
     "Bahasa Inggeris"
