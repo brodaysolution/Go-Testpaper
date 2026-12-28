@@ -39,14 +39,13 @@ const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.crea
 let agents = {};
 // about: apa yang pelanggan sedang cari atau tanya, masuk dalam mesej WhatsApp.
 const contact = (about, topic) => whatsapp(agent, agents, about, topic);
-// Pelanggan agent dapat pautan kedua di kaki laman untuk masalah teknikal.
-const tech = el('p', { hidden: true }, 'Masalah teknikal? ', el('a', { target: '_blank', rel: 'noopener' }));
+// Pautan kedua di kaki laman untuk masalah teknikal: nombor Admin, bukan agent atau Team.
+const tech = el('p', {}, 'Masalah teknikal? ', el('a', { target: '_blank', rel: 'noopener' }));
 $('walabel').parentElement.after(tech);
 function updateContact() {
   const looking = [state.q, state.level, state.subjects, state.types, state.exams].filter(Boolean).join(', ');
-  const { label, href, agent: own } = contact(looking && `Saya sedang cari: ${looking}.`);
+  const { label, href } = contact(looking && `Saya sedang cari: ${looking}.`);
   const help = contact('Saya ada masalah teknikal.', 'teknikal');
-  tech.hidden = !own;
   Object.assign(tech.lastChild, { href: help.href, textContent: help.label });
   for (const a of document.querySelectorAll('.wa')) { a.href = href; a.setAttribute('aria-label', label); }
   $('walabel').textContent = label;
@@ -200,7 +199,7 @@ for (const k of [...Object.keys(FACETS), 'sort']) $(k).onchange = e => { state[k
 
 update();
 setupNews({ $, el, card, byCode: c => index?.docs.find(d => d.p.code === c)?.p, from: params.get('baru') || params.get('q') });
-fetch('data/agents.json').then(r => r.json()).then(a => { agents = a; updateContact(); }).catch(() => { /* kekal ke admin */ });
+fetch('data/agents.json').then(r => r.json()).then(a => { agents = a; updateContact(); }).catch(() => { /* kekal ke Team */ });
 try {
   const r = await fetch('data/products.json');
   if (!r.ok) throw new Error(r.status);

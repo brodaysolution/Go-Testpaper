@@ -87,7 +87,7 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, linkTo, sho
       return a;
     };
     const main = contact(), help = contact('Saya ada masalah teknikal.', 'teknikal');
-    menu.replaceChildren(...(matchMedia('(pointer: coarse)').matches ? [item('camera', 'Ambil gambar', true)] : []), item('gallery', 'Pilih gambar', false), wa(main, main.label), ...(main.agent ? [wa(help, 'Masalah teknikal: Admin')] : []),
+    menu.replaceChildren(...(matchMedia('(pointer: coarse)').matches ? [item('camera', 'Ambil gambar', true)] : []), item('gallery', 'Pilih gambar', false), wa(main, main.label), wa(help, 'Masalah teknikal: Admin'),
       el('p', { textContent: 'Tutup nama anak dan sekolah dahulu. Gambar dihantar kepada AI untuk dibaca, dan laman ini tidak menyimpannya.' }));
     showMenu(true);
   };

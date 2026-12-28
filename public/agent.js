@@ -2,6 +2,8 @@
 // Senarai agent (data/agents.json) disalin oleh sync daripada page Megadeals di Kompas.
 // Alamat Worker (AI dan notifikasi).
 export const WORKER = 'https://go-testpaper.brodaysolution.workers.dev';
+// Dua nombor berbeza: Team untuk produk dan hal lain, Admin untuk masalah teknikal sahaja.
+export const TEAM = '60126877488';
 export const ADMIN = '60124776184';
 // Kod untuk link Shop bila pelanggan datang tanpa kod agent.
 export const DEFAULT_CODE = 'DIGI002';
@@ -28,7 +30,7 @@ export function whatsapp(code, agents, about = '', topic = '') {
   const who = phone ? 'Agent Testpaper' : topic === 'teknikal' ? 'Admin Testpaper' : 'Team Testpaper';
   const lines = [`Salam${phone ? '' : ' ' + who}! 👋 Saya dari page ${PAGE}.`, about || 'Saya ada pertanyaan.'];
   lines.push(`(Kod agent: ${code || DEFAULT_CODE})`);
-  return { label: 'WhatsApp ' + who, agent: Boolean(phone), href: `https://wa.me/${phone || ADMIN}?text=${encodeURIComponent(lines.join('\n'))}` };
+  return { label: 'WhatsApp ' + who, agent: Boolean(phone), href: `https://wa.me/${phone || (topic === 'teknikal' ? ADMIN : TEAM)}?text=${encodeURIComponent(lines.join('\n'))}` };
 }
 
 // "window.MD_AGENTS={...};" -> { KOD: nombor }, nombor yang tak sah dibuang.
