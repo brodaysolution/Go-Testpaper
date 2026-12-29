@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildIndex, search } from '../public/search.js';
-import { compact, priceOf } from '../public/catalog.js';
+import { compact, priceOf, arrange, merge } from '../public/catalog.js';
 
 let id = 0;
 const P = (name, levels = [], subjects = [], exams = [], low = 10) =>
@@ -43,4 +43,22 @@ test('TP Bot: subjek tepat dahulu dan RPH hanya bila diminta', async () => {
   const list = [['A', 'RPH & RPT 2027 : SMK Sains', ['Sains']], ['B', 'Asas Sains Komputer Tingkatan 2', ['Asas Sains Komputer']], ['C', 'Sains Tingkatan 2', ['Sains']], ['D', 'Topikal 360', []]].map(([code, name, subjects]) => ({ code, name, subjects }));
   assert.deepEqual(forChat('sains tingkatan 2 latihan', list).map(p => p.code), ['C', 'D', 'B']);
   assert.equal(forChat('rph sains', list)[0].code, 'A');
+});
+test('susunan terbaru ikut Shop, bukan nombor ID', () => {
+  const m = (id, view = 'modules') => ({ id, code: 'TP' + id, view, low: 1 });
+  assert.deepEqual(arrange([m(90), m(15), m(80), m(20)], [m(85, 'activity'), m(5, 'activity')]).map(p => p.id), [90, 85, 15, 80, 20, 5]);
+});
+test('bacaan terus dari Shop: baru, tukar harga, dibuang, dan respons rosak', () => {
+  const m = (id, low = 1, view = 'modules') => ({ id, code: 'TP' + id, view, low });
+  const list = arrange([m(9), m(8), m(7), m(6), m(5), m(4)], [m(3, 1, 'activity'), m(2, 1, 'digital')]);
+  const kelas = [m(3, 1, 'activity')], ids = r => r.list.map(p => p.id);
+  assert.equal(merge(list, [m(9), m(8), m(7)], kelas), null);
+  const naik = merge(list, [m(10), m(9), m(8)], kelas);
+  assert.deepEqual(ids(naik), [10, 9, 8, 7, 6, 5, 4, 3, 2]);
+  assert.deepEqual([...naik.changed], ['TP10']);
+  assert.deepEqual([...merge(list, [m(9), m(8, 5), m(7)], kelas).changed], ['TP8']);
+  assert.deepEqual(ids(merge(list, [m(9), m(7), m(6)], kelas)), [9, 7, 6, 5, 4, 3, 2]); // TP8 dibuang
+  assert.deepEqual(ids(merge(list, [m(4), m(9), m(8)], kelas)), [4, 9, 8, 7, 6, 5, 3, 2]); // diterbitkan semula
+  assert.equal(merge(list, [], []), null);
+  assert.deepEqual(ids(merge(list, [m(9), m(8), m(7)], [m(11, 1, 'activity'), ...kelas])), [11, 9, 8, 7, 6, 5, 4, 3, 2]);
 });

@@ -57,14 +57,15 @@ export function forChat(query, products) {
   return products.filter(p => teacher || !/\brp[ht]\b/i.test(p.name)).sort((a, b) => off(a) - off(b));
 }
 
+// products mesti tersusun dari yang terbaru.
 export function buildIndex(products) {
-  const vocab = new Map(), maxId = Math.max(1, ...products.map(p => p.id));
-  const docs = products.map(p => {
+  const vocab = new Map();
+  const docs = products.map((p, i) => {
     const name = ` ${norm(p.code)} ${norm(p.name)} `;
     const tag = ' ' + [...p.levels, ...p.subjects, ...p.types, ...p.exams, ...p.schools, ...(p.low === 0 ? ['percuma'] : [])].map(norm).join(' | ') + ' ';
     for (const w of new Set((name + tag).split(' '))) if (w.length > 3 && !/\d/.test(w)) vocab.set(w, (vocab.get(w) || 0) + 1);
     const years = (p.name.match(/20[2-9]\d/g) || []).map(Number);
-    return { p, name, tag, year: years.length ? Math.max(...years) : 0, fresh: p.id / maxId };
+    return { p, name, tag, year: years.length ? Math.max(...years) : 0, fresh: 1 - i / products.length };
   });
   return { docs, vocab };
 }
@@ -107,8 +108,8 @@ export function search(index, q, { now = new Date(), fresh = 2 } = {}) {
   for (const d of index.docs) {
     let n = 0, score = d.fresh * fresh + (d.year ? (d.year >= year ? 2 : -2) : 0);
     for (const t of terms) { const h = hit(d, t); if (h) { n++; score += h; } }
-    if (n) { scored.push({ p: d.p, n, score }); top = Math.max(top, n); }
+    if (n) { scored.push({ p: d.p, n, score, fresh: d.fresh }); top = Math.max(top, n); }
   }
-  const items = scored.filter(x => x.n === top).sort((a, b) => b.score - a.score || b.p.id - a.p.id).map(x => x.p);
+  const items = scored.filter(x => x.n === top).sort((a, b) => b.score - a.score || b.fresh - a.fresh).map(x => x.p);
   return { items, exact: top === terms.length, fixed };
 }

@@ -27,6 +27,34 @@ export function compact(x, view) {
 // API kadang-kadang pulangkan products sebagai objek, bukan array.
 export const rows = json => Object.values(json?.data?.products ?? {});
 
+// Susunan "terbaru" ikut Shop (tarikh terbit), bukan nombor ID: produk lama yang diterbitkan semula naik ke atas.
+// Kelas dan produk lain diselitkan mengikut ID.
+export function arrange(modules, others) {
+  const rest = [...others].sort((a, b) => b.id - a.id), out = [];
+  const top = Array(modules.length);
+  for (let i = modules.length - 1, m = 0; i >= 0; i--) top[i] = m = Math.max(m, modules[i].id);
+  let j = 0;
+  modules.forEach((p, i) => { while (j < rest.length && rest[j].id > top[i]) out.push(rest[j++]); out.push(p); });
+  return out.concat(rest.slice(j));
+}
+
+// Gabungkan data simpanan dengan bacaan terus dari Shop: modul terbaru (head) dan semua kelas.
+// Pulangkan null jika tiada apa berubah.
+export function merge(list, head, classes) {
+  const old = list.filter(p => p.view === 'modules'), oldClasses = list.filter(p => p.view === 'activity');
+  const live = new Set(head.map(p => p.code)), top = new Set(old.slice(0, head.length).map(p => p.code));
+  // Modul yang sepatutnya masih dalam head tetapi tiada, sudah dibuang dari Shop.
+  const safe = head.length - head.filter(p => !top.has(p.code)).length;
+  const modules = [...head, ...old.filter((p, i) => !live.has(p.code) && i >= safe)];
+  // Respons kelas yang kosong atau separuh tidak boleh memadam kelas.
+  const kelas = classes.length >= oldClasses.length / 2 ? classes : oldClasses;
+  const next = arrange(head.length ? modules : old, [...kelas, ...list.filter(p => p.view !== 'modules' && p.view !== 'activity')]);
+  const before = new Map(list.map(p => [p.code, JSON.stringify(p)]));
+  const changed = new Set(next.filter(p => before.get(p.code) !== JSON.stringify(p)).map(p => p.code));
+  if (!changed.size && next.length === list.length && next.every((p, i) => p.code === list[i].code)) return null;
+  return { list: next, changed };
+}
+
 // Harga semasa: promosi yang sudah tamat (waktu Malaysia) kembali ke harga asal.
 export function priceOf(p, now = Date.now()) {
   const over = p.end && Date.parse(p.end.replace(' ', 'T') + '+08:00') < now;

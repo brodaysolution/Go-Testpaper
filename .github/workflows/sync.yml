@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 */4 * * *' # setiap 4 jam
+    - cron: '7,27,47 * * * *' # setiap 20 minit. GitHub selalu lewat atau langkau; laman pun baca terus dari Shop
   workflow_dispatch:
 
 permissions:
@@ -16,6 +16,8 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      terbit: ${{ steps.simpan.outputs.berubah || github.event_name != 'schedule' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,7 +30,8 @@ jobs:
       - id: data
         continue-on-error: true
         run: (node scripts/agents.mjs || echo '::warning::Senarai agent gagal ditarik') && node scripts/sync.mjs && node scripts/thumbs.mjs
-      - if: steps.data.outcome == 'success'
+      - id: simpan
+        if: steps.data.outcome == 'success'
         run: |
           git add public/data public/t
           git diff --cached --quiet && exit 0
@@ -37,7 +40,10 @@ jobs:
           git commit -m 'Kemas kini data produk'
           git pull --rebase origin main
           git push origin HEAD:main
-      - uses: actions/upload-pages-artifact@v3
+          echo berubah=true >> "$GITHUB_OUTPUT"
+      # Semakan berjadual yang tiada perubahan tidak menerbitkan laman semula.
+      - if: steps.simpan.outputs.berubah || github.event_name != 'schedule'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: public
       - if: steps.data.outcome == 'failure'
@@ -45,6 +51,7 @@ jobs:
 
   pages:
     needs: sync
+    if: needs.sync.outputs.terbit == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write

@@ -314,32 +314,6 @@
  ],
  "latest": [
   {
-   "code": "TP3701",
-   "name": "RPH & RPT KP2027 : (Pendidikan Khas) SMK Pendidikan Moral Tingkatan 1",
-   "price": "RM25.00",
-   "low": 25,
-   "was": 0,
-   "end": null,
-   "levels": [
-    "Tingkatan 1"
-   ],
-   "subjects": [
-    "Pendidikan Moral"
-   ]
-  },
-  {
-   "code": "TP3700",
-   "name": "Ujian Penilaian Kesediaan Kelas DLP Tingkatan 1 : Latihan Persediaan Awal",
-   "price": "RM12.00",
-   "low": 12,
-   "was": 0,
-   "end": null,
-   "levels": [
-    "Tingkatan 1"
-   ],
-   "subjects": []
-  },
-  {
    "code": "TP3698",
    "name": "RPH & RPT KP2027 : (Pendidikan Khas) SMK Pengurusan Kehidupan Tingkatan 1",
    "price": "RM25.00",
@@ -351,6 +325,20 @@
    ],
    "subjects": [
     "Pengurusan Kehidupan"
+   ]
+  },
+  {
+   "code": "TP3701",
+   "name": "RPH & RPT KP2027 : (Pendidikan Khas) SMK Pendidikan Moral Tingkatan 1",
+   "price": "RM25.00",
+   "low": 25,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 1"
+   ],
+   "subjects": [
+    "Pendidikan Moral"
    ]
   },
   {
@@ -408,6 +396,118 @@
    "subjects": [
     "Bahasa Melayu"
    ]
+  },
+  {
+   "code": "TP3684",
+   "name": "Kombo 10 set Tingkatan 1 : SMK Ujian DIagnostik 2027",
+   "price": "RM28.00",
+   "low": 28,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 1"
+   ],
+   "subjects": [
+    "Bahasa Melayu",
+    "Bahasa Inggeris",
+    "Sejarah",
+    "Sains",
+    "Matematik"
+   ]
+  },
+  {
+   "code": "TP3645",
+   "name": "Sains Tingkatan 1 : SMK Ujian Diagnostik 2027",
+   "price": "RM13.00-RM15.00",
+   "low": 13,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 1"
+   ],
+   "subjects": [
+    "Sains"
+   ]
+  },
+  {
+   "code": "TP3530",
+   "name": "RPH & RPT 2027 : SMK Pendidikan Moral Tingkatan 4",
+   "price": "RM35.00",
+   "low": 35,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 4"
+   ],
+   "subjects": [
+    "Pendidikan Moral"
+   ]
+  },
+  {
+   "code": "TP1545",
+   "name": "RPH & RPT 2027 : SMK Geografi Tingkatan 1 (KP2027)",
+   "price": "RM35.00",
+   "low": 35,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 1"
+   ],
+   "subjects": [
+    "Geografi"
+   ]
+  },
+  {
+   "code": "TP1544",
+   "name": "RPH & RPT 2027 : SK Pendidikan Jasmani Tahun 1 (KP2027)",
+   "price": "RM30.00",
+   "low": 30,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 1"
+   ],
+   "subjects": [
+    "Pendidikan Jasmani"
+   ]
+  },
+  {
+   "code": "TP1543",
+   "name": "Program Pembentukan Karakter (PPK) Tingkatan 1 KP2027 : RPT & Panduan 210 Aktiviti",
+   "price": "RM30.00",
+   "low": 30,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 1"
+   ],
+   "subjects": [
+    "Pembentukan Karakter"
+   ]
+  },
+  {
+   "code": "TP1542",
+   "name": "Program Pembentukan Karakter (PPK) Tahun 1 KP2027 : RPT & Panduan 210 Aktiviti",
+   "price": "RM30.00",
+   "low": 30,
+   "was": 0,
+   "end": null,
+   "levels": [],
+   "subjects": [
+    "Pembentukan Karakter"
+   ]
+  },
+  {
+   "code": "TP3700",
+   "name": "Ujian Penilaian Kesediaan Kelas DLP Tingkatan 1 : Latihan Persediaan Awal",
+   "price": "RM12.00",
+   "low": 12,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 1"
+   ],
+   "subjects": []
   },
   {
    "code": "TP3693",
@@ -491,24 +591,6 @@
    ],
    "subjects": [
     "Bahasa Arab"
-   ]
-  },
-  {
-   "code": "TP3684",
-   "name": "Kombo 10 set Tingkatan 1 : SMK Ujian DIagnostik 2027",
-   "price": "RM28.00",
-   "low": 28,
-   "was": 0,
-   "end": null,
-   "levels": [
-    "Tingkatan 1"
-   ],
-   "subjects": [
-    "Bahasa Melayu",
-    "Bahasa Inggeris",
-    "Sejarah",
-    "Sains",
-    "Matematik"
    ]
   },
   {
@@ -599,115 +681,6 @@
    ]
   },
   {
-   "code": "TP3678",
-   "name": "Bahasa Melayu Tingkatan 1, 2 & 3 : Modul Pengayaan Penulisan",
-   "price": "RM20.00",
-   "low": 20,
-   "was": 25,
-   "end": "2027-02-01 00:00:00",
-   "levels": [
-    "Tingkatan 1",
-    "Tingkatan 2",
-    "Tingkatan 3"
-   ],
-   "subjects": [
-    "Bahasa Melayu"
-   ]
-  },
-  {
-   "code": "TP3677",
-   "name": "Bahasa Melayu Tingkatan 4 & 5 : Modul Pengayaan Penulisan SPM",
-   "price": "RM20.00",
-   "low": 20,
-   "was": 25,
-   "end": "2027-02-01 00:00:00",
-   "levels": [
-    "Tingkatan 4",
-    "Tingkatan 5"
-   ],
-   "subjects": [
-    "Bahasa Melayu"
-   ]
-  },
-  {
-   "code": "TP3676",
-   "name": "Alam dan Manusia Tahun 1 : Adiwira Saintis Cilik Modul Aktiviti Berpandu (KP2027)",
-   "price": "RM25.00",
-   "low": 25,
-   "was": 29,
-   "end": "2027-02-01 00:00:00",
-   "levels": [
-    "Tahun 1"
-   ],
-   "subjects": [
-    "Alam dan Manusia"
-   ]
-  },
-  {
-   "code": "TP3675",
-   "name": "Cadangan Aktiviti PdP Prasekolah 2027 : Minggu 1",
-   "price": "RM12.50",
-   "low": 12.5,
-   "was": 15,
-   "end": "2026-12-29 00:00:00",
-   "levels": [
-    "Prasekolah"
-   ],
-   "subjects": []
-  },
-  {
-   "code": "TP3674",
-   "name": "Jadual Waktu & Takwim Pembelajaran Prasekolah 2027: Kit Perancangan Guru",
-   "price": "RM10.00-RM15.00",
-   "low": 10,
-   "was": 0,
-   "end": null,
-   "levels": [
-    "Prasekolah"
-   ],
-   "subjects": []
-  },
-  {
-   "code": "TP3673",
-   "name": "RPT Prasekolah 2027 : Pakej Lengkap Perancangan Guru",
-   "price": "RM40.00-RM50.00",
-   "low": 40,
-   "was": 0,
-   "end": null,
-   "levels": [
-    "Prasekolah"
-   ],
-   "subjects": []
-  },
-  {
-   "code": "TP3672",
-   "name": "Alam dan Manusia Tahun 1 (KP2027) : Modul Latihan Asas",
-   "price": "RM12.00",
-   "low": 12,
-   "was": 0,
-   "end": null,
-   "levels": [
-    "Tahun 1"
-   ],
-   "subjects": [
-    "Alam dan Manusia"
-   ]
-  },
-  {
-   "code": "TP3671",
-   "name": "Alam dan Manusia Tahun 1 (KP2027) : Jom Menulis",
-   "price": "RM8.00",
-   "low": 8,
-   "was": 0,
-   "end": null,
-   "levels": [
-    "Tahun 1"
-   ],
-   "subjects": [
-    "Alam dan Manusia"
-   ]
-  },
-  {
    "code": "TP3670",
    "name": "Sejarah Tahun 6 : SK Ujian Diagnostik 2027",
    "price": "RM13.00-RM15.00",
@@ -747,6 +720,34 @@
    ],
    "subjects": [
     "Sejarah"
+   ]
+  },
+  {
+   "code": "TP3652",
+   "name": "Bahasa Melayu Tahun 6 : SK Ujian Diagnostik 2027",
+   "price": "RM13.00-RM15.00",
+   "low": 13,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 6"
+   ],
+   "subjects": [
+    "Bahasa Melayu"
+   ]
+  },
+  {
+   "code": "TP3651",
+   "name": "Bahasa Melayu Tahun 5 : SK Ujian Diagnostik 2027",
+   "price": "RM13.00-RM15.00",
+   "low": 13,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 5"
+   ],
+   "subjects": [
+    "Bahasa Melayu"
    ]
   }
  ]

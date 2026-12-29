@@ -1,4 +1,4 @@
-import { API, COVER, listBody, compact, rows, priceOf, brief } from './catalog.js';
+import { API, COVER, listBody, compact, rows, priceOf, brief, merge } from './catalog.js';
 import { buildIndex, search } from './search.js';
 import { setupAsk } from './ask.js';
 import { setupNews } from './news.js';
@@ -53,6 +53,8 @@ function updateContact() {
 let picks = new Set((params.get('baru') || '').split(',').filter(Boolean).slice(0, 30));
 const idle = () => Object.values(state).every(v => !v);
 
+let stock, checked = 0, busy = false, waiting = false; // data semasa dan bacaan terus dari Shop
+const REST = 60_000;
 let ready = false, index, classes = new Set(), shown = STEP, results = [];
 // Kelas semasa sahaja; kelas tahun lepas tidak masuk.
 const setIndex = list => { classes = new Set(brief(list).classes.map(p => p.code)); index = buildIndex(list); };
@@ -156,7 +158,7 @@ function update({ typing = false } = {}) {
   keys.forEach(k => fill(k, pass(k)));
   results = pass();
   if (picks.size) results = results.filter(p => picks.has(p.code));
-  if (state.sort === 'new') results.sort((a, b) => b.id - a.id);
+  if (state.sort === 'new') { const at = new Map(index.docs.map((d, i) => [d.p.code, i])); results.sort((a, b) => at.get(a.code) - at.get(b.code)); };
   if (state.sort) { const d = { low: 1, high: -1 }[state.sort]; if (d) results.sort((a, b) => d * (priceOf(a).low - priceOf(b).low)); }
 
   const picked = state.goal || state.level || keys.some(k => state[k]);
@@ -201,28 +203,51 @@ fetch('data/agents.json').then(r => r.json()).then(a => { agents = a; updateCont
 try {
   const r = await fetch('data/products.json');
   if (!r.ok) throw new Error(r.status);
-  const list = await r.json();
+  const list = stock = await r.json();
   setIndex(list);
   update();
   // Biar gambar siap dulu, kecuali pelanggan datang dari notifikasi untuk produk yang belum ada dalam data.
   const have = new Set(list.map(p => p.code)), wanted = [...picks, ...(/^[A-Z]{2}\d+$/.test(state.q) ? [state.q] : [])];
-  setTimeout(refresh, wanted.some(c => !have.has(c)) ? 0 : 4000, list);
+  setTimeout(refresh, wanted.some(c => !have.has(c)) ? 0 : 1000);
   setupAsk({ $, el, card, pick, contact, linkTo: h => withCode(h, agent), byCode: c => index.docs.find(d => d.p.code === c)?.p, showAll: q => { clearAll(); state.q = q; update(); $('form').scrollIntoView(); } });
 } catch (e) {
   console.error(e);
   $('status').replaceChildren('Produk tak dapat dimuatkan. ', el('a', { href: `${SHOP}/?${shopQuery}`, textContent: 'Cari terus di Shop' }));
 }
 
-// Produk yang baru naik di Shop selepas kemas kini terakhir. Gagal pun tak apa.
-async function refresh(list) {
+// Bacaan terus dari Shop: 100 modul terbaru dan semua kelas, termasuk harga, nama dan produk yang dibuang.
+// Berjalan selepas laman siap, setiap 3 minit, dan bila pelanggan kembali ke tab ini. Gagal pun tak apa.
+async function refresh() {
+  if (busy || !stock || document.hidden || Date.now() - checked < REST) return;
+  busy = true;
   try {
-    const newest = async view => {
-      const r = await fetch(API, { method: 'POST', body: listBody(view, 40), headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(10000) });
+    const live = async view => {
+      const r = await fetch(API, { method: 'POST', body: listBody(view, 100), headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(15000), priority: 'low' });
+      if (!r.ok) throw new Error('Shop HTTP ' + r.status);
       return rows(await r.json()).map(x => compact(x, view));
     };
-    const known = new Set(list.map(p => p.code)), fresh = (await Promise.all(['modules', 'activity'].map(newest))).flat().filter(p => !known.has(p.code));
-    if (!fresh.length) return;
-    setIndex([...fresh, ...list].sort((a, b) => b.id - a.id));
-    if (shown === STEP && scrollY < 200) update({ typing: true });
-  } catch { /* guna data sedia ada */ }
+    const next = merge(stock, ...await Promise.all(['modules', 'activity'].map(live)));
+    checked = Date.now();
+    if (!next) return;
+    stock = next.list;
+    setIndex(stock);
+    if (scrollY < 200 && document.activeElement?.tagName !== 'SELECT') redraw();
+    else { patch(next.changed); waiting = true; }
+  } catch { /* guna data sedia ada, cuba lagi kemudian */ }
+  finally { busy = false; }
 }
+function redraw() {
+  const keep = shown;
+  waiting = false;
+  update({ typing: true });
+  if (keep > shown) { shown = keep; draw(); }
+}
+// Pelanggan sedang menatal: tukar harga dan nama pada kad yang sama, tanpa menggerakkan senarai.
+function patch(changed) {
+  const now = new Map(stock.map(p => [p.code, p]));
+  results = results.map(p => now.get(p.code) || p);
+  document.querySelectorAll('#list > li').forEach((li, i) => { if (results[i] && changed.has(results[i].code)) li.replaceWith(card(results[i], i)); });
+}
+addEventListener('scroll', () => { if (waiting && scrollY < 200) redraw(); }, { passive: true });
+document.addEventListener('visibilitychange', refresh);
+setInterval(refresh, 180_000);

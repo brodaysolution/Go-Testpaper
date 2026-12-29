@@ -4,7 +4,7 @@ import { API, listBody, compact, rows, priceOf } from './catalog.js';
 // Produk Shop -> [kumpulan, tahap, subjek, status, kod, slug, harga, kulit, KP2027], atau null jika bukan RPH 2027.
 export function rphRow(p) {
   const pre = /^\s*\[\s*pre-?\s?order\s*\]/i.test(p.name);
-  const name = p.name.replace(/^\s*\[[^\]]*\]\s*/, '').match(/^RPH & RPT 2027\s*:\s*(.+)$/i)?.[1];
+  const name = p.name.replace(/^\s*\[[^\]]*\]\s*/, '').match(/^RPH & RPT (?:KP)?2027\s*:\s*(.+)$/i)?.[1];
   if (!name) return null;
   const m = name.match(/^(\(Pendidikan Khas\)\s*)?(SK|SMK)\s+(.+?)\s+((?:Tahun|Tingkatan) \d)(.*)$/i);
   const level = m?.[4] || p.levels.find(l => /^(Tahun|Tingkatan) \d$/.test(l));
@@ -19,7 +19,7 @@ export const rphRows = list => list.map(rphRow).filter(Boolean).sort((a, b) => a
 export async function fromShop() {
   const r = await fetch(API, {
     method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(25000),
-    body: JSON.stringify({ ...JSON.parse(listBody('modules', 500)), search: 'RPH & RPT 2027' }),
+    body: JSON.stringify({ ...JSON.parse(listBody('modules', 500)), search: 'RPH & RPT' }),
   });
   if (!r.ok) throw Error('Shop HTTP ' + r.status);
   return rphRows(rows(await r.json()).map(x => compact(x, 'modules')));
