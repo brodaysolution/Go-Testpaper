@@ -492,7 +492,9 @@
    "low": 30,
    "was": 0,
    "end": null,
-   "levels": [],
+   "levels": [
+    "Tahun 1"
+   ],
    "subjects": [
     "Pembentukan Karakter"
    ]
