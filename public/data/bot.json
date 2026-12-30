@@ -314,6 +314,160 @@
  ],
  "latest": [
   {
+   "code": "TP3711",
+   "name": "RPH RPT Al-Quran Tahun 6 : KAFA JAWI Wilayah Persekutuan",
+   "price": "RM13.00",
+   "low": 13,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 6"
+   ],
+   "subjects": [
+    "Al-Quran"
+   ]
+  },
+  {
+   "code": "TP3710",
+   "name": "RPH RPT Al-Quran Tahun 5 : KAFA JAWI Wilayah Persekutuan",
+   "price": "RM13.00",
+   "low": 13,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 5"
+   ],
+   "subjects": [
+    "Al-Quran"
+   ]
+  },
+  {
+   "code": "TP3709",
+   "name": "RPH RPT Al-Quran Tahun 4 : KAFA JAWI Wilayah Persekutuan",
+   "price": "RM13.00",
+   "low": 13,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 4"
+   ],
+   "subjects": [
+    "Al-Quran"
+   ]
+  },
+  {
+   "code": "TP3708",
+   "name": "RPH RPT Al-Quran Tahun 3 : KAFA JAWI Wilayah Persekutuan",
+   "price": "RM13.00",
+   "low": 13,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 3"
+   ],
+   "subjects": [
+    "Al-Quran"
+   ]
+  },
+  {
+   "code": "TP3707",
+   "name": "RPH RPT Al-Quran Tahun 2 : KAFA JAWI Wilayah Persekutuan",
+   "price": "RM13.00",
+   "low": 13,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 2"
+   ],
+   "subjects": [
+    "Al-Quran"
+   ]
+  },
+  {
+   "code": "TP3706",
+   "name": "RPH RPT Akidah Tahun 6 : KAFA JAWI Wilayah Persekutuan",
+   "price": "RM13.00",
+   "low": 13,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 6"
+   ],
+   "subjects": [
+    "Aqidah"
+   ]
+  },
+  {
+   "code": "TP3705",
+   "name": "RPH RPT Akidah Tahun 5 : KAFA JAWI Wilayah Persekutuan",
+   "price": "RM13.00",
+   "low": 13,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 5"
+   ],
+   "subjects": [
+    "Aqidah"
+   ]
+  },
+  {
+   "code": "TP3704",
+   "name": "RPH RPT Akidah Tahun 4 : KAFA JAWI Wilayah Persekutuan",
+   "price": "RM13.00",
+   "low": 13,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 4"
+   ],
+   "subjects": [
+    "Aqidah"
+   ]
+  },
+  {
+   "code": "TP3703",
+   "name": "RPH RPT Akidah Tahun 3 : KAFA JAWI Wilayah Persekutuan",
+   "price": "RM13.00",
+   "low": 13,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 3"
+   ],
+   "subjects": [
+    "Aqidah"
+   ]
+  },
+  {
+   "code": "TP3702",
+   "name": "RPH RPT Akidah Tahun 2 : KAFA JAWI Wilayah Persekutuan",
+   "price": "RM13.00",
+   "low": 13,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tahun 2"
+   ],
+   "subjects": [
+    "Aqidah"
+   ]
+  },
+  {
+   "code": "TP1546",
+   "name": "RPH & RPT KP2027 : SMK Sains Tingkatan 1 | 120 RPH",
+   "price": "RM35.00",
+   "low": 35,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 1"
+   ],
+   "subjects": [
+    "Sains"
+   ]
+  },
+  {
    "code": "TP3698",
    "name": "RPH & RPT KP2027 : (Pendidikan Khas) SMK Pengurusan Kehidupan Tingkatan 1",
    "price": "RM25.00",
@@ -579,177 +733,6 @@
    ],
    "subjects": [
     "Matematik"
-   ]
-  },
-  {
-   "code": "TP3687",
-   "name": "Bahasa Arab Tahun 1 (KP2027) : SMART KIDS – Pakej Premium Nota Digital & Lembaran Kerja",
-   "price": "RM39.90",
-   "low": 39.9,
-   "was": 59.9,
-   "end": "2027-02-01 00:00:00",
-   "levels": [
-    "Tahun 1"
-   ],
-   "subjects": [
-    "Bahasa Arab"
-   ]
-  },
-  {
-   "code": "TP3683",
-   "name": "Kombo 10 set Tahun 6 : SK Ujian DIagnostik 2027",
-   "price": "RM25.00",
-   "low": 25,
-   "was": 0,
-   "end": null,
-   "levels": [
-    "Tahun 6"
-   ],
-   "subjects": [
-    "Bahasa Inggeris",
-    "Bahasa Melayu",
-    "Matematik",
-    "Sains",
-    "Sejarah"
-   ]
-  },
-  {
-   "code": "TP3682",
-   "name": "Kombo 10 Set Tahun 5 : SK Ujian Diagnostik 2027",
-   "price": "RM25.00",
-   "low": 25,
-   "was": 0,
-   "end": null,
-   "levels": [
-    "Tahun 5"
-   ],
-   "subjects": [
-    "Matematik",
-    "Sains",
-    "Sejarah",
-    "Bahasa Inggeris",
-    "Bahasa Melayu"
-   ]
-  },
-  {
-   "code": "TP3681",
-   "name": "Kombo 10 set Tahun 4 : SK Ujian DIagnostik 2027",
-   "price": "RM25.00",
-   "low": 25,
-   "was": 0,
-   "end": null,
-   "levels": [
-    "Tahun 4"
-   ],
-   "subjects": [
-    "Bahasa Melayu",
-    "Sains",
-    "Bahasa Inggeris",
-    "Matematik"
-   ]
-  },
-  {
-   "code": "TP3680",
-   "name": "Kombo 8 Set Tahun 3 : SK Ujian Diagnostik 2027",
-   "price": "RM22.00",
-   "low": 22,
-   "was": 0,
-   "end": null,
-   "levels": [
-    "Tahun 3"
-   ],
-   "subjects": [
-    "Bahasa Melayu",
-    "Bahasa Inggeris",
-    "Matematik",
-    "Sains"
-   ]
-  },
-  {
-   "code": "TP3679",
-   "name": "Kombo 8 Set Tahun 2 : SK Ujian Diagnostik 2027",
-   "price": "RM22.00",
-   "low": 22,
-   "was": 0,
-   "end": null,
-   "levels": [
-    "Tahun 2"
-   ],
-   "subjects": [
-    "Matematik",
-    "Sains",
-    "Bahasa Melayu",
-    "Bahasa Inggeris"
-   ]
-  },
-  {
-   "code": "TP3670",
-   "name": "Sejarah Tahun 6 : SK Ujian Diagnostik 2027",
-   "price": "RM13.00-RM15.00",
-   "low": 13,
-   "was": 0,
-   "end": null,
-   "levels": [
-    "Tahun 6"
-   ],
-   "subjects": [
-    "Sejarah"
-   ]
-  },
-  {
-   "code": "TP3669",
-   "name": "Sejarah Tahun 5 : SK Ujian Diagnostik 2027",
-   "price": "RM13.00-RM15.00",
-   "low": 13,
-   "was": 0,
-   "end": null,
-   "levels": [
-    "Tahun 5"
-   ],
-   "subjects": [
-    "Sejarah"
-   ]
-  },
-  {
-   "code": "TP3668",
-   "name": "Sejarah Tahun 4 : SK Ujian Diagnostik 2027",
-   "price": "RM13.00-RM15.00",
-   "low": 13,
-   "was": 0,
-   "end": null,
-   "levels": [
-    "Tahun 4"
-   ],
-   "subjects": [
-    "Sejarah"
-   ]
-  },
-  {
-   "code": "TP3652",
-   "name": "Bahasa Melayu Tahun 6 : SK Ujian Diagnostik 2027",
-   "price": "RM13.00-RM15.00",
-   "low": 13,
-   "was": 0,
-   "end": null,
-   "levels": [
-    "Tahun 6"
-   ],
-   "subjects": [
-    "Bahasa Melayu"
-   ]
-  },
-  {
-   "code": "TP3651",
-   "name": "Bahasa Melayu Tahun 5 : SK Ujian Diagnostik 2027",
-   "price": "RM13.00-RM15.00",
-   "low": 13,
-   "was": 0,
-   "end": null,
-   "levels": [
-    "Tahun 5"
-   ],
-   "subjects": [
-    "Bahasa Melayu"
    ]
   }
  ]
