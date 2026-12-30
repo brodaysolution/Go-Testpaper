@@ -15,9 +15,9 @@ button,input,select{font:inherit;color:inherit}
 .hero{background:var(--sun) repeating-linear-gradient(0deg,#0000 0 27px,#fff6 27px 28px);background-image:repeating-linear-gradient(0deg,#0000 0 27px,#fff6 27px 28px),repeating-linear-gradient(90deg,#0000 0 27px,#fff6 27px 28px);padding-block:14px 12px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .top img{display:block;height:72px;width:auto}
-.top #bell{margin-left:auto}#bell{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;border:0;background:none;font-weight:600;font-size:15px;cursor:pointer}
+.top #bell{margin-left:auto}#bell{position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
 #bell.on svg{fill:var(--ink)}
-.shop{display:flex;align-items:center;min-height:44px;padding-inline:20px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 3px 0 var(--ink)}
+.shop{display:flex;align-items:center;gap:.3em;white-space:nowrap;min-height:44px;padding-inline:20px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 3px 0 var(--ink)}
 .shop:hover{background:var(--ink);color:#fff}.shop:active{translate:0 2px;box-shadow:0 1px 0 var(--ink)}
 h1{font-size:min(4.3vw,54px);line-height:1.12;font-weight:700;letter-spacing:-.01em;margin:36px 0 12px}
 .lead{margin:0 0 14px;text-wrap:pretty;font-weight:500;font-size:17px;line-height:1.45}
@@ -75,7 +75,7 @@ small{display:block;margin-top:6px;text-align:center;font-size:13px;color:var(--
 #newslist .new h3::before{content:"";display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:50%;background:var(--pink)}
 #newslist ul{grid-template-columns:minmax(0,1fr);gap:8px}#newslist .link{margin-top:8px}
 .promo{display:block;padding:12px;border-radius:16px;background:var(--wash);text-decoration:none}.promo p{margin:0;white-space:pre-line}.promo:hover{background:#ecebf7}
-#bellcount{min-width:20px;padding:0 5px;border-radius:99px;background:var(--pink);color:#fff;font-size:12px;line-height:20px;text-align:center}
+#bellcount{position:absolute;top:0;left:23px;font-weight:600;min-width:20px;padding:0 5px;border-radius:99px;background:var(--pink);color:#fff;font-size:12px;line-height:20px;text-align:center}
 #news::backdrop{background:#1c1a4a80}
 #newsbody{flex:none;max-height:55%;padding:12px 16px max(12px,env(safe-area-inset-bottom));border-top:1.5px solid var(--line);font-size:15px;overflow-y:auto;display:grid;gap:12px}#newsbody p{margin:0}
 #newsbody ol{margin:0;padding-left:22px;display:grid;gap:8px}#newsbody .hint{font-size:14px;color:var(--soft)}#newsbody .bad{color:var(--pink);font-weight:600}
@@ -119,7 +119,7 @@ footer p{margin:18px 0 0;text-align:center;color:#d5d3ee}footer p a{color:#fff}
   .box{gap:8px;padding-inline:12px 2px}#q{font-size:16px;height:52px}
   .card{grid-template-columns:92px 1fr;gap:12px}.card img{width:92px;height:128px}.buy b{font-size:15px}.go{padding-inline:12px}
   .hero{padding-block:8px 4px}.top img{height:50px}h1{font-size:min(8vw,34px);margin:18px 0 8px;text-wrap:balance}h1 br{display:none}.lead{font-size:14px;line-height:1.4;margin-bottom:6px}
-  .tries{display:none}.top{gap:10px}#bell,.shop{font-size:14px}
+  .tries{display:none}.top{gap:7px}.top>a:first-child{flex:0 1 auto;min-width:0}.top img{object-fit:contain;object-position:left}#bell{width:40px}.shop{display:grid;gap:0;justify-items:center;align-content:center;flex:none;padding-inline:8px;font-size:12.5px;line-height:1.2}
   #askopen.mini{padding-right:6px}#askopen.mini span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   .levels{display:grid;gap:6px;margin-top:6px}
   .row{display:grid;grid-template-columns:72px repeat(6,1fr);gap:5px}.row span{margin:0}
@@ -134,7 +134,7 @@ footer p{margin:18px 0 0;text-align:center;color:#d5d3ee}footer p a{color:#fff}
   .asking{overflow:hidden}
   #log{padding:12px 16px}small{font-size:12px}
 }
-@media(max-width:350px){#bell span{display:none}#bell{padding:0 10px}}
+@media(max-width:350px){.top{gap:5px}.shop{padding-inline:6px;font-size:12px}}
 
 #goals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 16px}
 #goals button{display:grid;justify-items:center;gap:2px;padding:12px 4px 10px;border:2px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;line-height:1.25}

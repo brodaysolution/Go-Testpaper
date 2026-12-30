@@ -28,6 +28,8 @@ if (!['new', 'low', 'high'].includes(state.sort)) state.sort = '';
 
 // Kod agent dan utm_* dibawa sekali ke Shop, dan kekal dalam URL bila laman dikongsi.
 const agent = agentCode(params, localStorage);
+// Butang di bar atas ke page Go lain: kod agent dibawa sekali.
+for (const a of document.querySelectorAll(".shop[href^='/']")) a.href = `${a.getAttribute('href')}?code=${encodeURIComponent(agent || DEFAULT_CODE)}`;
 start(agent);
 const carry = new URLSearchParams([...params].filter(([k]) => k.startsWith('utm_')));
 if (agent) carry.set('code', agent);
