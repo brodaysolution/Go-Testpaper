@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import worker, { displayed, readMessages } from '../worker/index.js';
+import worker, { displayed, readMessages, pick } from '../worker/index.js';
 import { brief } from '../public/catalog.js';
 import { knowledge, rphList } from '../worker/prompt.js';
 import { today } from '../worker/facts.js';
@@ -80,4 +80,18 @@ test('TP Bot dapat senarai RPH: edisi 2027, pre-order dan tahap', () => {
   const r = (group, level, subject, status, code, now) => [group, level, subject, status, code, '', '', '', 0, now];
   const text = rphList([r('SK', 'Tahun 4', 'Matematik', 'Tersedia', 'TP1', 1), r('SK', 'Tahun 4', 'Muzik', 'Pre-Order', 'TP2', 1), r('KAFA', 'Tahun 3', 'Adab', 'Tersedia', 'TP3', 0), r('Peralihan', 'Peralihan', 'Seni', 'Tersedia', 'TP4', 0), r('Khas', 'Prasekolah', 'Minggu 5 (Rumah)', 'Tersedia', 'TP5', 0)]);
   assert.equal(text, 'SK Tahun 4: Matematik TP1*; Muzik TP2* (pre-order)\nKAFA JAKIM Tahun 3: Adab TP3\nPeralihan: Seni TP4');
+});
+
+test('Ujian Diagnostik digandingkan dengan Mega Deals, dan RPH tak ditunjuk kepada ibu bapa', () => {
+  const list = [
+    { code: 'TP1', name: 'Matematik Tahun 4 : Ujian Diagnostik 2027', levels: ['Tahun 4'], subjects: ['Matematik'] },
+    { code: 'TP2', name: 'Tahun 4 : 54 Set (9 Subjek) Topikal 360° Mega Deals 2026', levels: ['Tahun 4'], subjects: [] },
+    { code: 'TP3', name: 'RPH', levels: [], subjects: [] }];
+  const go = (text, codes = ['TP1'], page = '') => pick(codes, [], list, [{ role: 'user', content: text }], page);
+  assert.deepEqual(go('anak lemah matematik'), { codes: ['TP1', 'TP2'], points: ['Untuk latihan setahun: set Topikal 360° Mega Deals, 9 subjek termasuk Matematik'] });
+  assert.deepEqual(go('bajet rm15 je').codes, ['TP1']);
+  assert.deepEqual(go('nak latihan', ['TP3']).codes, []);
+  assert.deepEqual(go('saya cikgu', ['TP3']).codes, ['TP3']);
+  assert.deepEqual(go('sains tahun 3', ['TP3'], 'rph').codes, ['TP3']);
+  assert.deepEqual(pick(['TP1'], [], list.filter(p => p.code !== 'TP2'), [{ role: 'user', content: 'anak' }], '').codes, ['TP1']);
 });

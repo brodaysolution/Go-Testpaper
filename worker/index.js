@@ -96,6 +96,23 @@ export function readMessages(body) {
 // Kod produk yang sudah dipaparkan dalam chat, termasuk hasil carian. Laman tetap menyemak kod itu dalam katalog.
 export const displayed = messages => messages.filter(m => m.role === 'assistant').flatMap(m => [...m.content.matchAll(/\[Dipaparkan: ([^\]]*)/g)].flatMap(x => [...x[1].matchAll(/(?:^|; )([A-Z]{2}\d{1,6})\b/g)].map(y => y[1])));
 
+const said = m => typeof m.content === 'string' ? m.content : m.content.find(b => b.type === 'text').text;
+
+// Peraturan tetap, supaya tak bergantung pada ingatan AI:
+// 1. RPH hanya untuk cikgu atau bila diminta. 2. Ujian Diagnostik digandingkan sekali dengan set Mega Deals tahap yang sama.
+export function pick(codes, points, list, messages, page) {
+  const byCode = new Map(list.map(p => [p.code, p])), users = messages.filter(m => m.role === 'user').map(said).join(' ');
+  if (page !== 'rph' && !/\brp[htm]\b|\bcikgu\b|\bguru\b|teacher|mengajar/i.test(users)) codes = codes.filter(c => !/\brp[ht]\b/i.test(byCode.get(c)?.name || ''));
+  const test = codes.map(c => byCode.get(c)).find(p => /diagnostik/i.test(p?.name || ''));
+  const deal = test && list.find(p => /mega deals/i.test(p.name) && p.levels.some(l => test.levels.includes(l)));
+  if (!deal || codes.includes(deal.code) || displayed(messages).includes(deal.code) || /bajet|budget|murah|topik|percuma/i.test(users)) return { codes, points };
+  const subject = test.subjects.length === 1 ? test.subjects[0] : '';
+  if (/islam|arab|jawi/i.test(subject)) return { codes, points };
+  const n = deal.name.match(/\((\d+) Subjek\)/i)?.[1];
+  const point = `Untuk latihan setahun: set Topikal 360° Mega Deals${n ? `, ${n} subjek` : ''}${subject ? ` termasuk ${subject}` : ''}`;
+  return { codes: [test.code, deal.code, ...codes.filter(c => c !== test.code)].slice(0, 3), points: [...points.filter(t => !/360|mega ?deals/i.test(t)).slice(0, 2), point] };
+}
+
 async function readBrief(env) {
   const read = async (file, empty) => {
     try { return await (await env.ASSETS.fetch('https://assets.local/data/' + file)).json(); }
@@ -106,7 +123,10 @@ async function readBrief(env) {
 }
 
 async function ask(env, messages, page) {
-  const brief = await readBrief(env), known = new Set([...[...brief.classes, ...brief.latest, ...inSeason(brief.current || [])].map(p => p.code), ...brief.rph.map(r => r[4])]);
+  const brief = await readBrief(env), list = [...brief.classes, ...brief.latest, ...inSeason(brief.current || [])];
+  // Senarai RPH tiada nama penuh, jadi beri nama supaya peraturan RPH mengenalinya.
+  const rphs = brief.rph.map(r => ({ code: r[4], name: 'RPH', levels: [], subjects: [] }));
+  const known = new Set([...list.map(p => p.code), ...brief.rph.map(r => r[4])]);
   for (const c of displayed(messages)) known.add(c);
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL || undefined, timeout: 30_000, maxRetries: 1 });
   // Haiku tiada fallback di pihak server.
@@ -125,19 +145,20 @@ async function ask(env, messages, page) {
   const texts = (a, n) => (Array.isArray(a) ? a : []).filter(t => typeof t === 'string' && t.trim()).slice(0, n).map(calm);
   const question = typeof out.question === 'string' ? calm(out.question) : '';
   // Lokasi pejabat hanya bila pelanggan benar-benar bertanya tentangnya.
-  const last = messages.at(-1).content, said = Array.isArray(last) ? last.find(b => b.type === 'text').text : last;
-  const stray = out.link === 'office' && !/pejabat|office|ofis|alamat|lokasi|maps?\b|datang|kat mana|di mana|cawangan|cheras/i.test(said);
+  const last = said(messages.at(-1));
+  const stray = out.link === 'office' && !/pejabat|office|ofis|alamat|lokasi|maps?\b|datang|kat mana|di mana|cawangan|cheras/i.test(last);
   const [title, href] = (!stray && out.link !== page && Object.hasOwn(LINKS, out.link) && LINKS[out.link]) || [];
+  const chosen = pick([...new Set(out.codes)].filter(c => known.has(c)).slice(0, 3), texts(out.points, 3), [...list, ...rphs], messages, page);
   return {
     reply: calm(out.reply),
-    points: texts(out.points, 3),
+    points: chosen.points,
     question,
     options: question ? texts(out.options, 4) : [],
     admin: out.admin === true,
     topic: TOPICS.includes(out.topic) ? out.topic : 'lain',
     photo_note: Array.isArray(messages.at(-1).content) && typeof out.photo_note === 'string' ? out.photo_note.trim().slice(0, 200) : '',
     link: href ? { title, href } : null,
-    codes: [...new Set(out.codes)].filter(c => known.has(c)).slice(0, 3),
+    codes: chosen.codes,
     searches: out.searches.slice(0, 3)
       .filter(s => typeof s?.query === 'string' && s.query.trim())
       .map(s => ({ title: String(s.title || s.query), query: s.query, max_price: Number(s.max_price) || 0 })),
