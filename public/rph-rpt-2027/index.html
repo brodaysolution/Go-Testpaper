@@ -43,8 +43,8 @@ footer{text-align:center;padding:26px 16px calc(170px + env(safe-area-inset-bott
 .float{position:fixed;z-index:20;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;min-height:58px;padding:0 22px;border-radius:16px;border:2px solid var(--ink);background:var(--sun);color:var(--ink);text-decoration:none;font-size:1.05rem;box-shadow:0 6px 0 var(--ink),0 16px 30px #17134a40;transition:transform .12s,box-shadow .12s}.float b{font-weight:800}.float span{font-size:1.4rem}
 .ws{position:fixed;z-index:21;right:14px;bottom:calc(88px + env(safe-area-inset-bottom));display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:2px solid #fff;background:#25d366;box-shadow:0 9px 24px #0e3b2850}.ws:active{transform:scale(.94)}
 @media(max-width:759px){.hero .btn{display:none}}
-@media(min-width:760px){.hero{grid-template-columns:1.15fr .85fr;align-items:center;column-gap:40px;padding-bottom:50px}.hero>div:first-child{display:grid;gap:20px}.kulit img{width:44%}.divider button{min-height:66px}.rak{display:grid;grid-template-columns:1fr 1fr;gap:14px 34px}#list{grid-template-columns:1fr 1fr;column-gap:30px}.guna{grid-template-columns:1.2fr .8fr;align-items:center}.koleksi{grid-template-columns:repeat(3,1fr)}.koleksi a{align-items:flex-start}.float{left:auto;right:24px;width:320px;bottom:24px}.ws{right:24px;bottom:98px}footer{padding-bottom:60px}}
-@media(max-width:759px){.hero>div:first-child{display:grid;gap:16px}.rak{display:grid;gap:10px}}
+@media(min-width:760px){.hero{grid-template-columns:1.15fr .85fr;align-items:center;column-gap:40px;padding-bottom:50px}.hero>div:first-child{display:grid;gap:20px}.kulit img{width:44%}.divider button{min-height:66px}#list{grid-template-columns:1fr 1fr;column-gap:30px}.guna{grid-template-columns:1.2fr .8fr;align-items:center}.koleksi{grid-template-columns:repeat(3,1fr)}.koleksi a{align-items:flex-start}.float{left:auto;right:24px;width:320px;bottom:24px}.ws{right:24px;bottom:98px}footer{padding-bottom:60px}}
+@media(max-width:759px){.hero>div:first-child{display:grid;gap:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media(max-width:480px){.baris{grid-template-columns:minmax(0,1fr);gap:5px}.divider span{font-size:.72rem;letter-spacing:-.02em}}
 @media(max-width:350px){.divider{gap:5px}.divider span{font-size:.64rem}.row{column-gap:10px}.tapis{gap:6px;padding-inline:10px}.tapis button{padding-inline:10px;font-size:.84rem;white-space:nowrap}}
@@ -59,8 +59,34 @@ footer{text-align:center;padding:26px 16px calc(170px + env(safe-area-inset-bott
 @media(min-width:760px){.ulasan{display:grid;grid-template-columns:1fr 1fr;gap:20px;overflow:visible;margin-inline:0;padding:4px 0 0}.ulasan .asal img{width:min(100%,430px)}}
 /* kumpulan tahun */
 .divider{grid-template-columns:repeat(var(--n,5),minmax(0,1fr))}.baris.khas{grid-column:1/-1}.khas .divider{grid-template-columns:repeat(var(--n,5),minmax(0,170px))}.khas .divider button{min-height:50px}.khas .divider b{display:inline;font-size:1.1rem}
-#rak{min-height:232px}#list{min-height:900px}@media(min-width:760px){#rak{min-height:130px}#list{min-height:600px}}
-.siap #rak,.siap #list{min-height:0}
+#list{min-height:900px}@media(min-width:760px){#list{min-height:600px}}
+.siap #list{min-height:0}
+
+/* kategori di atas sekali */
+.kategori{display:grid;gap:12px;scroll-margin-top:12px;min-height:372px}.kategori h2{font-size:1.02rem;letter-spacing:-.01em;margin-bottom:7px}
+.kategori div{display:grid;gap:8px;grid-template-columns:repeat(var(--k),minmax(0,1fr))}
+.kategori button{font:inherit;cursor:pointer;text-align:left;color:var(--ink);background:var(--t);border:2px solid transparent;border-radius:14px;padding:9px 12px 10px;min-height:62px;line-height:1.2;transition:transform .12s}
+.kategori button:active{transform:scale(.97)}.kategori b{display:block;font-size:1.12rem;font-weight:800;letter-spacing:-.02em}.kategori small{font-size:.82rem;font-weight:700;color:var(--ink)}
+.kategori button[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}.kategori button[aria-pressed=true] small{color:#fff}
+.kategori .tiga button{padding-inline:10px}.kategori .tiga b{font-size:.92rem;letter-spacing:-.03em;white-space:nowrap}.kategori small{white-space:nowrap;letter-spacing:-.01em}
+#status{padding-top:16px}#status>h2{margin-top:26px}#status .cari{margin:14px 0 16px}.fail{margin-top:22px;scroll-margin-top:12px}
+.tahap{display:flex;gap:7px;overflow-x:auto;padding:13px 14px 3px;scrollbar-width:none}.tahap::-webkit-scrollbar{display:none}
+.tahap button{flex:none;font:700 .95rem Manrope,Arial;cursor:pointer;min-height:44px;padding:6px 14px;border-radius:12px;border:0;background:var(--t);color:var(--ink)}.tahap button[aria-pressed=true]{background:var(--c);color:#fff}
+.shop{display:block;text-align:center;font-weight:700;padding:2px 14px 18px}
+@media(min-width:760px){.kategori{grid-template-columns:4fr 3fr 3fr;gap:18px;min-height:0}.kategori section:first-child div{--k:2!important}.kategori .tiga{--k:1!important}.kategori .tiga button{display:flex;justify-content:space-between;align-items:center;min-height:42px;padding-block:6px}.kategori section:first-child button{min-height:69px}}
+.float{transition:transform .12s,box-shadow .12s,opacity .2s}.float.sorok{opacity:0;pointer-events:none;visibility:hidden}
+@media(max-width:350px){.kategori small{white-space:normal}.kategori .tiga b{white-space:normal}}
+/* offer */
+.jimat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:center;background:#4b139c;color:#fff;border-radius:16px;padding:10px 14px;grid-column:1/-1}
+.jimat strong{grid-row:1/span 2;font-size:1.32rem;line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--sun);width:min-content;text-align:center;padding-right:14px;border-right:2px dashed #ffffff59}
+.jimat p{color:#fff;font-size:.92rem;line-height:1.35;max-width:none}.jimat p b{display:block;font-size:1rem;font-weight:800}.jimat time{font-weight:800;color:var(--sun);white-space:nowrap}.jimat small{font-size:.8rem;line-height:1.35;color:#e6dcff}
+/* TP Bot, WhatsApp dan butang tukar kategori sebaris di bawah */
+.bot,.ws{bottom:calc(14px + env(safe-area-inset-bottom))!important}
+.bot{position:fixed;z-index:21;right:14px;width:62px;height:62px;padding:0;border-radius:50%;border:2.5px solid var(--ink);background:#fff;box-shadow:0 4px 0 var(--ink);cursor:pointer;display:grid;place-items:center}.bot img{width:64px;max-width:none;height:64px;margin-top:-16px}.bot span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.bot:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}.bot[aria-busy=true] img{animation:tunggu .7s ease-in-out infinite alternate}@keyframes tunggu{to{transform:translateY(-6px)}}
+.ws{right:86px;width:62px;height:62px}.float{right:158px;min-height:60px;padding:0 16px;font-size:1rem;gap:8px}
+@media(min-width:760px){.float{left:auto;right:172px;width:240px}.bot{right:24px}.ws{right:98px}.bot,.ws,.float{bottom:24px!important}.jimat{grid-template-columns:auto 1fr auto}.jimat strong{grid-row:1;width:auto}.jimat small{text-align:right}}
+@media(max-width:350px){.float span{display:none}.float{font-size:.92rem;padding:0 10px;justify-content:center;text-align:center}}
+@media(prefers-reduced-motion:reduce){.bot img{animation:none!important}}
 </style><script>
 (() => {
   if (!window.fbq) {
@@ -128,73 +154,119 @@ function updateLinks(){
 </script></head><body><div class="meja"><header><a href="https://shop.testpaper.com.my/?code=DIGI002"><img src="/score/assets/testpaper-logo.webp" width="399" height="196" alt="Kedai Testpaper"></a><a class="balik" href="/megadeals-2026/">← Megadeals 2.0</a></header>
 <section class="hero"><div><h1>RPH &amp; RPT <span>Edisi 2027</span> dah mula release!</h1><p>Pilih tahun atau tingkatan, terus nampak subjek cikgu yang dah siap. Subjek lain menyusul apabila bahan siap.</p><div class="kira" aria-live="polite"><div class="ada"><b id="nAda">–</b>dah tersedia</div><div class="pre"><b id="nPre">–</b>pre-order</div></div><a class="btn" href="#status">Cari Subjek Saya <span aria-hidden="true">→</span></a></div>
 <div class="kulit" aria-hidden="true"><img src="/rph-rpt-2027/kulit-3828.webp" width="208" height="290" alt=""><img src="/rph-rpt-2027/kulit-3786.webp" width="208" height="290" alt=""><img src="/rph-rpt-2027/kulit-3808.webp" width="208" height="290" alt=""></div></section></div>
-<main><section id="status"><h2>Cikgu mengajar tahun berapa?</h2>
-<label class="cari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input type="search" id="q" aria-label="Cari subjek" placeholder="Atau taip subjek, cth. Sejarah" autocomplete="off"></label>
-<div class="rak" id="rak"></div>
-<div class="fail" id="fail"><div><h3 id="tajuk"></h3><p id="count" aria-live="polite"></p></div><div class="tapis" role="group" aria-label="Status modul"><button type="button" data-s="" aria-pressed="true">Semua</button><button type="button" data-s="Tersedia" aria-pressed="false">Tersedia</button><button type="button" data-s="Pre-Order" aria-pressed="false">Pre-Order</button></div><div id="list"></div><button class="more" id="more" type="button">Papar Lebih Banyak</button><p id="feed-warning" class="meta" hidden>Status terkini dari Shop belum dapat dimuat. Ini senarai terakhir yang disimpan.</p></div></section>
+<main><section id="status"><aside class="jimat" id="offer" aria-label="Surprise Offer"><strong>RM10 OFF</strong><p><b>Beli 2 modul, minimum RM35</b><span>Auto di checkout. Tinggal <time id="tinggal">sehingga 10 Jan, 10 malam</time></span></p><small>Khas untuk 300 tebusan sahaja. 1 offer untuk setiap pembelian.</small></aside><h2>Cikgu cari RPH yang mana?</h2>
+<label class="cari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input type="search" id="q" aria-label="Cari subjek" placeholder="Taip subjek, cth. Sejarah Tahun 4" autocomplete="off"></label><nav class="kategori" id="kategori" aria-label="Kategori RPH dan RPT"></nav><div class="fail" id="fail"><div><h3 id="tajuk"></h3><p id="count" aria-live="polite"></p></div><div class="tahap" id="tahap" role="group" aria-label="Tahun atau tingkatan"></div><div class="tapis" role="group" aria-label="Status modul"><button type="button" data-s="" aria-pressed="true">Semua</button><button type="button" data-s="Tersedia" aria-pressed="false">Tersedia</button><button type="button" data-s="Pre-Order" aria-pressed="false">Pre-Order</button></div><div id="list"></div><button class="more" id="more" type="button">Papar Lebih Banyak</button><a class="shop" id="shop" href="https://shop.testpaper.com.my/?code=DIGI002">Buka koleksi ini di Shop</a><p id="feed-warning" class="meta" hidden>Status terkini dari Shop belum dapat dimuat. Ini senarai terakhir yang disimpan.</p></div></section>
 <section class="guna" id="ciri-rph"><div><h2>Rancang pengajaran setahun. Sesuaikan untuk kelas cikgu.</h2><ol><li><strong>Fokus pada objektif pembelajaran</strong><p>Susun pengajaran dengan lebih teratur berpandukan objektif yang ingin dicapai dalam setiap sesi.</p></li><li><strong>Perancangan lengkap setahun</strong><p>Kandungan disusun mengikut minggu persekolahan dan selaras dengan DSKP terkini.</p></li><li><strong>Boleh disunting dalam Microsoft Word</strong><p>Edit fail .docx mengikut keperluan kelas, masa yang ada dan pendekatan pengajaran cikgu.</p></li><li><strong>Pilihan elemen RPH dalam menu lungsur</strong><p>Pilih elemen RPH daripada menu, kemudian sunting mengikut kesesuaian pengajaran.</p></li><li><strong>Cuti sekolah dan cuti umum</strong><p>Kedua-duanya disertakan supaya cikgu boleh mengambil kira cuti semasa menyusun rancangan mingguan.</p></li></ol></div><figure><a href="/score/assets/megadeals-assets/bonus-rph-cikgudocs.webp" aria-label="Besarkan poster 3 Bonus RPH 2027"><img src="/score/assets/megadeals-assets/bonus-rph-kecil.webp" alt="3 Bonus RPH 2027: Takwim Akademik 2027, Aplikasi Web CikguDocs dan Divider RPH" width="600" height="848" loading="lazy" decoding="async"></a></figure></section>
 <section class="guru" id="ulasan"><h2>Bila bahan dah tersusun, kerja guru pun jadi <span>lebih ringan.</span></h2><div class="ulasan" tabindex="0" role="group" aria-label="Ulasan guru"><article style="--c:#2458d6"><header class="nama"><b>Hafizah Binti Abd Jalil</b><span class="bintang" role="img" aria-label="5 bintang">★★★★★</span></header><div><blockquote>“<mark>Sangat membantu saya untuk membuat penyediaan RPH yang baik</mark>”</blockquote><a class="asal" href="/score/assets/review-hafizah.jpg" target="_blank" rel="noreferrer"><img src="/rph-rpt-2027/ulasan-hafizah.webp" width="488" height="184" alt="Tangkap layar ulasan Hafizah Binti Abd Jalil" loading="lazy" decoding="async"><span>Lihat ulasan asal ↗</span></a></div></article><article style="--c:#b34a00"><header class="nama"><b>Linda</b><span class="bintang" role="img" aria-label="5 bintang">★★★★★</span></header><div><blockquote>“<mark>Sangat memudahkan kerja saya</mark>”</blockquote><a class="asal" href="/score/assets/review-linda.jpg" target="_blank" rel="noreferrer"><img src="/rph-rpt-2027/ulasan-linda.webp" width="488" height="182" alt="Tangkap layar ulasan Linda" loading="lazy" decoding="async"><span>Lihat ulasan asal ↗</span></a></div></article><article style="--c:#8a2fb0"><header class="nama"><b>Nor Hasyimah Hamsur</b><span class="bintang" role="img" aria-label="5 bintang">★★★★★</span></header><div><blockquote>“<mark>Sangat memudahkan guru yang mengajar pelbagai subjek</mark>”</blockquote><a class="asal" href="/score/assets/review-nor-hasyimah.png" target="_blank" rel="noreferrer"><img src="/rph-rpt-2027/ulasan-nor-hasyimah.webp" width="549" height="228" alt="Tangkap layar ulasan Nor Hasyimah Hamsur" loading="lazy" decoding="async"><span>Lihat ulasan asal ↗</span></a></div></article><article style="--c:#1f7a35"><header class="nama"><b>Mactson Anak Pharao</b><span class="bintang" role="img" aria-label="5 bintang">★★★★★</span></header><div><blockquote>“<mark>Soalan mengikut sukatan mp yang terkini</mark>”</blockquote><small>Untuk set ujian Pendidikan Moral Tahun 3 (Edisi Guru)</small><a class="asal" href="/score/assets/review-mactson.jpg" target="_blank" rel="noreferrer"><img src="/rph-rpt-2027/ulasan-mactson.webp" width="720" height="274" alt="Tangkap layar ulasan Mactson Anak Pharao" loading="lazy" decoding="async"><span>Lihat ulasan asal ↗</span></a></div></article></div></section>
-<section class="lebar"><h2>Nak tengok semua koleksi?</h2><div class="koleksi"><a href="https://shop.testpaper.com.my/modules/search-result/RPH%20%26%20RPT%202027?code=DIGI002&amp;keyword=SK"><span><b>Sekolah Kebangsaan</b><span>KSSR Semakan ikut tahun dan subjek</span></span><i aria-hidden="true">→</i></a><a href="https://shop.testpaper.com.my/modules/search-result/RPH%20%26%20RPT%202027?code=DIGI002&amp;keyword=SMK"><span><b>Sekolah Menengah</b><span>KSSM ikut tingkatan yang cikgu ajar</span></span><i aria-hidden="true">→</i></a><a href="https://shop.testpaper.com.my/modules/search-result/RPH%20%26%20RPT%202027?code=DIGI002&amp;keyword=Tingkatan+1"><span><b>KP2027 Tingkatan 1</b><span>Kurikulum Persekolahan 2027</span></span><i aria-hidden="true">→</i></a></div></section></main>
+</main>
 <footer><a href="/megadeals-2026/">Kembali ke Megadeals 2.0</a></footer>
 <a class="ws" id="ws" href="https://wa.me/60124776184?text=Salam%21%20Saya%20nak%20tanya%20tentang%20RPH%20dan%20RPT%202027." target="_blank" rel="noopener" aria-label="WhatsApp Team Testpaper"><img src="/score/assets/megadeals-assets/whatsapp.svg" width="34" height="34" alt=""></a>
-<a class="float" id="float" href="#status"><b>Cari subjek saya</b><span aria-hidden="true">→</span></a>
+<button class="bot" id="askopen" type="button"><img src="/assets/tp-bot.svg" width="64" height="64" alt=""><span>Tanya TP Bot</span></button>
+<a class="float" id="float" href="#status"><b>Cari subjek saya</b><span aria-hidden="true">↓</span></a>
 <script type="module">
 import {fromShop} from '/rph.js';
 import {COVER} from '/catalog.js';
 import {whatsapp,cleanCode} from '/agent.js';
 const $=id=>document.getElementById(id), LIMIT=24;
-const COLOURS={1:['#5b2a86','#eadcf7'],2:['#2458d6','#dce7ff'],3:['#1f7a35','#dcf3dc'],4:['#b34a00','#ffe6cf'],5:['#8a2fb0','#f1e0fa'],6:['#b3234f','#ffdfe8'],Khas:['#0b6570','#d6f0f3']};
-const NAMES={SK:'SK',SMK:'SMK',Khas:'Pendidikan Khas'};
-let rows=[], limit=LIMIT, state='', pick='SK|Tahun 4', busy=false, checked=0;
+// Kategori ikut susunan team. Setiap satu ada pautan sendiri: ?kategori=smk&code=KOD
+const shopLink=(term,keyword)=>'https://shop.testpaper.com.my/modules/search-result/'+encodeURIComponent(term)+'?'+new URLSearchParams({...(keyword?{keyword}:{}),code:agentCode});
+const CATS={
+  sk:['SK','SK',r=>r[0]==='SK'&&!r[8],'#2458d6','#dce7ff',['RPH & RPT 2027','SK']],
+  smk:['SMK','SMK',r=>r[0]==='SMK'&&!r[8],'#1f7a35','#dcf3dc',['RPH & RPT 2027','SMK']],
+  'sk-kp2027':['SK KP2027','SK KP2027',r=>r[0]==='SK'&&r[8],'#5b2a86','#eadcf7',['RPH & RPT KP2027 : SK']],
+  'smk-kp2027':['SMK KP2027','SMK KP2027',r=>r[0]==='SMK'&&r[8],'#b34a00','#ffe6cf',['RPH & RPT KP2027 : SMK']],
+  'khas-sk':['SK KP2027','Pendidikan Khas SK KP2027',r=>r[0]==='Khas'&&r[8]&&r[1].startsWith('Tahun'),'#0b6570','#d6f0f3',['RPH & RPT KP2027','(Pendidikan Khas) SK']],
+  'khas-smk':['SMK KP2027','Pendidikan Khas SMK KP2027',r=>r[0]==='Khas'&&r[8]&&r[1].startsWith('Tingkatan'),'#0b6570','#d6f0f3',['RPH & RPT KP2027','(Pendidikan Khas) SMK']],
+  khas:['Semua','Semua Pendidikan Khas',r=>r[0]==='Khas','#0b6570','#d6f0f3',['RPH & RPT Pendidikan Khas']],
+  peralihan:['Peralihan','Kelas Peralihan',r=>r[0]==='Peralihan','#b3234f','#ffdfe8',['RPH & RPT','Peralihan']],
+  kafa:['KAFA JAKIM','KAFA JAKIM',r=>r[0]==='KAFA','#b3234f','#ffdfe8',['RPH RPT','KAFA JAKIM']],
+  jais:['JAIS','JAIS (KSRA Selangor)',r=>r[0]==='JAIS','#b3234f','#ffdfe8',['RPH','Selangor']]
+};
+const SHELF=[['Arus Perdana',['sk','smk','sk-kp2027','smk-kp2027'],2],['Pendidikan Khas',['khas-sk','khas-smk','khas'],3],['Koleksi lain',['peralihan','kafa','jais'],3]];
+const NAMES={SK:'SK',SMK:'SMK',Khas:'Pendidikan Khas',Peralihan:'Peralihan',KAFA:'KAFA JAKIM',JAIS:'JAIS Selangor'};
+const params=new URLSearchParams(location.search);
+let rows=[], limit=LIMIT, state='', cat=CATS[params.get('kategori')]?params.get('kategori'):'sk', level=params.get('tahap')||'', busy=false, checked=0;
 const make=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
-const key=r=>r[0]+'|'+r[1], number=l=>l.match(/\d+/)[0], colour=k=>{const [g,l]=k.split('|');return COLOURS[g==='Khas'?g:number(l)]||COLOURS[2]};
-const isNew=k=>rows.some(r=>key(r)===k&&r[8]);
-// Butang tahun dibina daripada produk Shop, jadi tahun atau kumpulan baharu muncul sendiri.
+const byLevel=(a,b)=>a.localeCompare(b,'ms',{numeric:true}), RANK={Prasekolah:0,Tahun:1,Tingkatan:2,Kefungsian:3};
+const order=(a,b)=>(RANK[a.split(' ')[0]]??9)-(RANK[b.split(' ')[0]]??9)||byLevel(a,b);
+const levels=k=>[...new Set(rows.filter(CATS[k][2]).map(r=>r[1]))].sort(order);
+// 'Tahun 2, Tahun 3, Tahun 4' -> 'Tahun 2-4'
+const span=l=>{const n=l.map(x=>x.match(/^(Tahun|Tingkatan) (\d)$/)).filter(Boolean);return n.length<l.length||!n.length||new Set(n.map(x=>x[1])).size>1?'':n.length>1?n[0][1]+' '+n[0][2]+'–'+n.at(-1)[2]:n[0][0]};
+function choose(k,l=''){
+  cat=k;level=l;state='';limit=LIMIT;$('q').value='';render();
+  const u=new URL(location.href);u.searchParams.set('kategori',k);l?u.searchParams.set('tahap',l):u.searchParams.delete('tahap');history.replaceState(history.state,'',u);
+}
 function tabs(){
-  const keys=[...new Set(rows.map(key))].sort((a,b)=>a.localeCompare(b,'ms',{numeric:true}));
-  if(!keys.includes(pick)) pick=keys[0];
-  $('rak').replaceChildren(...Object.keys(NAMES).filter(g=>keys.some(k=>k.startsWith(g+'|'))).map(g=>{
-    const mine=keys.filter(k=>k.startsWith(g+'|')), box=make('div',{className:'divider'},...mine.map(k=>{
-      const level=k.split('|')[1], [c,t]=colour(k);
-      const b=make('button',{type:'button',onclick:()=>{pick=k;$('q').value='';limit=LIMIT;render()}},...(g==='Khas'?[make('b',{textContent:level})]:[make('b',{textContent:number(level)}),make('span',{textContent:isNew(k)?'KP2027':level.split(' ')[0]})]));
-      b.dataset.key=k;b.style.setProperty('--c',c);b.style.setProperty('--t',t);b.setAttribute('aria-label',NAMES[g]+' '+level+(isNew(k)?' KP2027':''));return b;
+  $('kategori').replaceChildren(...SHELF.map(([title,keys,n])=>{
+    const box=make('div',{className:n===3?'tiga':''},...keys.map(k=>{
+      const [name,full,test,c,t]=CATS[k], count=rows.filter(test).length, where=n===2?span(levels(k)):'';
+      const b=make('button',{type:'button',onclick:()=>{choose(k);$('fail').scrollIntoView({block:'start'})}},make('b',{textContent:name}),make('small',{textContent:(where?where+' · ':'')+count+' modul'}));
+      b.dataset.key=k;b.style.setProperty('--c',c);b.style.setProperty('--t',t);b.setAttribute('aria-label',full+', '+count+' modul');return b;
     }));
-    box.style.setProperty('--n',mine.length);
-    return make('div',{className:'baris'+(g==='Khas'?' khas':'')},make('b',{textContent:NAMES[g]}),box);
+    box.style.setProperty('--k',n);
+    return make('section',{},make('h2',{textContent:title}),box);
   }));
 }
 function render(){
   const words=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean), query=words.length>0;
-  const text=r=>[r[2],r[1],NAMES[r[0]],r[4],r[8]?'KP2027':''].join(' ').toLowerCase();
-  const pool=rows.filter(r=>query?words.every(w=>text(r).includes(w)):key(r)===pick);
-  const found=pool.filter(r=>!state||r[3]===state).sort((a,b)=>(a[3]==='Pre-Order')-(b[3]==='Pre-Order'));
-  for(const b of document.querySelectorAll('[data-key]')) b.setAttribute('aria-pressed',String(!query&&b.dataset.key===pick));
+  const text=r=>[r[2],r[1],NAMES[r[0]],r[4],r[8]?'KP2027':'',r[9]?'2027':''].join(' ').toLowerCase();
+  const pool=rows.filter(r=>query?words.every(w=>/^\d$/.test(w)?new RegExp('\\b'+w+'\\b').test(text(r)):text(r).includes(w)):CATS[cat][2](r)&&(!level||r[1]===level));
+  const found=pool.filter(r=>!state||r[3]===state).sort((a,b)=>(query?0:order(a[1],b[1]))||(a[3]==='Pre-Order')-(b[3]==='Pre-Order'));
+  for(const b of document.querySelectorAll('[data-key]')) b.setAttribute('aria-pressed',String(!query&&b.dataset.key===cat));
   for(const b of document.querySelectorAll('[data-s]')) b.setAttribute('aria-pressed',String(b.dataset.s===state));
-  const [group,level]=pick.split('|');
-  $('fail').style.setProperty('--c',query?'#17134a':colour(pick)[0]);
-  $('tajuk').textContent=query?'Hasil carian':NAMES[group]+' '+level+(isNew(pick)?' (KP2027)':'');
-  $('count').textContent=found.length+' subjek'+(query||state?'':', '+pool.filter(r=>r[3]==='Tersedia').length+' dah tersedia');
-  $('list').replaceChildren(...found.slice(0,limit).map(([group,level,subject,status,code,slug,price,img])=>{
-    const small=make('small',{},make('i',{className:status==='Tersedia'?'':'pre',textContent:status}),' · '+price+(query?' · '+(group==='Khas'?'Khas ':'')+level:''));
+  const [,full,,c,t,link]=CATS[cat], choice=levels(cat);
+  $('fail').style.setProperty('--c',query?'#17134a':c);$('fail').style.setProperty('--t',t);
+  $('tajuk').textContent=query?'Hasil carian':full+(level?' '+level:'');
+  $('count').textContent=found.length+' modul'+(query||state?'':', '+pool.filter(r=>r[3]==='Tersedia').length+' dah tersedia');
+  $('tahap').hidden=query||choice.length<2;
+  $('tahap').replaceChildren(...['',...choice].map(l=>{const b=make('button',{type:'button',textContent:l||'Semua',onclick:()=>{const x=$('tahap').scrollLeft;choose(cat,l);$('tahap').scrollLeft=x}});b.setAttribute('aria-pressed',String(l===level));return b}));
+  // Penapis status hanya berguna jika kategori ini ada pre-order.
+  document.querySelector('.tapis').hidden=!state&&!pool.some(r=>r[3]==='Pre-Order');
+  $('shop').hidden=query;$('shop').href=shopLink(...link);
+  $('list').replaceChildren(...found.slice(0,limit).map(([group,lv,subject,status,code,slug,price,img])=>{
+    const small=make('small',{},make('i',{className:status==='Tersedia'?'':'pre',textContent:status}),' · '+price+(query||(!level&&choice.length>1)?' · '+(query&&group!=='SK'&&group!=='SMK'&&group!==lv?NAMES[group]+' ':'')+lv:''));
     const art=make('img',{loading:'lazy',decoding:'async',width:52,height:72,alt:'',src:'/t/'+img+'.webp'});
     art.onerror=()=>{art.onerror=null;art.src=COVER+img};
     const row=make('a',{className:'row',href:'https://shop.testpaper.com.my/modules/'+code+'/details/'+slug+'?code='+encodeURIComponent(agentCode)},art,make('b',{textContent:subject}),small,make('span',{className:'pergi',textContent:'Lihat'}));
-    row.setAttribute('aria-label','Lihat '+subject+' '+level+', '+status);return row;
+    row.setAttribute('aria-label','Lihat '+subject+' '+lv+', '+status);return row;
   }));
-  if(!found.length) $('list').append(make('p',{className:'kosongnya',textContent:query?'Tiada padanan. Cuba ejaan lain, atau tekan tahun di atas.':'Tiada subjek dengan status ini buat masa sekarang.'}));
+  if(!found.length) $('list').append(make('p',{className:'kosongnya',textContent:query?'Tiada padanan. Cuba ejaan lain, atau pilih kategori di atas.':'Tiada subjek dengan status ini buat masa sekarang.'}));
   $('more').hidden=limit>=found.length;
-  $('nAda').textContent=rows.filter(r=>r[3]==='Tersedia').length;$('nPre').textContent=rows.filter(r=>r[3]==='Pre-Order').length;
+  $('nAda').textContent=rows.filter(r=>r[9]&&r[3]==='Tersedia').length;$('nPre').textContent=rows.filter(r=>r[9]&&r[3]==='Pre-Order').length;
 }
-function show(list){if(!list.length||JSON.stringify(list)===JSON.stringify(rows))return;rows=list;tabs();render();document.body.classList.add('siap')}
-$('q').addEventListener('input',()=>{limit=LIMIT;if(rows.length)render()});
+function show(list){if(!list.length||JSON.stringify(list)===JSON.stringify(rows))return;rows=list;if(level&&!levels(cat).includes(level))level='';tabs();render();document.body.classList.add('siap')}
+$('q').addEventListener('input',()=>{limit=LIMIT;state='';if(rows.length)render()});
 for(const b of document.querySelectorAll('[data-s]')) b.onclick=()=>{state=b.dataset.s;limit=LIMIT;if(rows.length)render()};
 $('more').onclick=()=>{limit+=LIMIT;render()};
-new IntersectionObserver(([e])=>{$('float').firstElementChild.textContent=e.isIntersecting?'Tukar tahun atau subjek':'Cari subjek saya';$('float').lastElementChild.textContent=e.isIntersecting?'↑':'→'},{rootMargin:'-40% 0px -40% 0px'}).observe($('fail'));
+// Butang bawah: 'Cari subjek saya' di hero, hilang semasa kategori kelihatan, kemudian 'Tukar kategori'.
+new IntersectionObserver(([e])=>{const atas=e.boundingClientRect.top>0;$('float').classList.toggle('sorok',e.isIntersecting);if(e.isIntersecting)return;$('float').href=atas?'#status':'#kategori';$('float').firstElementChild.textContent=atas?'Cari subjek saya':'Tukar kategori';$('float').lastElementChild.textContent=atas?'↓':'↑'},{rootMargin:'-60px 0px -120px 0px'}).observe($('kategori'));
 updateLinks();
 // WhatsApp: ke nombor agent jika kodnya dikenali, jika tidak ke Team Testpaper. Kod agent sentiasa ada dalam mesej.
-function setWhatsApp(agents){const w=whatsapp(cleanCode(agentCode),agents,'Saya nak tanya tentang RPH & RPT 2027.');$('ws').href=w.href;$('ws').setAttribute('aria-label',w.label)}
+function setWhatsApp(agents){const w=whatsapp(cleanCode(agentCode),agents,'Saya nak tanya tentang RPH & RPT.');$('ws').href=w.href;$('ws').setAttribute('aria-label',w.label)}
 setWhatsApp({});
-fetch('/data/agents.json').then(r=>r.ok?r.json():{}).then(setWhatsApp).catch(()=>{});
+let agents={};
+fetch('/data/agents.json').then(r=>r.ok?r.json():{}).then(a=>setWhatsApp(agents=a)).catch(()=>{});
+// TP Bot dimuat bila ditekan sahaja, supaya page kekal laju. Jika bot tutup atau gagal, terus ke WhatsApp.
+async function openBot(){
+  const b=$('askopen');if(b.getAttribute('aria-busy')==='true')return;
+  b.setAttribute('aria-busy','true');
+  try{
+    const {startBot}=await import('/rph-bot.js'), code=cleanCode(agentCode);
+    if(!await startBot({code,contact:(about,topic)=>whatsapp(code,agents,about,topic)}))throw Error('TP Bot tutup');
+    if(!document.getElementById('ask').open)b.click();
+  }catch{b.hidden=true;location.href=$('ws').href}
+  finally{b.removeAttribute('aria-busy')}
+}
+$('askopen').onclick=openBot;
+if(history.state?.ask)openBot();
+// Offer hilang sendiri bila tamat: 10 Januari 2027, 10 malam. Sama seperti di page utama.
+(function kira(){
+  const m=Math.ceil((Date.parse('2027-01-10T22:00:00+08:00')-Date.now())/60000);
+  $('offer').hidden=m<=0;if(m<=0)return;
+  const d=Math.floor(m/1440), j=Math.floor(m/60)%24;
+  $('tinggal').textContent=d?d+' hari '+j+' jam':j?j+' jam '+m%60+' minit':m+' minit';
+  setTimeout(kira,30000);
+})();
 // Papar senarai simpanan dahulu supaya laju, kemudian ganti dengan data terkini terus dari Shop.
 async function refresh(){
   if(busy||document.hidden||Date.now()-checked<300000)return;
