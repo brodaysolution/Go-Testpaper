@@ -26,7 +26,8 @@ export const withCode = (href, code) => href.startsWith(`https://${PAGE}/`) ? `$
 // topic: 'teknikal' (Admin Testpaper), 'lain' (Team Testpaper), selain itu produk. Kod agent sentiasa ada dalam mesej.
 export function whatsapp(code, agents, about = '', topic = '') {
   const phone = !['teknikal', 'lain'].includes(topic) && Object.hasOwn(agents, code) ? agents[code] : '';
-  const who = phone ? 'Agent Testpaper' : topic === 'teknikal' ? 'Admin Testpaper' : 'Team Testpaper';
+  // Pelanggan hanya nampak "Team Testpaper", walaupun mesej pergi ke nombor agent.
+  const who = topic === 'teknikal' ? 'Admin Testpaper' : 'Team Testpaper';
   const lines = [`Salam${phone ? '' : ' ' + who}! 👋 Saya dari page ${PAGE}.`, about || 'Saya ada pertanyaan.'];
   lines.push(`(Kod agent: ${code || DEFAULT_CODE})`);
   return { label: 'WhatsApp ' + who, agent: Boolean(phone), href: `https://wa.me/${phone || ADMIN}?text=${encodeURIComponent(lines.join('\n'))}` };

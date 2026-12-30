@@ -33,7 +33,7 @@ test('hal teknikal dan hal lain ke Testpaper walaupun ada agent', () => {
     assert.equal(w.label, 'WhatsApp ' + who);
     assert.match(text(w.href), new RegExp(`Salam ${who}[^]*Kod agent: ABCD1234`));
   }
-  assert.equal(whatsapp('ABCD1234', list, '', 'produk').label, 'WhatsApp Agent Testpaper');
+  assert.equal(whatsapp('ABCD1234', list, '', 'produk').label, 'WhatsApp Team Testpaper');
   assert.equal(whatsapp('', list, '', 'produk').label, 'WhatsApp Team Testpaper');
 });
 
