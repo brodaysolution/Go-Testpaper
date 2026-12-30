@@ -90,6 +90,10 @@ test('Ujian Diagnostik digandingkan dengan Mega Deals, dan RPH tak ditunjuk kepa
   const go = (text, codes = ['TP1'], page = '') => pick(codes, [], list, [{ role: 'user', content: text }], page);
   assert.deepEqual(go('anak lemah matematik'), { codes: ['TP1', 'TP2'], points: ['Untuk latihan setahun: set Topikal 360° Mega Deals, 9 subjek termasuk Matematik'] });
   assert.deepEqual(go('bajet rm15 je').codes, ['TP1']);
+  const find = query => pick([], [], list, [{ role: 'user', content: 'nak latihan' }], '', [{ query }]).codes;
+  assert.deepEqual(find('sains tahun 4 latihan'), ['TP2']);
+  assert.deepEqual(find('sains tahun 5 latihan'), []);
+  assert.deepEqual(find('sejarah tahun 4 uasa'), []);
   assert.deepEqual(go('nak latihan', ['TP3']).codes, []);
   assert.deepEqual(go('saya cikgu', ['TP3']).codes, ['TP3']);
   assert.deepEqual(go('sains tahun 3', ['TP3'], 'rph').codes, ['TP3']);

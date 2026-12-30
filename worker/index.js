@@ -100,17 +100,21 @@ const said = m => typeof m.content === 'string' ? m.content : m.content.find(b =
 
 // Peraturan tetap, supaya tak bergantung pada ingatan AI:
 // 1. RPH hanya untuk cikgu atau bila diminta. 2. Ujian Diagnostik digandingkan sekali dengan set Mega Deals tahap yang sama.
-export function pick(codes, points, list, messages, page) {
+// Tiada ujian diagnostik untuk subjek itu: carian latihan biasa pun dapat set Mega Deals.
+const PLAIN = /^(bahasa melayu|bahasa inggeris|matematik|sains|sejarah) (tahun|tingkatan) ([1-6])(?: latihan)?$/i;
+const title = s => s.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase());
+export function pick(codes, points, list, messages, page, searches = []) {
   const byCode = new Map(list.map(p => [p.code, p])), users = messages.filter(m => m.role === 'user').map(said).join(' ');
   if (page !== 'rph' && !/\brp[htm]\b|\bcikgu\b|\bguru\b|teacher|mengajar/i.test(users)) codes = codes.filter(c => !/\brp[ht]\b/i.test(byCode.get(c)?.name || ''));
-  const test = codes.map(c => byCode.get(c)).find(p => /diagnostik/i.test(p?.name || ''));
+  const q = !codes.length && page !== 'rph' && searches.map(s => String(s?.query || '').trim().match(PLAIN)).find(Boolean);
+  const test = q ? { levels: [title(`${q[2]} ${q[3]}`)], subjects: [title(q[1])] } : codes.map(c => byCode.get(c)).find(p => /diagnostik/i.test(p?.name || ''));
   const deal = test && list.find(p => /mega deals/i.test(p.name) && p.levels.some(l => test.levels.includes(l)));
   if (!deal || codes.includes(deal.code) || displayed(messages).includes(deal.code) || /bajet|budget|murah|topik|percuma/i.test(users)) return { codes, points };
   const subject = test.subjects.length === 1 ? test.subjects[0] : '';
-  if (/islam|arab|jawi/i.test(subject)) return { codes, points };
+  if (/islam|arab|jawi/i.test(subject) || (subject === 'Sejarah' && /^Tahun [123]$/.test(test.levels[0]))) return { codes, points };
   const n = deal.name.match(/\((\d+) Subjek\)/i)?.[1];
   const point = `Untuk latihan setahun: set Topikal 360° Mega Deals${n ? `, ${n} subjek` : ''}${subject ? ` termasuk ${subject}` : ''}`;
-  return { codes: [test.code, deal.code, ...codes.filter(c => c !== test.code)].slice(0, 3), points: [...points.filter(t => !/360|mega ?deals/i.test(t)).slice(0, 2), point] };
+  return { codes: [test.code, deal.code, ...codes.filter(c => c !== test.code)].filter(Boolean).slice(0, 3), points: [...points.filter(t => !/360|mega ?deals/i.test(t)).slice(0, 2), point] };
 }
 
 async function readBrief(env) {
@@ -148,7 +152,7 @@ async function ask(env, messages, page) {
   const last = said(messages.at(-1));
   const stray = out.link === 'office' && !/pejabat|office|ofis|alamat|lokasi|maps?\b|datang|kat mana|di mana|cawangan|cheras/i.test(last);
   const [title, href] = (!stray && out.link !== page && Object.hasOwn(LINKS, out.link) && LINKS[out.link]) || [];
-  const chosen = pick([...new Set(out.codes)].filter(c => known.has(c)).slice(0, 3), texts(out.points, 3), [...list, ...rphs], messages, page);
+  const chosen = pick([...new Set(out.codes)].filter(c => known.has(c)).slice(0, 3), texts(out.points, 3), [...list, ...rphs], messages, page, out.searches);
   return {
     reply: calm(out.reply),
     points: chosen.points,
