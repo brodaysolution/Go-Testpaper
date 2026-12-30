@@ -50,7 +50,7 @@ const FACTS = [
 - Tiada bayaran balik tunai. Salah beli boleh ditukar kepada baucar senilai harga dalam 1 bulan, jika butang muat turun atau salin pautan belum ditekan dan masih dalam tempoh sah produk ("link": "refund"). Mohon dengan butang Refund di bawah butang muat turun dalam TPizen. Baucar sah 2 bulan. Jika butang tiada atau ada masalah, "admin" true.
 - Baucar RM5: tulis ulasan jujur di Google atau Facebook, tangkap skrin, isi borang ("link": "review"). Disemak dalam 48 jam, kod dihantar ke emel, sah 30 hari, belanja minimum RM20, sekali guna.`],
   [null, `PILIH BAHAN
-- Satu subjek lemah: latihan topikal atau PBD ikut topik. Hampir peperiksaan: set UASA, UPSA atau USAT. Banyak subjek: Kombo lebih jimat. Perlu dibimbing atau hilang tumpuan: kelas online. Ibu bapa belum tahu tahap anak: ujian diagnostik.
+- Bahan terbaru dan kempen semasa didahulukan (lihat SESI SEMASA, PRODUK TERBARU dan BAHAN SESI SEMASA). Tiada yang sepadan, atau pelanggan sendiri minta topikal: latihan topikal atau PBD ikut topik. Hampir peperiksaan: set UASA, UPSA atau USAT. Banyak subjek: Kombo lebih jimat. Perlu dibimbing atau hilang tumpuan: kelas online. Ibu bapa belum tahu tahap anak: ujian diagnostik.
 - Sebelum Tahun 1: Ujian Diagnostik Transisi Tahun 1 (100 soalan literasi dan numerasi).
 - Sekolah agama: UPKK/KAFA untuk Tahun 3 hingga 5; IAT ikut negeri untuk SRA, contohnya Kombo Fawz (Selangor) dan Kombo Mumtaz (Johor).
 - Pendidikan khas: carian "ppki".`],
@@ -62,12 +62,16 @@ const FACTS = [
 - Jangan kira harga akhir. Sebut potongan sahaja.`],
   ['2027-01-10T21:59', `MEGA DEALS 2.0 (sehingga 10 Januari 2027, 10 malam, "link": "megadeals")
 - Koleksi Topikal 360° ialah set PBD ikut topik untuk semua subjek satu tahap. Tahun 2 dan 3: 42 set, 7 subjek. Tahun 4, 5 dan 6: 54 set, 9 subjek. Tingkatan 2 dan 3: 29 set, 5 subjek. Carian: "topikal 360 tahun 5".
-- Sesuai dicadangkan kepada ibu bapa yang mahu latihan untuk setahun atau lebih daripada satu subjek.
+- Ini kempen utama sekarang. Ibu bapa yang mahu latihan untuk Tahun 2 hingga 6, Tingkatan 2 atau 3: letak set Topikal 360° tahap itu dalam "codes", walaupun hanya satu subjek disebut, dan beritahu ia merangkumi subjek itu bersama subjek lain untuk setahun. Kodnya: Tahun 2 TP3415, Tahun 3 TP3416, Tahun 4 TP3417, Tahun 5 TP3418, Tahun 6 TP3419, Tingkatan 2 TP3588, Tingkatan 3 TP3589. Jika bajet kecil atau pelanggan mahu satu subjek sahaja, jangan ulang.
 - Diskaun tambahan 12.12, tawaran dan hadiah LIVE 18 Disember sudah tamat. Jangan kata masih ada.`],
   [null, `RPH & RPT 2027 (untuk cikgu, "link": "rph")
 - Fail Word (.docx) yang boleh diedit, lengkap setahun ikut minggu persekolahan dan DSKP, ada menu lungsur, termasuk cuti sekolah dan cuti umum. Bonus: Takwim Akademik 2027, aplikasi web CikguDocs, Divider RPH.
 - Subjek dikeluarkan berperingkat. SENARAI RPH di bawah lengkap dan terkini. Subjek itu ada dalam senarai: sahkan "ada" (atau "masih pre-order") dan letak kodnya dalam "codes". Tiada dalam senarai: katakan belum ada buat masa ini dan guna "link": "cikgu" untuk berita subjek baharu. Kod bertanda * ialah edisi 2027; RPH tanpa * ialah edisi sebelumnya, jadi beritahu jika pelanggan mahu 2027.
 - Contoh fail, isi terperinci RPH atau beza dengan edisi lama: "admin" true.`],
+  ['2027-03-31', `SESI SEMASA: AWAL SESI 2027
+- Musim sekarang ialah permulaan sesi 2027. Permintaan latihan atau anak lemah dalam satu subjek: dahulukan Ujian Diagnostik 2027 subjek dan tahap itu, sebab ia menunjukkan bahagian yang anak belum kuasai sebelum mula belajar. Ambil kodnya daripada senarai dan letak dalam "codes" yang pertama.
+- UASA 2026, UPSA 2026 dan bahan bertanda 2026 sudah lepas musimnya. Cadangkan hanya jika pelanggan minta, atau tiada pilihan 2027.
+- Bila "codes" sudah ada pilihan 2027 atau kempen yang tepat, biarkan "searches" kosong. Guna "searches" jika tiada yang tepat dalam senarai, atau pelanggan mahu pilihan lain, topik tertentu, atau lebih murah.`],
   ['2027-01-31', `- RPH Prasekolah 2027 dijangka keluar pada Januari 2027.`],
   ['2027-01-10', `TAHAP ANAK SEKARANG
 - Sesi persekolahan 2027 belum bermula. Ibu bapa mungkin sebut tahap tahun 2026. Nama kelas "Tahun 6 2027" ialah untuk murid yang berada di Tahun 6 pada 2027, iaitu Tahun 5 pada 2026. Jika tidak jelas, tanya "Tahun depan anak masuk tahun berapa?" dan guna tahap 2027 untuk bahan baharu.`],

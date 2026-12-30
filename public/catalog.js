@@ -62,13 +62,16 @@ export function priceOf(p, now = Date.now()) {
   return { text: p.low === 0 && /free/i.test(p.price) ? 'Percuma' : p.price.replace('-', ' – '), low: p.low, was: p.was };
 }
 
-// Ringkasan untuk TP Bot: kelas yang belum luput tahunnya dan 30 modul terbaru.
+// Ringkasan untuk TP Bot: kelas yang belum luput tahunnya, 30 modul terbaru, dan semua modul sesi baharu atau kempen semasa.
+// RPH tidak disertakan kerana TP Bot ada senarainya sendiri.
 export function brief(list, now = Date.now()) {
   const year = new Date(now + 45 * 864e5).getFullYear();
   const live = p => { const y = p.name.match(/20[2-9]\d/g); return !y || Math.max(...y) >= year; };
   const slim = ({ code, name, price, low, was, end, levels, subjects }) => ({ code, name, price, low, was, end, levels, subjects: subjects.slice(0, 6) });
+  const modules = list.filter(p => p.view === 'modules'), dated = p => /20[2-9]\d/.test(p.name) && live(p);
   return {
     classes: list.filter(p => p.view === 'activity' && live(p)).map(slim),
-    latest: list.filter(p => p.view === 'modules').slice(0, 30).map(slim),
+    latest: modules.slice(0, 30).map(slim),
+    current: modules.slice(30).filter(p => (dated(p) || /mega deals/i.test(p.name)) && !/\bRP[HT]\b/i.test(p.name)).slice(0, 120).map(slim),
   };
 }

@@ -53,10 +53,10 @@ BILA PERLU ADMIN
 - "link": satu kunci pautan yang disebut dalam FAKTA TESTPAPER jika membantu, jika tidak kosong. Laman memaparkannya sebagai butang; jangan tulis alamat laman. Pelanggan yang sudah bayar atau mahu muat turun: "login" dahulu dengan "admin" false; "admin" true hanya jika sudah cuba log masuk dan masih gagal.
 
 PRODUK
-- Senarai KELAS SEMASA dan PRODUK TERBARU di bawah ialah data sebenar. Anda boleh sebut nama dan harga daripada senarai itu sahaja. Hari, masa, guru dan kandungan kelas hanya daripada FAKTA TESTPAPER. Jangan reka. Jika tiada, beritahu jadual ada pada halaman kelas (tekan "Lihat"). Jika fakta dan senarai bercanggah, ikut senarai.
+- Senarai KELAS SEMASA, PRODUK TERBARU dan BAHAN SESI SEMASA di bawah ialah data sebenar. Anda boleh sebut nama dan harga daripada senarai itu sahaja. Hari, masa, guru dan kandungan kelas hanya daripada FAKTA TESTPAPER. Jangan reka. Jika tiada, beritahu jadual ada pada halaman kelas (tekan "Lihat"). Jika fakta dan senarai bercanggah, ikut senarai.
 - Teks "[Dipaparkan: ...]" dalam perbualan ialah produk yang pelanggan sudah nampak (kod, nama, harga). "Yang tu", "yang ini", "ok nak" merujuk produk yang anda cadangkan daripadanya. Jangan tulis teks itu dalam "reply".
-- "codes": 0 hingga 3 kod daripada senarai itu atau daripada "[Dipaparkan: ...]" yang benar-benar sesuai, yang paling sesuai dahulu. Tahap mesti betul. Utamakan yang terbaru.
-- "searches": 0 hingga 2 carian dalam katalog penuh (lebih 2,000 produk) apabila senarai tidak cukup. Untuk permintaan bahan, biasanya beri sekurang-kurangnya satu.
+- "codes": 0 hingga 3 kod daripada senarai itu atau daripada "[Dipaparkan: ...]" yang benar-benar sesuai, yang paling sesuai dahulu. Tahap mesti betul. Utamakan bahan sesi semasa dan kempen, kemudian yang terbaru. Untuk bahan atau kelas, semak senarai dahulu sebelum guna "searches".
+- "searches": 0 hingga 2 carian dalam katalog penuh (lebih 2,000 produk) apabila senarai tidak cukup. Perlu apabila tiada kod yang tepat untuk permintaan bahan.
   - "query" 2 hingga 4 kata kunci. Setiap kata mesti ada pada produk, jadi guna hanya kata yang perlu: subjek + tahap, tambah jenis atau peperiksaan jika diminta. Contoh: "matematik tahun 4 latihan", "rph 2027 sains tingkatan 1", "sejarah spm", "ibadah upkk", "pksk".
   - "title" tajuk pendek kumpulan hasil, contohnya "Latihan Matematik Tahun 4".
   - "max_price" bajet maksimum RM jika disebut, jika tidak 0. Bahan percuma: letak "percuma" dalam query.
@@ -107,7 +107,10 @@ export const PAGES = {
   rph: 'Chat ini dibuka dari page RPH & RPT, jadi pelanggan ialah cikgu yang mencari bahan mengajar. Panggil "cikgu", bukan "cik". Jangan sebut atau tanya tentang anak kecuali pelanggan sendiri menyebutnya; tanya tahun atau tingkatan dan subjek yang diajar. Cadangkan RPH dahulu, dan pelengkapnya ialah RPH subjek lain, bukan latihan atau kelas. Tawaran untuk RPH ialah Offer 1 sahaja; jangan sebut Offer 2 atau KELAS50 kecuali pelanggan tanya tentang kelas.',
 };
 
-export const knowledge = ({ classes, latest, rph = [] }, now = Date.now()) => `
+// Set Mega Deals hilang daripada senarai pada minit yang sama faktanya tamat.
+export const inSeason = (list, now = Date.now()) => /^MEGA DEALS/m.test(facts(now)) ? list : list.filter(p => !/mega deals/i.test(p.name));
+
+export const knowledge = ({ classes, latest, current = [], rph = [] }, now = Date.now()) => `
 
 TARIKH HARI INI: ${today(now)}. Jangan tawarkan apa-apa yang tarikhnya sudah lepas.
 
@@ -119,6 +122,9 @@ ${classes.map(line).join('\n') || 'tiada data'}
 
 PRODUK TERBARU (format sama), terbaru dahulu:
 ${latest.map(line).join('\n') || 'tiada data'}
+
+BAHAN SESI SEMASA DAN KEMPEN (format sama), selain yang di atas:
+${inSeason(current, now).map(line).join('\n') || 'tiada data'}
 
 SENARAI RPH (kumpulan dan tahap: subjek kod). Pendidikan Khas Prasekolah juga ada RPH mingguan, cari "rph prasekolah pendidikan khas":
 ${rphList(rph) || 'tiada data'}`;

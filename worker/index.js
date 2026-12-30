@@ -1,7 +1,7 @@
 // POST /api/ask: TP Bot jawab soalan pelanggan dan pulangkan kod produk atau carian.
 // Produk sebenar dilukis oleh browser daripada katalog, jadi AI tak boleh reka produk.
 import Anthropic from '@anthropic-ai/sdk';
-import { SYSTEM, SCHEMA, TOPICS, PAGES, knowledge } from './prompt.js';
+import { SYSTEM, SCHEMA, TOPICS, PAGES, knowledge, inSeason } from './prompt.js';
 import { LINKS } from './facts.js';
 export { News } from './news.js';
 
@@ -106,7 +106,7 @@ async function readBrief(env) {
 }
 
 async function ask(env, messages, page) {
-  const brief = await readBrief(env), known = new Set([...[...brief.classes, ...brief.latest].map(p => p.code), ...brief.rph.map(r => r[4])]);
+  const brief = await readBrief(env), known = new Set([...[...brief.classes, ...brief.latest, ...inSeason(brief.current || [])].map(p => p.code), ...brief.rph.map(r => r[4])]);
   for (const c of displayed(messages)) known.add(c);
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL || undefined, timeout: 30_000, maxRetries: 1 });
   // Haiku tiada fallback di pihak server.

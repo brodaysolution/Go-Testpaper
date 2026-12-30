@@ -46,6 +46,14 @@ test('pengetahuan TP Bot: hanya kelas semasa, harga ikut tarikh promosi', () => 
   assert.match(text, /AL3 \| Kelas 2027 \| RM60\.00/);
   assert.match(text, /TP1/);
 });
+test('TP Bot nampak semua bahan sesi semasa dan kempen, bukan 30 terbaru sahaja', () => {
+  const m = (code, name) => ({ code, name, view: 'modules', price: 'RM15.00', low: 15, was: 0, end: null, levels: ['Tahun 4'], subjects: [] });
+  const b = brief([...Array.from({ length: 30 }, (_, i) => m('TP' + i, 'Modul')), m('TP100', 'Matematik Tahun 4 : Ujian Diagnostik 2027'), m('TP101', 'Sains : UASA 2026'), m('TP102', 'Tahun 4 : Topikal 360° Mega Deals 2026'), m('TP103', 'RPH 2027 : Sains'), m('TP104', 'Modul lama')], Date.parse('2026-12-30'));
+  assert.deepEqual(b.current.map(p => p.code), ['TP100', 'TP102']);
+  assert.match(knowledge(b, Date.parse('2027-01-10T13:59:59Z')), /TP102 \|/);
+  assert.doesNotMatch(knowledge(b, Date.parse('2027-01-10T14:00:00Z')), /TP102 \|/);
+  assert.match(knowledge(b, Date.parse('2027-01-10T14:00:00Z')), /TP100 \|/);
+});
 test('fakta yang tamat tarikh tak lagi diberi kepada AI', () => {
   const at = d => knowledge({ classes: [], latest: [] }, Date.parse(d));
   assert.match(at('2026-12-23T04:00:00Z'), /MEGA DEALS 2\.0/);
