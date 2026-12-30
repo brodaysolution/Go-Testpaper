@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fbfdff"><title>RPH &amp; RPT Edisi 2027 | Megadeals 2.0 Testpaper</title>
 <link rel="preload" href="/score/assets/megadeals-assets/manrope-81401990.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/data/rph.json?v=2" as="fetch" crossorigin><link rel="modulepreload" href="/rph.js?v=2"><link rel="modulepreload" href="/catalog.js"><link rel="modulepreload" href="/agent.js">
+<link rel="preload" href="/data/rph.json?v=3" as="fetch" crossorigin><link rel="modulepreload" href="/rph.js?v=3"><link rel="modulepreload" href="/catalog.js"><link rel="modulepreload" href="/agent.js">
 <style>
 @font-face{font-family:Manrope;src:url('/score/assets/megadeals-assets/manrope-81401990.woff2');font-weight:200 800;font-display:swap}
 :root{--ink:#17134a;--soft:#55527a;--green:#1f7a35;--leaf:#62bf63;--sun:#ffd23f;--sky:#e9f1ff;--line:#d5daee;--c:#2458d6;--pad:clamp(16px,4vw,40px)}
@@ -62,7 +62,7 @@ footer{text-align:center;padding:26px 16px calc(110px + env(safe-area-inset-bott
 .siap #list{min-height:0}
 
 /* kategori di atas sekali */
-.kategori{display:grid;gap:12px;scroll-margin-top:12px;min-height:372px}.kategori h2{font-size:1.02rem;letter-spacing:-.01em;margin-bottom:7px}
+.kategori{display:grid;gap:12px;scroll-margin-top:12px;min-height:472px}.kategori h2{font-size:1.02rem;letter-spacing:-.01em;margin-bottom:7px}
 .kategori div{display:grid;gap:8px;grid-template-columns:repeat(var(--k),minmax(0,1fr))}
 .kategori button{font:inherit;cursor:pointer;text-align:left;color:var(--ink);background:var(--t);border:2px solid transparent;border-radius:14px;padding:9px 12px 10px;min-height:62px;line-height:1.2;transition:transform .12s}
 .kategori button:active{transform:scale(.97)}.kategori b{display:block;font-size:1.12rem;font-weight:800;letter-spacing:-.02em}.kategori small{font-size:.82rem;font-weight:700;color:var(--ink)}
@@ -71,7 +71,7 @@ footer{text-align:center;padding:26px 16px calc(110px + env(safe-area-inset-bott
 #status{padding-top:16px}#status>h2{margin-top:26px}#status .cari{margin:14px 0 16px}.fail{margin-top:22px;scroll-margin-top:12px}
 .tahap{display:flex;gap:7px;overflow-x:auto;padding:13px 14px 3px;scrollbar-width:none}.tahap::-webkit-scrollbar{display:none}
 .tahap button{flex:none;font:700 .95rem Manrope,Arial;cursor:pointer;min-height:44px;padding:6px 14px;border-radius:12px;border:0;background:var(--t);color:var(--ink)}.tahap button[aria-pressed=true]{background:var(--c);color:#fff}
-@media(min-width:760px){.kategori{grid-template-columns:4fr 3fr 3fr;gap:18px;min-height:0}.kategori section:first-child div{--k:2!important}.kategori .tiga{--k:1!important}.kategori .tiga button{display:flex;justify-content:space-between;align-items:center;min-height:42px;padding-block:6px}.kategori section:first-child button{min-height:69px}}
+@media(min-width:760px){.kategori{grid-template-columns:1fr 1fr;gap:18px 22px;min-height:0}.kategori section:nth-child(2) .tiga{--k:1!important}.kategori section:nth-child(2) button{display:flex;justify-content:space-between;align-items:center;min-height:42px;padding-block:6px}.kategori section:first-child button{min-height:69px}}
 .float{transition:transform .12s,box-shadow .12s,opacity .2s}.float.sorok{opacity:0;pointer-events:none;visibility:hidden}
 @media(max-width:350px){.kategori small{white-space:normal}.kategori .tiga b{white-space:normal}}
 /* offer */
@@ -162,7 +162,7 @@ function updateLinks(){
 <button class="bot" id="askopen" type="button"><img src="/assets/tp-bot.svg" width="64" height="64" alt=""><span>Tanya TP Bot</span></button>
 <a class="float" id="float" href="#status"><b>Cari subjek saya</b><span aria-hidden="true">↓</span></a>
 <script type="module">
-import {fromShop} from '/rph.js?v=2';
+import {fromShop} from '/rph.js?v=3';
 import {COVER} from '/catalog.js';
 import {whatsapp,cleanCode} from '/agent.js';
 const $=id=>document.getElementById(id), LIMIT=24;
@@ -175,12 +175,14 @@ const CATS={
   'khas-sk':['SK KP2027','Pendidikan Khas SK KP2027',r=>r[0]==='Khas'&&r[8]&&r[1].startsWith('Tahun'),'#0b6570','#d6f0f3'],
   'khas-smk':['SMK KP2027','Pendidikan Khas SMK KP2027',r=>r[0]==='Khas'&&r[8]&&r[1].startsWith('Tingkatan'),'#0b6570','#d6f0f3'],
   khas:['Semua','Semua Pendidikan Khas',r=>r[0]==='Khas','#0b6570','#d6f0f3'],
+  prasekolah:['Prasekolah','RPH Prasekolah',r=>r[0]==='Pra','#7a4d00','#fff0bf'],
+  'prasekolah-ppki':['Prasekolah PPKI','RPH Prasekolah PPKI',r=>r[0]==='Khas'&&r[1]==='Prasekolah','#7a4d00','#fff0bf'],
   peralihan:['Peralihan','Kelas Peralihan',r=>r[0]==='Peralihan','#b3234f','#ffdfe8'],
   kafa:['KAFA JAKIM','KAFA JAKIM',r=>r[0]==='KAFA','#b3234f','#ffdfe8'],
   jais:['JAIS','JAIS (KSRA Selangor)',r=>r[0]==='JAIS','#b3234f','#ffdfe8']
 };
-const SHELF=[['Arus Perdana',['sk','smk','sk-kp2027','smk-kp2027'],2],['Pendidikan Khas',['khas-sk','khas-smk','khas'],3],['Koleksi lain',['peralihan','kafa','jais'],3]];
-const NAMES={SK:'SK',SMK:'SMK',Khas:'Pendidikan Khas',Peralihan:'Peralihan',KAFA:'KAFA JAKIM',JAIS:'JAIS Selangor'};
+const SHELF=[['Arus Perdana',['sk','smk','sk-kp2027','smk-kp2027'],2],['Pendidikan Khas',['khas-sk','khas-smk','khas'],3],['Prasekolah',['prasekolah','prasekolah-ppki'],2],['Koleksi lain',['peralihan','kafa','jais'],3]];
+const NAMES={Pra:'Prasekolah',SK:'SK',SMK:'SMK',Khas:'Pendidikan Khas',Peralihan:'Peralihan',KAFA:'KAFA JAKIM',JAIS:'JAIS Selangor'};
 const params=new URLSearchParams(location.search);
 let rows=[], limit=LIMIT, state='', cat=CATS[params.get('kategori')]?params.get('kategori'):'sk', level=params.get('tahap')||'', busy=false, checked=0;
 const make=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
@@ -206,7 +208,7 @@ function tabs(){
 }
 function render(){
   const words=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean), query=words.length>0;
-  const text=r=>[r[2],r[1],NAMES[r[0]],r[4],r[8]?'KP2027':'',r[9]?'2027':''].join(' ').toLowerCase();
+  const text=r=>['rph rpt',r[0]==='Khas'?'ppki':'',r[2],r[1],NAMES[r[0]],r[4],r[8]?'KP2027':'',r[9]?'2027':''].join(' ').toLowerCase();
   const pool=rows.filter(r=>query?words.every(w=>/^\d$/.test(w)?new RegExp('\\b'+w+'\\b').test(text(r)):text(r).includes(w)):CATS[cat][2](r)&&(!level||r[1]===level));
   const found=pool.filter(r=>!state||r[3]===state).sort((a,b)=>(query?0:order(a[1],b[1]))||(a[3]==='Pre-Order')-(b[3]==='Pre-Order'));
   for(const b of document.querySelectorAll('[data-key]')) b.setAttribute('aria-pressed',String(!query&&b.dataset.key===cat));
@@ -220,7 +222,7 @@ function render(){
   // Penapis status hanya berguna jika kategori ini ada pre-order.
   document.querySelector('.tapis').hidden=!state&&!pool.some(r=>r[3]==='Pre-Order');
   $('list').replaceChildren(...found.slice(0,limit).map(([group,lv,subject,status,code,slug,price,img])=>{
-    const small=make('small',{},make('i',{className:status==='Tersedia'?'':'pre',textContent:status}),' · '+price+(query||(!level&&choice.length>1)?' · '+(query&&group!=='SK'&&group!=='SMK'&&group!==lv?NAMES[group]+' ':'')+lv:''));
+    const small=make('small',{},make('i',{className:status==='Tersedia'?'':'pre',textContent:status}),' · '+price+(query||(!level&&choice.length>1)?' · '+(query&&group!=='SK'&&group!=='SMK'&&NAMES[group]!==lv?NAMES[group]+' ':'')+lv:''));
     const art=make('img',{loading:'lazy',decoding:'async',width:52,height:72,alt:'',src:'/t/'+img+'.webp'});
     art.onerror=()=>{art.onerror=null;art.src=COVER+img};
     const row=make('a',{className:'row',href:'https://shop.testpaper.com.my/modules/'+code+'/details/'+slug+'?code='+encodeURIComponent(agentCode)},art,make('b',{textContent:subject}),small,make('span',{className:'pergi',textContent:'Lihat'}));
@@ -278,6 +280,6 @@ async function refresh(){
   catch{$('feed-warning').hidden=false}
   finally{busy=false}
 }
-try{const r=await fetch('/data/rph.json?v=2');if(r.ok)show(await r.json())}catch{}
+try{const r=await fetch('/data/rph.json?v=3');if(r.ok)show(await r.json())}catch{}
 refresh();setInterval(refresh,60000);document.addEventListener('visibilitychange',refresh);
 </script></body></html>

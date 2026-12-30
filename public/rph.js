@@ -1,7 +1,7 @@
 // Senarai RPH & RPT daripada katalog Shop. Dikongsi oleh scripts/sync.mjs dan page RPH.
 import { API, listBody, compact, rows, priceOf } from './catalog.js';
 
-// Kumpulan: SK, SMK, Khas (Pendidikan Khas), Peralihan, KAFA (JAKIM) dan JAIS (Selangor).
+// Kumpulan: SK, SMK, Pra (Prasekolah 2027), Khas (Pendidikan Khas), Peralihan, KAFA (JAKIM) dan JAIS (Selangor).
 const tidy = s => s.replace(/\s+/g, ' ').trim();
 const levelIn = s => s.match(/\b(?:Tahun|Tingkatan) \d\b/i)?.[0];
 
@@ -20,6 +20,7 @@ function read(name, p) {
   }
   if ((m = name.match(/^RPH (?:& )?RPT KAFA JAKIM\s*:\s*(.+?)\s+(Tahun \d)$/i))) return ['KAFA', m[2], m[1]];
   if ((m = name.match(/^RPH (Tahun \d)\s*:\s*(.+?)\s+KSRA Selangor$/i))) return ['JAIS', m[1], m[2]];
+  if ((m = name.match(/^(Cadangan Aktiviti PdP|RPT) Prasekolah 2027\s*:\s*(.+)$/i))) return ['Pra', 'Prasekolah', `${m[1]} ${m[2]}`];
   if (!/^RP[HT]\b/i.test(name)) return null;
   const subject = name.replace(/^[^:]*:\s*/, '');
   if (/peralihan/i.test(name)) return ['Peralihan', 'Peralihan', tidy(subject.replace(/\s*(?:Kelas Peralihan|KSKP)\s*/i, ' '))];
@@ -41,11 +42,14 @@ export function rphRow(p) {
 export const rphRows = list => list.map(rphRow).filter(Boolean).sort((a, b) => a[4].localeCompare(b[4], 'en', { numeric: true }));
 
 export async function fromShop() {
-  const r = await fetch(API, {
-    method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(25000),
-    // 'RP' merangkumi RPH dan produk yang namanya RPT sahaja.
-    body: JSON.stringify({ ...JSON.parse(listBody('modules', 1000)), search: 'RP' }),
-  });
-  if (!r.ok) throw Error('Shop HTTP ' + r.status);
-  return rphRows(rows(await r.json()).map(x => compact(x, 'modules')));
+  // 'RP' merangkumi RPH dan RPT. Cadangan Aktiviti Prasekolah tiada perkataan itu pada namanya.
+  const lists = await Promise.all(['RP', 'Cadangan Aktiviti'].map(async search => {
+    const r = await fetch(API, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(25000),
+      body: JSON.stringify({ ...JSON.parse(listBody('modules', 1000)), search }),
+    });
+    if (!r.ok) throw Error('Shop HTTP ' + r.status);
+    return rows(await r.json());
+  }));
+  return rphRows([...new Map(lists.flat().map(x => compact(x, 'modules')).map(p => [p.code, p])).values()]);
 }

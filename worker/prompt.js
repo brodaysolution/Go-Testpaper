@@ -91,7 +91,7 @@ Untuk pesanan, bayaran, muat turun atau akaun, codes dan searches kosong. Untuk 
 const line = p => `${p.code} | ${p.name} | ${priceOf(p).text} | ${p.levels.join(', ') || '-'} | ${p.subjects.join(', ') || '-'}`;
 
 // data/rph.json: [kumpulan, tahap, subjek, status, kod, slug, harga, kulit, KP2027, edisi 2027]. Satu baris bagi setiap kumpulan dan tahap.
-const GROUP = { Khas: 'Pendidikan Khas', KAFA: 'KAFA JAKIM', JAIS: 'JAIS Selangor (KSRA)' };
+const GROUP = { Pra: 'Prasekolah', Khas: 'Pendidikan Khas', KAFA: 'KAFA JAKIM', JAIS: 'JAIS Selangor (KSRA)' };
 export function rphList(rows) {
   const by = new Map();
   for (const [group, level, subject, status, code, , , , , now] of rows) {
