@@ -89,7 +89,25 @@ Kata katalog lain: ujian diagnostik, ujian akhir tahun, upsra, sdea, srai, lemba
 Untuk pesanan, bayaran, muat turun atau akaun, codes dan searches kosong. Untuk perkara yang tiada kaitan dengan pembelajaran atau Testpaper, tolak dengan sopan dalam satu ayat.`;
 
 const line = p => `${p.code} | ${p.name} | ${priceOf(p).text} | ${p.levels.join(', ') || '-'} | ${p.subjects.join(', ') || '-'}`;
-export const knowledge = ({ classes, latest }, now = Date.now()) => `
+
+// data/rph.json: [kumpulan, tahap, subjek, status, kod, slug, harga, kulit, KP2027, edisi 2027]. Satu baris bagi setiap kumpulan dan tahap.
+const GROUP = { Khas: 'Pendidikan Khas', KAFA: 'KAFA JAKIM', JAIS: 'JAIS Selangor (KSRA)' };
+export function rphList(rows) {
+  const by = new Map();
+  for (const [group, level, subject, status, code, , , , , now] of rows) {
+    if (group === 'Khas' && level === 'Prasekolah' && /^Minggu/.test(subject)) continue;
+    const key = [GROUP[group] || group, level].filter((x, i, a) => a.indexOf(x) === i).join(' ');
+    by.set(key, [...(by.get(key) || []), `${subject} ${code}${now ? '*' : ''}${status === 'Pre-Order' ? ' (pre-order)' : ''}`]);
+  }
+  return [...by].map(([k, v]) => `${k}: ${v.join('; ')}`).join('\n');
+}
+
+// Tambahan bila chat dibuka dari page RPH.
+export const PAGES = {
+  rph: 'Chat ini dibuka dari page RPH & RPT, jadi pelanggan ialah cikgu yang mencari bahan mengajar. Panggil "cikgu", bukan "cik". Jangan sebut atau tanya tentang anak kecuali pelanggan sendiri menyebutnya; tanya tahun atau tingkatan dan subjek yang diajar. Cadangkan RPH dahulu, dan pelengkapnya ialah RPH subjek lain, bukan latihan atau kelas. Tawaran untuk RPH ialah Offer 1 sahaja; jangan sebut Offer 2 atau KELAS50 kecuali pelanggan tanya tentang kelas.',
+};
+
+export const knowledge = ({ classes, latest, rph = [] }, now = Date.now()) => `
 
 TARIKH HARI INI: ${today(now)}. Jangan tawarkan apa-apa yang tarikhnya sudah lepas.
 
@@ -100,7 +118,10 @@ KELAS SEMASA (kod | nama | harga | tahap | subjek), terbaru dahulu:
 ${classes.map(line).join('\n') || 'tiada data'}
 
 PRODUK TERBARU (format sama), terbaru dahulu:
-${latest.map(line).join('\n') || 'tiada data'}`;
+${latest.map(line).join('\n') || 'tiada data'}
+
+SENARAI RPH (kumpulan dan tahap: subjek kod). Pendidikan Khas Prasekolah juga ada RPH mingguan, cari "rph prasekolah pendidikan khas":
+${rphList(rph) || 'tiada data'}`;
 
 const strict = (properties) => ({ type: 'object', additionalProperties: false, required: Object.keys(properties), properties });
 // Menentukan siapa menerima WhatsApp: produk ke agent, teknikal ke Admin, lain ke Team Testpaper.

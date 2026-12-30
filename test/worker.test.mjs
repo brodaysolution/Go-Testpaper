@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker, { displayed, readMessages } from '../worker/index.js';
 import { brief } from '../public/catalog.js';
-import { knowledge } from '../worker/prompt.js';
+import { knowledge, rphList } from '../worker/prompt.js';
 import { today } from '../worker/facts.js';
 
 const env = { ANTHROPIC_API_KEY: 'x', MODEL: 'm', ASK_LIMIT: { limit: async () => ({ success: true }) } };
@@ -66,4 +66,10 @@ test('fakta yang tamat tarikh tak lagi diberi kepada AI', () => {
 
 test('kod hasil carian yang dipaparkan boleh dirujuk semula', () => {
   assert.deepEqual(displayed([{ role: 'user', content: '[Dipaparkan: TP999]' }, { role: 'assistant', content: 'Ini. [Dipaparkan: TP12 Sains Tingkatan 2 (RM10.00); AL3 Kelas (FREE)]' }]), ['TP12', 'AL3']);
+});
+
+test('TP Bot dapat senarai RPH: edisi 2027, pre-order dan tahap', () => {
+  const r = (group, level, subject, status, code, now) => [group, level, subject, status, code, '', '', '', 0, now];
+  const text = rphList([r('SK', 'Tahun 4', 'Matematik', 'Tersedia', 'TP1', 1), r('SK', 'Tahun 4', 'Muzik', 'Pre-Order', 'TP2', 1), r('KAFA', 'Tahun 3', 'Adab', 'Tersedia', 'TP3', 0), r('Peralihan', 'Peralihan', 'Seni', 'Tersedia', 'TP4', 0), r('Khas', 'Prasekolah', 'Minggu 5 (Rumah)', 'Tersedia', 'TP5', 0)]);
+  assert.equal(text, 'SK Tahun 4: Matematik TP1*; Muzik TP2* (pre-order)\nKAFA JAKIM Tahun 3: Adab TP3\nPeralihan: Seni TP4');
 });

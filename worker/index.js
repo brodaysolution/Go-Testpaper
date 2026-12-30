@@ -1,7 +1,7 @@
 // POST /api/ask: TP Bot jawab soalan pelanggan dan pulangkan kod produk atau carian.
 // Produk sebenar dilukis oleh browser daripada katalog, jadi AI tak boleh reka produk.
 import Anthropic from '@anthropic-ai/sdk';
-import { SYSTEM, SCHEMA, TOPICS, knowledge } from './prompt.js';
+import { SYSTEM, SCHEMA, TOPICS, PAGES, knowledge } from './prompt.js';
 import { LINKS } from './facts.js';
 export { News } from './news.js';
 
@@ -51,11 +51,11 @@ async function handle(req, env, allowed) {
   if (!success) return json({ error: 'busy' }, 429);
 
   if (Number(req.headers.get('Content-Length')) > MAX_IMAGE + 20000) return json({ error: 'too_large' }, 413);
-  let messages;
-  try { messages = readMessages(await req.text()); } catch { return json({ error: 'bad_request' }, 400); }
+  let messages, page;
+  try { const body = await req.text(); messages = readMessages(body); page = JSON.parse(body).page; } catch { return json({ error: 'bad_request' }, 400); }
 
   try {
-    return json(await ask(env, messages));
+    return json(await ask(env, messages, Object.hasOwn(PAGES, page) ? page : ''));
   } catch (e) {
     if (e instanceof Anthropic.RateLimitError) { console.error('Had kadar Anthropic', e.message); return json({ error: 'busy' }, 429); }
     if (e instanceof Anthropic.AuthenticationError) console.error('ANTHROPIC_API_KEY tidak sah');
@@ -97,18 +97,22 @@ export function readMessages(body) {
 export const displayed = messages => messages.filter(m => m.role === 'assistant').flatMap(m => [...m.content.matchAll(/\[Dipaparkan: ([^\]]*)/g)].flatMap(x => [...x[1].matchAll(/(?:^|; )([A-Z]{2}\d{1,6})\b/g)].map(y => y[1])));
 
 async function readBrief(env) {
-  try { return await (await env.ASSETS.fetch('https://assets.local/data/bot.json')).json(); }
-  catch (e) { console.error('bot.json gagal dibaca', e); return { classes: [], latest: [] }; }
+  const read = async (file, empty) => {
+    try { return await (await env.ASSETS.fetch('https://assets.local/data/' + file)).json(); }
+    catch (e) { console.error(file + ' gagal dibaca', e); return empty; }
+  };
+  const [brief, rph] = await Promise.all([read('bot.json', { classes: [], latest: [] }), read('rph.json', [])]);
+  return { ...brief, rph };
 }
 
-async function ask(env, messages) {
-  const brief = await readBrief(env), known = new Set([...brief.classes, ...brief.latest].map(p => p.code));
+async function ask(env, messages, page) {
+  const brief = await readBrief(env), known = new Set([...[...brief.classes, ...brief.latest].map(p => p.code), ...brief.rph.map(r => r[4])]);
   for (const c of displayed(messages)) known.add(c);
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL || undefined, timeout: 30_000, maxRetries: 1 });
   // Haiku tiada fallback di pihak server.
   const fallback = env.MODEL.includes('haiku') ? {} : { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' };
   const res = await client.beta.messages.create({
-    model: env.MODEL, max_tokens: 4000, system: [{ type: 'text', text: SYSTEM + knowledge(brief), cache_control: { type: 'ephemeral' } }], messages, ...fallback,
+    model: env.MODEL, max_tokens: 4000, system: [{ type: 'text', text: SYSTEM + knowledge(brief), cache_control: { type: 'ephemeral' } }, ...(page ? [{ type: 'text', text: PAGES[page] }] : [])], messages, ...fallback,
     output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA } },
   });
   if (res.stop_reason === 'refusal') return { reply: 'Maaf, saya hanya boleh bantu hal pembelajaran dan produk Testpaper.', searches: [] };
@@ -123,7 +127,7 @@ async function ask(env, messages) {
   // Lokasi pejabat hanya bila pelanggan benar-benar bertanya tentangnya.
   const last = messages.at(-1).content, said = Array.isArray(last) ? last.find(b => b.type === 'text').text : last;
   const stray = out.link === 'office' && !/pejabat|office|ofis|alamat|lokasi|maps?\b|datang|kat mana|di mana|cawangan|cheras/i.test(said);
-  const [title, href] = (!stray && Object.hasOwn(LINKS, out.link) && LINKS[out.link]) || [];
+  const [title, href] = (!stray && out.link !== page && Object.hasOwn(LINKS, out.link) && LINKS[out.link]) || [];
   return {
     reply: calm(out.reply),
     points: texts(out.points, 3),

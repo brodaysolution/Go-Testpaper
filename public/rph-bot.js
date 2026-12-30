@@ -47,6 +47,6 @@ export async function startBot({ code, contact }) {
   };
   const pick = (q, max) => { const items = search(index, q, { fresh: 10 }).items; return max ? items.filter(p => priceOf(p).low <= max) : items; };
   $('askopen').onclick = null;
-  await setupAsk({ $, el, card, pick, contact, byCode: c => all.get(c), linkTo: h => withCode(h, code), showAll: q => { location.href = `/?q=${encodeURIComponent(q)}&code=${encodeURIComponent(code)}`; } });
+  await setupAsk({ page: 'rph', $, el, card, pick, contact, byCode: c => all.get(c), linkTo: h => withCode(h, code), showAll: q => { location.href = `/?q=${encodeURIComponent(q)}&code=${encodeURIComponent(code)}`; } });
   return Boolean($('askopen').onclick);
 }

@@ -30,7 +30,7 @@ async function shrink(file) {
   } finally { URL.revokeObjectURL(src); }
 }
 
-export async function setupAsk({ $, el, pick, byCode, card, contact, linkTo, showAll }) {
+export async function setupAsk({ $, el, pick, byCode, card, contact, linkTo, showAll, page }) {
   try {
     const r = await fetch(API);
     if (!r.ok || !(await r.json()).on) return;
@@ -213,7 +213,7 @@ export async function setupAsk({ $, el, pick, byCode, card, contact, linkTo, sho
     try {
       const r = await fetch(API, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(65000),
-        body: JSON.stringify({ messages: [...history.slice(-10), { role: 'user', content: text }], image: sent ? sent.slice(sent.indexOf(',') + 1) : undefined }),
+        body: JSON.stringify({ page, messages: [...history.slice(-10), { role: 'user', content: text }], image: sent ? sent.slice(sent.indexOf(',') + 1) : undefined }),
       });
       if (!r.ok) throw r.status;
       const data = await r.json();

@@ -66,7 +66,7 @@ const FACTS = [
 - Diskaun tambahan 12.12, tawaran dan hadiah LIVE 18 Disember sudah tamat. Jangan kata masih ada.`],
   [null, `RPH & RPT 2027 (untuk cikgu, "link": "rph")
 - Fail Word (.docx) yang boleh diedit, lengkap setahun ikut minggu persekolahan dan DSKP, ada menu lungsur, termasuk cuti sekolah dan cuti umum. Bonus: Takwim Akademik 2027, aplikasi web CikguDocs, Divider RPH.
-- Subjek dikeluarkan berperingkat. Jangan sahkan ada atau tiada; buat carian "rph 2027 <subjek> <tahap>" dan biar kad menunjukkannya. Untuk dapat berita subjek baharu: "link": "cikgu".
+- Subjek dikeluarkan berperingkat. SENARAI RPH di bawah lengkap dan terkini. Subjek itu ada dalam senarai: sahkan "ada" (atau "masih pre-order") dan letak kodnya dalam "codes". Tiada dalam senarai: katakan belum ada buat masa ini dan guna "link": "cikgu" untuk berita subjek baharu. Kod bertanda * ialah edisi 2027; RPH tanpa * ialah edisi sebelumnya, jadi beritahu jika pelanggan mahu 2027.
 - Contoh fail, isi terperinci RPH atau beza dengan edisi lama: "admin" true.`],
   ['2027-01-31', `- RPH Prasekolah 2027 dijangka keluar pada Januari 2027.`],
   ['2027-01-10', `TAHAP ANAK SEKARANG
