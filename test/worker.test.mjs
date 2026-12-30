@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import worker, { displayed, readMessages, pick } from '../worker/index.js';
+import worker, { displayed, readMessages, rightLevel, pick } from '../worker/index.js';
 import { brief } from '../public/catalog.js';
-import { knowledge, rphList } from '../worker/prompt.js';
+import { knowledge, rphList, testList } from '../worker/prompt.js';
 import { today } from '../worker/facts.js';
 
 const env = { ANTHROPIC_API_KEY: 'x', MODEL: 'm', ASK_LIMIT: { limit: async () => ({ success: true }) } };
@@ -98,4 +98,14 @@ test('Ujian Diagnostik digandingkan dengan Mega Deals, dan RPH tak ditunjuk kepa
   assert.deepEqual(go('saya cikgu', ['TP3']).codes, ['TP3']);
   assert.deepEqual(go('sains tahun 3', ['TP3'], 'rph').codes, ['TP3']);
   assert.deepEqual(pick(['TP1'], [], list.filter(p => p.code !== 'TP2'), [{ role: 'user', content: 'anak' }], '').codes, ['TP1']);
+});
+
+test('Ujian Diagnostik tahap lain tak diberi', () => {
+  const list = [{ code: 'TP1', name: 'Sains Tingkatan 1 : SMK Ujian Diagnostik 2027', levels: ['Tingkatan 1'], subjects: ['Sains'] }];
+  const go = text => rightLevel({ reply: 'ada', points: [], codes: ['TP1'], searches: [] }, list, [{ role: 'user', content: text }]);
+  assert.deepEqual(go('latihan sains tingkatan 3').codes, []);
+  assert.equal(go('latihan sains tingkatan 3').searches[0].query, 'sains tingkatan 3 latihan');
+  assert.deepEqual(go('latihan sains form 1').codes, ['TP1']);
+  assert.deepEqual(go('anak tahun 6, tahun depan sekolah menengah').codes, ['TP1']);
+  assert.equal(testList(list), 'Tingkatan 1: Sains TP1');
 });

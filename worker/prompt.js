@@ -102,6 +102,13 @@ export function rphList(rows) {
   return [...by].map(([k, v]) => `${k}: ${v.join('; ')}`).join('\n');
 }
 
+// Ujian Diagnostik edisi terbaru ikut tahap, supaya AI nampak subjek mana yang ada.
+export function testList(list) {
+  const by = new Map();
+  for (const p of list) if (/ujian diagnostik 20[2-9]\d/i.test(p.name) && p.levels.length === 1) by.set(p.levels[0], [...(by.get(p.levels[0]) || []), `${/^kombo/i.test(p.name) ? 'Kombo semua subjek' : p.subjects.join(' & ')} ${p.code}`]);
+  return [...by].sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${k}: ${[...new Set(v)].join('; ')}`).join('\n');
+}
+
 // Tambahan bila chat dibuka dari page RPH.
 export const PAGES = {
   rph: 'Chat ini dibuka dari page RPH & RPT, jadi pelanggan ialah cikgu yang mencari bahan mengajar. Panggil "cikgu", bukan "cik". Jangan sebut atau tanya tentang anak kecuali pelanggan sendiri menyebutnya; tanya tahun atau tingkatan dan subjek yang diajar. Cadangkan RPH dahulu, dan pelengkapnya ialah RPH subjek lain, bukan latihan atau kelas. Tawaran untuk RPH ialah Offer 1 sahaja; jangan sebut Offer 2 atau KELAS50 kecuali pelanggan tanya tentang kelas.',
@@ -125,6 +132,9 @@ ${latest.map(line).join('\n') || 'tiada data'}
 
 BAHAN SESI SEMASA DAN KEMPEN (format sama), selain yang di atas:
 ${inSeason(current, now).map(line).join('\n') || 'tiada data'}
+
+UJIAN DIAGNOSTIK 2027 YANG ADA (tahap: subjek kod). Subjek yang tiada pada baris tahap itu memang belum ada:
+${testList([...latest, ...current]) || 'tiada data'}
 
 SENARAI RPH (kumpulan dan tahap: subjek kod). Pendidikan Khas Prasekolah juga ada RPH mingguan, cari "rph prasekolah pendidikan khas":
 ${rphList(rph) || 'tiada data'}`;

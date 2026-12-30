@@ -117,6 +117,20 @@ export function pick(codes, points, list, messages, page, searches = []) {
   return { codes: [test.code, deal.code, ...codes.filter(c => c !== test.code)].filter(Boolean).slice(0, 3), points: [...points.filter(t => !/360|mega ?deals/i.test(t)).slice(0, 2), point] };
 }
 
+// Ujian Diagnostik tahap lain tak boleh diberi: tukar kepada carian latihan tahap yang diminta.
+export function rightLevel(out, list, messages) {
+  const users = messages.filter(m => m.role === 'user').map(said).join(' ');
+  const word = { darjah: 'Tahun', tahun: 'Tahun', tingkatan: 'Tingkatan', form: 'Tingkatan', ting: 'Tingkatan' };
+  const asked = [...new Set([...users.matchAll(/\b(tahun|darjah|tingkatan|form|ting)\s?([1-6])\b/gi)].map(m => `${word[m[1].toLowerCase()]} ${m[2]}`))];
+  if (asked.length !== 1 || /tahun depan|naik|sekarang|2026|2027/i.test(users)) return out;
+  const wrong = list.filter(p => out.codes.includes(p.code) && /diagnostik/i.test(p.name) && p.levels.length && !p.levels.includes(asked[0]));
+  if (!wrong.length) return out;
+  const codes = out.codes.filter(c => !wrong.some(p => p.code === c)), subject = wrong[0].subjects.length === 1 ? wrong[0].subjects[0] : '';
+  if (codes.length) return { ...out, codes };
+  const name = [subject, asked[0]].filter(Boolean).join(' ');
+  return { ...out, codes, points: [], reply: `Ujian Diagnostik 2027 untuk ${name} belum ada buat masa ini. Ini pilihan latihan lain untuk ${asked[0]}.`, searches: [{ title: `Latihan ${name}`, query: `${name} latihan`.toLowerCase(), max_price: 0 }], question: '', options: [] };
+}
+
 async function readBrief(env) {
   const read = async (file, empty) => {
     try { return await (await env.ASSETS.fetch('https://assets.local/data/' + file)).json(); }
@@ -141,8 +155,9 @@ async function ask(env, messages, page) {
   });
   if (res.stop_reason === 'refusal') return { reply: 'Maaf, saya hanya boleh bantu hal pembelajaran dan produk Testpaper.', searches: [] };
   if (res.stop_reason !== 'end_turn') throw new Error('stop_reason ' + res.stop_reason);
-  const out = JSON.parse(res.content.filter(b => b.type === 'text').map(b => b.text).join(''));
+  let out = JSON.parse(res.content.filter(b => b.type === 'text').map(b => b.text).join(''));
   if (typeof out.reply !== 'string' || !Array.isArray(out.codes) || !Array.isArray(out.searches)) throw new Error('bentuk jawapan');
+  out = rightLevel(out, list, messages);
   // Gaya Testpaper: tiada tanda seru.
   // Butang menyatakan siapa yang menjawab (agent, Admin atau Team), jadi ayat kekal neutral.
   const calm = t => t.trim().replace(/!+/g, '.').replace(/\bWhatsApp (?:dengan )?admin\b/gi, 'WhatsApp kami').replace(/\b(?:pihak )?admin (?:kami|Testpaper)\b/gi, 'kami').replace(/\b(dengan|kepada|hubungi|tanya) admin\b/gi, '$1 kami');
