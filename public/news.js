@@ -109,7 +109,7 @@ export async function setupNews({ $, el, ...rest }) {
     $('bell').classList.toggle('on', !!sub);
     if (IOS && !installed()) {
       const share = '“Tambah ke Skrin Utama” (Add to Home Screen)';
-      out.push(el('details', {}, el('summary', { textContent: 'Hidupkan notifikasi di iPhone' }),
+      out.push(el('details', {}, el('summary', { textContent: 'Aktifkan notifikasi di iPhone' }),
         INAPP ? steps('Buka go.testpaper.com.my dalam Safari.', `Tekan butang Kongsi, kemudian ${share}.`, 'Buka Testpaper dari ikon baru itu dan tekan loceng.')
           : steps('Tekan butang Kongsi (kotak dengan anak panah ke atas) pada Safari.', `Pilih ${share}.`, 'Buka Testpaper dari ikon baru itu dan tekan loceng.')));
     } else if (!reg) {
@@ -119,7 +119,7 @@ export async function setupNews({ $, el, ...rest }) {
     } else if (Notification.permission === 'denied') {
       out.push(p('Notifikasi untuk laman ini telah disekat. Buka tetapan laman pada pelayar atau telefon, benarkan Notifikasi, kemudian muat semula.'));
     } else {
-      out.push(p('Dapatkan notifikasi sebaik ada modul atau kelas baru. Tak perlu nama atau nombor telefon.'), button(busy ? 'Sebentar…' : 'Hidupkan notifikasi', run(on)));
+      out.push(p('Dapatkan notifikasi sebaik ada modul atau kelas baru. Tak perlu nama atau nombor telefon.'), button(busy ? 'Sebentar…' : 'Aktifkan notifikasi', run(on)));
     }
     if (error) out.push(p(error, 'bad'));
     if (!installed() && prompt) out.push(button('Tambah ke skrin utama', async () => { const x = prompt; prompt = null; await x.prompt(); await x.userChoice; redraw(); }, 'plain'));
