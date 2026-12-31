@@ -62,3 +62,8 @@ test('bacaan terus dari Shop: baru, tukar harga, dibuang, dan respons rosak', ()
   assert.equal(merge(list, [], []), null);
   assert.deepEqual(ids(merge(list, [m(9), m(8), m(7)], [m(11, 1, 'activity'), ...kelas])), [11, 9, 8, 7, 6, 5, 4, 3, 2]);
 });
+test('2027 termasuk KP2027', () => {
+  const x = buildIndex([P('RPH & RPT KP2027 : SMK Sains Tingkatan 1'), P('RPH & RPT 2027 : SK Sains Tahun 4'), P('RPH & RPT 2026 : Sains')]);
+  assert.equal(search(x, 'RPH 2027').items.length, 2);
+  assert.equal(search(x, 'RPH KP2027').items.length, 1);
+});

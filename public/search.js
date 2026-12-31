@@ -61,7 +61,8 @@ export function forChat(query, products) {
 export function buildIndex(products) {
   const vocab = new Map();
   const docs = products.map((p, i) => {
-    const name = ` ${norm(p.code)} ${norm(p.name)} `;
+    // KP2027 juga dijumpai bila orang cari "2027".
+    const name = ` ${norm(p.code)} ${norm(p.name).replace(/\bkp(20\d\d)\b/g, 'kp$1 $1')} `;
     const tag = ' ' + [...p.levels, ...p.subjects, ...p.types, ...p.exams, ...p.schools, ...(p.low === 0 ? ['percuma'] : [])].map(norm).join(' | ') + ' ';
     for (const w of new Set((name + tag).split(' '))) if (w.length > 3 && !/\d/.test(w)) vocab.set(w, (vocab.get(w) || 0) + 1);
     const years = (p.name.match(/20[2-9]\d/g) || []).map(Number);

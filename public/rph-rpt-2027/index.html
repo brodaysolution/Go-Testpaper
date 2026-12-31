@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fbfdff"><title>RPH &amp; RPT Edisi 2027 | Megadeals 2.0 Testpaper</title>
 <link rel="preload" href="/score/assets/megadeals-assets/manrope-81401990.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/data/rph.json?v=3" as="fetch" crossorigin><link rel="modulepreload" href="/rph.js?v=3"><link rel="modulepreload" href="/catalog.js"><link rel="modulepreload" href="/agent.js">
+<link rel="preload" href="/data/rph.json?v=4" as="fetch" crossorigin><link rel="modulepreload" href="/rph.js?v=4"><link rel="modulepreload" href="/catalog.js"><link rel="modulepreload" href="/agent.js">
 <style>
 @font-face{font-family:Manrope;src:url('/score/assets/megadeals-assets/manrope-81401990.woff2');font-weight:200 800;font-display:swap}
 :root{--ink:#17134a;--soft:#55527a;--green:#1f7a35;--leaf:#62bf63;--sun:#ffd23f;--sky:#e9f1ff;--line:#d5daee;--c:#2458d6;--pad:clamp(16px,4vw,40px)}
@@ -164,7 +164,7 @@ function updateLinks(){
 <button class="bot" id="askopen" type="button"><img src="/assets/tp-bot.svg" width="64" height="64" alt=""><span>Tanya TP Bot</span></button>
 <a class="float" id="float" href="#status"><b>Cari subjek saya</b><span aria-hidden="true">↓</span></a>
 <script type="module">
-import {fromShop} from '/rph.js?v=3';
+import {fromShop} from '/rph.js?v=4';
 import {COVER} from '/catalog.js';
 import {whatsapp,cleanCode} from '/agent.js';
 const $=id=>document.getElementById(id), LIMIT=24;
@@ -181,22 +181,28 @@ const CATS={
   'prasekolah-ppki':['Prasekolah PPKI','RPH Prasekolah PPKI',r=>r[0]==='Khas'&&r[1]==='Prasekolah','#7a4d00','#fff0bf'],
   peralihan:['Peralihan','Kelas Peralihan',r=>r[0]==='Peralihan','#b3234f','#ffdfe8'],
   kafa:['KAFA JAKIM','KAFA JAKIM',r=>r[0]==='KAFA','#b3234f','#ffdfe8'],
-  jais:['JAIS','JAIS (KSRA Selangor)',r=>r[0]==='JAIS','#b3234f','#ffdfe8']
+  'kafa-jawi':['KAFA Jawi WP','KAFA Jawi (Wilayah Persekutuan)',r=>r[0]==='JAWI','#b3234f','#ffdfe8'],
+  jais:['JAIS','JAIS (KSRA Selangor)',r=>r[0]==='JAIS','#b3234f','#ffdfe8'],
+  'lama-sk':['SK','SK edisi lama',r=>r[0]==='LSK','#4a4d68','#e6e8f1'],
+  'lama-smk':['SMK','SMK edisi lama',r=>r[0]==='LSMK','#4a4d68','#e6e8f1'],
+  'lama-prasekolah':['Prasekolah','Prasekolah edisi lama',r=>r[0]==='LPra','#4a4d68','#e6e8f1']
 };
-const SHELF=[['Arus Perdana',['sk','smk','sk-kp2027','smk-kp2027'],2],['Pendidikan Khas',['khas-sk','khas-smk','khas'],3],['Prasekolah',['prasekolah','prasekolah-ppki'],2],['Koleksi lain',['peralihan','kafa','jais'],3]];
-const NAMES={Pra:'Prasekolah',SK:'SK',SMK:'SMK',Khas:'Pendidikan Khas',Peralihan:'Peralihan',KAFA:'KAFA JAKIM',JAIS:'JAIS Selangor'};
+const SHELF=[['Arus Perdana',['sk','smk','sk-kp2027','smk-kp2027'],2],['Pendidikan Khas',['khas-sk','khas-smk','khas'],3],['Prasekolah',['prasekolah','prasekolah-ppki'],2],['Koleksi lain',['peralihan','kafa','kafa-jawi','jais'],2],['Edisi 2025, 2026 & lain-lain',['lama-sk','lama-smk','lama-prasekolah'],3]];
+const NAMES={Pra:'Prasekolah',SK:'SK',SMK:'SMK',Khas:'Pendidikan Khas',Peralihan:'Peralihan',KAFA:'KAFA JAKIM',JAWI:'KAFA Jawi Wilayah Persekutuan',JAIS:'JAIS Selangor',LSK:'SK',LSMK:'SMK',LPra:'Prasekolah'};
 const params=new URLSearchParams(location.search);
 let rows=[], limit=LIMIT, state='', cat=CATS[params.get('kategori')]?params.get('kategori'):'sk', level=params.get('tahap')||'', subj=params.get('subjek')||'', busy=false, checked=0;
 const make=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
 const byLevel=(a,b)=>a.localeCompare(b,'ms',{numeric:true}), RANK={Prasekolah:0,Tahun:1,Tingkatan:2,Kefungsian:3};
 const order=(a,b)=>(RANK[a.split(' ')[0]]??9)-(RANK[b.split(' ')[0]]??9)||byLevel(a,b);
-const levels=k=>[...new Set(rows.filter(CATS[k][2]).map(r=>r[1]))].sort(order);
+// 'Tahun 1–6' (satu fail untuk beberapa tahun) dikira dalam setiap tahun itu.
+const each=l=>{const m=l.match(/^(\S+) (\d)–(\d)$/);return m?Array.from({length:m[3]-m[2]+1},(_,i)=>m[1]+' '+(+m[2]+i)):[l]};
+const levels=k=>[...new Set(rows.filter(CATS[k][2]).flatMap(r=>each(r[1])))].sort(order);
 // 'Tahun 2, Tahun 3, Tahun 4' -> 'Tahun 2-4'
 const span=l=>{const n=l.map(x=>x.match(/^(Tahun|Tingkatan) (\d)$/)).filter(Boolean);return n.length<l.length||!n.length||new Set(n.map(x=>x[1])).size>1?'':n.length>1?n[0][1]+' '+n[0][2]+'–'+n.at(-1)[2]:n[0][0]};
 // Nama subjek untuk penapis: DLP, Terbeza dan pecahan kecil dikumpulkan di bawah satu nama. Bahan mingguan prasekolah tiada subjek.
-const SUB=[[/^(Minggu|RPT|Cadangan)\b/,''],[/^Pendidikan Jasmani.*/,'Pendidikan Jasmani'],[/^Pendidikan Sains,? Sosial.*/,'Sains Sosial & Alam Sekitar'],[/^Kemahiran Hidup.*/,'Kemahiran Hidup'],[/^Al-Lughah.*/,'Al-Lughah Al-Arabiah'],[/^Bahasa Melayu.*/,'Bahasa Melayu'],[/^Teknologi Maklumat.*/,'TMK'],[/^Pendidikan Asas Individu.*/,'Asas Ketidakupayaan Penglihatan'],[/ (Terbeza|DLP|Edisi Terjemahan Jawi)\b.*/,'']];
+const SUB=[[/^(Minggu|RPT|Cadangan)\b/,''],[/^Pendidikan Jasmani.*/,'Pendidikan Jasmani'],[/^Pendidikan Sains,? Sosial.*/,'Sains Sosial & Alam Sekitar'],[/^Kemahiran Hidup.*/,'Kemahiran Hidup'],[/^Al-Lughah.*/,'Al-Lughah Al-Arabiah'],[/^Bahasa Melayu.*/,'Bahasa Melayu'],[/^Teknologi Maklumat.*/,'TMK'],[/^Pendidikan Asas Individu.*/,'Asas Ketidakupayaan Penglihatan'],[/ (\(DLP\)|\(Minggu|SJK\b|Cikgu\b|Terbeza|DLP|Edisi Terjemahan Jawi)\b.*/,'']];
 const subject=r=>SUB.reduce((n,[a,b])=>n.replace(a,b===''&&n.search(a)===0?'\0':b),r[2]).replace(/^\0.*/,'');
-const inView=r=>CATS[cat][2](r)&&(!level||r[1]===level);
+const inView=r=>CATS[cat][2](r)&&(!level||each(r[1]).includes(level));
 const subjects=()=>[...new Set(rows.filter(inView).map(subject))].filter(Boolean);
 function choose(k,l='',s=''){
   if(k!==cat)state='';cat=k;level=l;subj=s;if(s&&!subjects().includes(s))subj='';limit=LIMIT;$('q').value='';render();
@@ -215,9 +221,9 @@ function tabs(){
 }
 function render(){
   const words=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean), query=words.length>0;
-  const text=r=>['rph rpt',r[0]==='Khas'?'ppki':'',r[2],r[1],NAMES[r[0]],r[4],r[8]?'KP2027':'',r[9]?'2027':''].join(' ').toLowerCase();
+  const text=r=>['rph rpt',r[0]==='Khas'?'ppki':'',r[2],r[1],each(r[1]).join(' '),NAMES[r[0]],r[10]||'',r[4],r[8]?'KP2027':'',r[9]?'2027':''].join(' ').toLowerCase();
   const pool=rows.filter(r=>query?words.every(w=>/^\d$/.test(w)?new RegExp('\\b'+w+'\\b').test(text(r)):text(r).includes(w)):inView(r)&&(!subj||subject(r)===subj));
-  const found=pool.filter(r=>!state||r[3]===state).sort((a,b)=>(query?0:order(a[1],b[1]))||(a[3]==='Pre-Order')-(b[3]==='Pre-Order'));
+  const found=pool.filter(r=>!state||r[3]===state).sort((a,b)=>(a[0][0]==='L')-(b[0][0]==='L')||(query?0:order(a[1],b[1]))||(a[3]==='Pre-Order')-(b[3]==='Pre-Order'));
   for(const b of document.querySelectorAll('[data-key]')) b.setAttribute('aria-pressed',String(!query&&b.dataset.key===cat));
   const [,full,,c,t]=CATS[cat], choice=levels(cat);
   $('fail').style.setProperty('--c',query?'#17134a':c);$('fail').style.setProperty('--t',t);
@@ -231,8 +237,8 @@ function render(){
   // Penapis status hanya berguna jika kategori ini ada pre-order.
   $('ada').hidden=!state&&!pool.some(r=>r[3]==='Pre-Order');$('ada').value=state;$('ada').className=state?'on':'';
   $('pilih').hidden=$('subjek').hidden&&$('ada').hidden;
-  $('list').replaceChildren(...found.slice(0,limit).map(([group,lv,subject,status,code,slug,price,img])=>{
-    const small=make('small',{},make('i',{className:status==='Tersedia'?'':'pre',textContent:status}),' · '+price+(query||(!level&&choice.length>1)?' · '+(query&&group!=='SK'&&group!=='SMK'&&NAMES[group]!==lv?NAMES[group]+' ':'')+lv:''));
+  $('list').replaceChildren(...found.slice(0,limit).map(([group,lv,subject,status,code,slug,price,img,,,edisi])=>{
+    const small=make('small',{},make('i',{className:status==='Tersedia'?'':'pre',textContent:status}),' · '+price+(query||(!level&&choice.length>1)?' · '+(query&&group!=='SK'&&group!=='SMK'&&NAMES[group]!==lv?NAMES[group]+' ':'')+lv:'')+(edisi?' · Edisi '+edisi:''));
     const art=make('img',{loading:'lazy',decoding:'async',width:52,height:72,alt:'',src:'/t/'+img+'.webp'});
     art.onerror=()=>{art.onerror=null;art.src=COVER+img};
     const row=make('a',{className:'row',href:'https://shop.testpaper.com.my/modules/'+code+'/details/'+slug+'?code='+encodeURIComponent(agentCode)},art,make('b',{textContent:subject}),small,make('span',{className:'pergi',textContent:'Lihat'}));
@@ -285,12 +291,12 @@ if(history.state?.ask)openBot();
 })();
 // Papar senarai simpanan dahulu supaya laju, kemudian ganti dengan data terkini terus dari Shop.
 async function refresh(){
-  if(busy||document.hidden||Date.now()-checked<300000)return;
+  if(busy||document.hidden||Date.now()-checked<120000)return;
   busy=true;
   try{const list=await fromShop();if(list.length<rows.length/2)throw Error('Senarai Shop tidak lengkap');show(list);checked=Date.now();$('feed-warning').hidden=true}
   catch{$('feed-warning').hidden=false}
   finally{busy=false}
 }
-try{const r=await fetch('/data/rph.json?v=3');if(r.ok)show(await r.json())}catch{}
-refresh();setInterval(refresh,60000);document.addEventListener('visibilitychange',refresh);
+try{const r=await fetch('/data/rph.json?v=4');if(r.ok)show(await r.json())}catch{}
+refresh();setInterval(refresh,30000);document.addEventListener('visibilitychange',refresh);
 </script></body></html>

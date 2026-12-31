@@ -91,10 +91,11 @@ Untuk pesanan, bayaran, muat turun atau akaun, codes dan searches kosong. Untuk 
 const line = p => `${p.code} | ${p.name} | ${priceOf(p).text} | ${p.levels.join(', ') || '-'} | ${p.subjects.join(', ') || '-'}`;
 
 // data/rph.json: [kumpulan, tahap, subjek, status, kod, slug, harga, kulit, KP2027, edisi 2027]. Satu baris bagi setiap kumpulan dan tahap.
-const GROUP = { Pra: 'Prasekolah', Khas: 'Pendidikan Khas', KAFA: 'KAFA JAKIM', JAIS: 'JAIS Selangor (KSRA)' };
+const GROUP = { Pra: 'Prasekolah', Khas: 'Pendidikan Khas', KAFA: 'KAFA JAKIM', JAWI: 'KAFA JAWI Wilayah Persekutuan', JAIS: 'JAIS Selangor (KSRA)' };
 export function rphList(rows) {
   const by = new Map();
   for (const [group, level, subject, status, code, , , , , now] of rows) {
+    if (/^L/.test(group)) continue; // Edisi lama: TP Bot cari dalam katalog bila diminta.
     if (group === 'Khas' && level === 'Prasekolah' && /^Minggu/.test(subject)) continue;
     const key = [GROUP[group] || group, level].filter((x, i, a) => a.indexOf(x) === i).join(' ');
     by.set(key, [...(by.get(key) || []), `${subject} ${code}${now ? '*' : ''}${status === 'Pre-Order' ? ' (pre-order)' : ''}`]);
@@ -136,7 +137,7 @@ ${inSeason(current, now).map(line).join('\n') || 'tiada data'}
 UJIAN DIAGNOSTIK 2027 YANG ADA (tahap: subjek kod). Subjek yang tiada pada baris tahap itu memang belum ada:
 ${testList([...latest, ...current]) || 'tiada data'}
 
-SENARAI RPH (kumpulan dan tahap: subjek kod). Pendidikan Khas Prasekolah juga ada RPH mingguan, cari "rph prasekolah pendidikan khas":
+SENARAI RPH (kumpulan dan tahap: subjek kod). Pendidikan Khas Prasekolah juga ada RPH mingguan, cari "rph prasekolah pendidikan khas". Senarai ini tidak termasuk edisi lama: jika cikgu minta edisi 2025 atau 2026, cari "rph 2026 matematik" dan beritahu tahun edisinya:
 ${rphList(rph) || 'tiada data'}`;
 
 const strict = (properties) => ({ type: 'object', additionalProperties: false, required: Object.keys(properties), properties });
