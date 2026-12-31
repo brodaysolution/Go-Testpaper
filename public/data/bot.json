@@ -314,6 +314,20 @@
  ],
  "latest": [
   {
+   "code": "TP3646",
+   "name": "Sains Tingkatan 2 : SMK Ujian Diagnostik 2027",
+   "price": "RM13.00-RM15.00",
+   "low": 13,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 2"
+   ],
+   "subjects": [
+    "Sains"
+   ]
+  },
+  {
    "code": "TP3711",
    "name": "RPH RPT Al-Quran Tahun 6 : KAFA JAWI Wilayah Persekutuan",
    "price": "RM13.00",
@@ -719,20 +733,6 @@
    ],
    "subjects": [
     "Alam dan Manusia"
-   ]
-  },
-  {
-   "code": "TP3689",
-   "name": "RPH & RPT KP2027 : SK Matematik Tahun 1 | 280 RPH",
-   "price": "RM30.00",
-   "low": 30,
-   "was": 0,
-   "end": null,
-   "levels": [
-    "Tahun 1"
-   ],
-   "subjects": [
-    "Matematik"
    ]
   }
  ],
