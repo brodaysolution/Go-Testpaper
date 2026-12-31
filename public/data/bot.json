@@ -314,6 +314,66 @@
  ],
  "latest": [
   {
+   "code": "TP3546",
+   "name": "RPH & RPT 2027 : SMK Perniagaan Tingkatan 4",
+   "price": "RM35.00",
+   "low": 35,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 4"
+   ],
+   "subjects": [
+    "Perniagaan"
+   ]
+  },
+  {
+   "code": "TP3718",
+   "name": "Koleksi Program Pembentukan Karakter Pendidikan Khas Tingkatan 1 (KP2027) : Kombo, RPH & RPT atau Lembaran Kerja",
+   "price": "RM20.00-RM35.00",
+   "low": 20,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 1"
+   ],
+   "subjects": [
+    "Pembentukan Karakter"
+   ]
+  },
+  {
+   "code": "TP3717",
+   "name": "Koleksi Program Pembentukan Karakter SMK Tingkatan 1 (KP2027) : Kombo, RPH & RPT atau Lembaran Kerja",
+   "price": "RM20.00-RM35.00",
+   "low": 20,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 1"
+   ],
+   "subjects": [
+    "Pembentukan Karakter"
+   ]
+  },
+  {
+   "code": "TP3685",
+   "name": "Kombo 10 Set Tingkatan 2 : SMK Ujian Diagnostik 2027",
+   "price": "RM28.00",
+   "low": 28,
+   "was": 0,
+   "end": null,
+   "levels": [
+    "Tingkatan 2"
+   ],
+   "subjects": [
+    "Matematik",
+    "Sains",
+    "Sejarah",
+    "Bahasa Melayu",
+    "Bahasa Inggeris"
+   ]
+  },
+  {
    "code": "TP3646",
    "name": "Sains Tingkatan 2 : SMK Ujian Diagnostik 2027",
    "price": "RM13.00-RM15.00",
@@ -678,21 +738,9 @@
     "Tingkatan 1"
    ],
    "subjects": []
-  },
-  {
-   "code": "TP3693",
-   "name": "Koleksi Program Pembentukan Karakter Pendidikan Khas Tahun 1 (KP2027) : Kombo, RPH & RPT atau Lembaran Kerja",
-   "price": "RM20.00-RM35.00",
-   "low": 20,
-   "was": 0,
-   "end": null,
-   "levels": [
-    "Tahun 1"
-   ],
-   "subjects": [
-    "Pembentukan Karakter"
-   ]
-  },
+  }
+ ],
+ "current": [
   {
    "code": "TP3692",
    "name": "Modul Teknologi dan Digital (TnD) Tingkatan 1 KP2027 : 3 Projek Pembelajaran Lengkap",
@@ -707,36 +755,6 @@
     "Teknologi dan Digital"
    ]
   },
-  {
-   "code": "TP3691",
-   "name": "Koleksi Program Pembentukan Karakter SK Tahun 1 (KP2027) : Kombo, RPH & RPT atau Lembaran Kerja",
-   "price": "RM20.00-RM35.00",
-   "low": 20,
-   "was": 0,
-   "end": null,
-   "levels": [
-    "Tahun 1"
-   ],
-   "subjects": [
-    "Pembentukan Karakter"
-   ]
-  },
-  {
-   "code": "TP3690",
-   "name": "RPH & RPT KP2027 : SK Alam dan Manusia Tahun 1 | 80 RPH",
-   "price": "RM30.00",
-   "low": 30,
-   "was": 0,
-   "end": null,
-   "levels": [
-    "Tahun 1"
-   ],
-   "subjects": [
-    "Alam dan Manusia"
-   ]
-  }
- ],
- "current": [
   {
    "code": "TP3687",
    "name": "Bahasa Arab Tahun 1 (KP2027) : SMART KIDS – Pakej Premium Nota Digital & Lembaran Kerja",
