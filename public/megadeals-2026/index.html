@@ -138,7 +138,15 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:700;
 })();
 </script>
 <script>
-const agentCode = new URLSearchParams(location.search).get('code')?.trim() || 'DIGI002';
+// Kod dalam link menang dan diingat; jika tiada, guna agent yang dibuka sebelum ini, di page ini atau page utama.
+const agentCode = (() => {
+  const q = new URLSearchParams(location.search), clean = s => (s || '').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 30);
+  const code = clean(q.get('code') || q.get('agent') || q.get('ref'));
+  try {
+    if (code && code !== 'DIGI002') localStorage.setItem('agent', code);
+    return code || clean(localStorage.getItem('agent')) || 'DIGI002';
+  } catch { return code || 'DIGI002'; }
+})();
 function updateLinks(){
   for(const link of document.querySelectorAll('a[href]')){
     const url = new URL(link.href);
